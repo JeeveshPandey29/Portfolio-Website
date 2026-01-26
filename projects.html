@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="images/circlefavicon.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Jeevesh Pandey Portfolio</title>
+  <meta name="description" content="Projects by Jeevesh Pandey, Cybersecurity & Full-Stack Developer">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-L0L6M7MFY9');
+  </script>
+
+</head>
+<body>
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        Jeevesh<span class="text-primary">Pandey</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link active">Projects</a>
+        <a href="certificates.html" class="nav-link">Certificates</a>
+        <a href="experience.html" class="nav-link">Experience</a>
+        <a href="about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Toggle -->
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link active">Projects</a>
+        <a href="certificates.html" class="nav-link">Certificates</a>
+        <a href="experience.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h1 class="page-title">My Projects</h1>
+
+      <!-- Filter Buttons -->
+      <div class="filter-buttons">
+        <button class="btn btn-filter active" data-filter="all">All</button>
+        <button class="btn btn-filter" data-filter="Frontend">Web Dev</button>
+        <!-- <button class="btn btn-filter" data-filter="Backend">Backend</button> -->
+        <button class="btn btn-filter" data-filter="Cybersecurity">Cybersecurity</button>
+        <!-- <button class="btn btn-filter" data-filter="Mobile">Mobile</button> -->
+        <!-- <button class="btn btn-filter" data-filter="Data Visualization">Data Visualization</button> -->
+        <button class="btn btn-filter" data-filter="Content">Content</button>
+        <button class="btn btn-filter" data-filter="API Integration">API Integration</button>
+      </div>
+
+
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+
+        <!-- Project 2 -->
+        <div class="card project-card" data-tags="Frontend">
+          <div class="project-image">
+            <img src="images/vaultifyr.png" alt="projectraa">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Vaultifyr- Password Strength Checker </h3>
+            <p class="project-description">
+              About
+              VAULTIFYR is a privacy-first, context-aware password strength analyzer that helps 
+              users create stronger passwords by detecting weak patterns and personal information leaks. 
+              It evaluates passwords in real time using multiple security checks such as length, character 
+              complexity, common password words, keyboard patterns (like qwerty).
+            </p>
+            <div class="project-tags">
+              <span class="tag">Cybersecurity </span>
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">Typescript</span>
+              <span class="tech-badge">Tailwind CSS</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://vaultifyr.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <a href="https://github.com/JeeveshPandey29/Vaultifyr" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code
+            </a>
+          </div>
+        </div>
+
+
+        <!-- Project 2 -->
+        <div class="card project-card" data-tags="Frontend">
+          <div class="project-image">
+            <img src="images/projectraa.png" alt="projectraa">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Projectraa - Project Management Website</h3>
+            <p class="project-description">
+              Projectraa is a modern, end-to-end project and innovation management platform built specifically 
+              for academic hackathons, project-based learning (PBL), and real-world product development. It 
+              transforms the way students, teachers collaborate by bringing every stage of a project — from 
+              idea to execution — into one unified digital workspace.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Frontend </span>
+              <span class="tag">Firebase Authentication </span>
+              <span class="tag">Google Verification </span>
+              <span class="tag">API Integration</span>
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">Typescript</span>
+              <span class="tech-badge">Javascript</span>
+              <span class="tech-badge">CSS</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://projectraa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <a href="https://github.com/JeeveshPandey29/Projectraa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="card project-card" data-tags="Frontend,Backend,React">
+          <div class="project-image">
+            <img src="images/foodlens.png" alt="Platform">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Food Lens- Website</h3>
+            <p class="project-description">
+              A website for medical information gathering analysis and food predictor.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Frontend</span>
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">Javascript</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://food-lens.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <!-- <a href="https://github.com/username/ecommerce" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code -->
+            </a>
+          </div>
+        </div>
+
+        
+        <!-- Project 3 -->
+        <div class="card project-card" data-tags="Frontend,Backend,Mobile">
+          <div class="project-image">
+            <img src="images/sunny.png" alt="Portfolio">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Sunny Enterprises - Portfolio</h3>
+            <p class="project-description">
+              A portfolio website for Sunny Enterprises, a construction company in mumbai.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Frontend</span>
+              <span class="tag">Backend</span>
+              <span class="tag">Mobile</span>
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">Javascript</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://sunnyenterprises.info/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <!-- <a href="https://github.com/username/task-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code -->
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <!-- <div class="card project-card" data-tags="Frontend,Content">
+          <div class="project-image">
+            <img src="https://via.placeholder.com/500x300" alt="Personal Blog">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Personal Blog</h3>
+            <p class="project-description">
+              A blog built with Next.js and MDX for sharing technical articles and tutorials.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Frontend</span>
+              <span class="tag">Content</span>
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">Next.js</span>
+              <span class="tech-badge">MDX</span>
+              <span class="tech-badge">Tailwind CSS</span>
+              <span class="tech-badge">Vercel</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://example.com/blog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <a href="https://github.com/username/blog" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code
+            </a>
+          </div>
+        </div> -->
+
+        <!-- Project 5 -->
+        <!-- <div class="card project-card" data-tags="Frontend,API Integration">
+          <div class="project-image">
+            <img src="https://via.placeholder.com/500x300" alt="Weather Forecast App">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Meteofy Weather Forecast App</h3>
+            <p class="project-description">
+              A weather application that provides real-time forecasts.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Frontend</span>
+              <span class="tag">API Integration</span>
+            </div>
+            <div class="project-tech">
+
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://example.com/weather-app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <a href="https://github.com/username/weather-app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code
+            </a>
+          </div>
+        </div> -->
+
+        <!-- Project 6 -->
+        <!-- <div class="card project-card" data-tags="Cybersecurity,Backend">
+          <div class="project-image">
+            <img src="https://via.placeholder.com/500x300" alt="Network Security Scanner">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Network Security Scanner</h3>
+            <p class="project-description">
+              A tool for scanning networks and identifying potential security vulnerabilities.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Backend</span>
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Flask</span>
+              <span class="tech-badge">Docker</span>
+              <span class="tech-badge">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://example.com/security-scanner" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-feather="external-link" class="icon-sm"></i> Demo
+            </a>
+            <a href="https://github.com/username/security-scanner" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <i data-feather="github" class="icon-sm"></i> Code
+            </a>
+          </div>
+        </div> -->
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright">
+          <p>&copy; <span id="current-year"></span> Jeevesh Pandey</p>
+        </div>
+
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="index.html" class="footer-nav-link">Home</a>
+            <a href="projects.html" class="footer-nav-link">Projects</a>
+            <a href="certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="about.html" class="footer-nav-link">About</a>
+          </nav>
+
+          <div class="footer-social">
+            <a href="mailto:jeeveshpandeyofficial@gmail.com" aria-label="Email">
+              <i data-feather="mail" class="icon"></i>
+            </a>            
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i data-feather="github" class="icon"></i>
+            </a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i data-feather="linkedin" class="icon"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize Feather icons
+    feather.replace();
+    
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
