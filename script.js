@@ -241,7 +241,7 @@ function setupCertificateModal() {
         title: "CyberSecurity Virtual Internship",
         organization: "AICTE via Eduskills by Palo Alto Networks",
         issueDate: "June 2025",
-        image: "images/eduskill1.png",
+        image: "images/eduskill2.png",
       },
 
 
