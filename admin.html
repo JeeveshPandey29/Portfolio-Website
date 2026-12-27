@@ -181,12 +181,13 @@
         <button class="btn btn-primary btn-sm" data-add="projects"><i data-feather="plus" class="icon-sm"></i> Add Project</button>
       </div>
       <div id="missing-cols-banner" class="admin-setup-banner hidden" style="margin-bottom:1rem">
-        <strong>One-time DB migration needed</strong> to unlock <em>Featured on Homepage</em> for Projects, Experience, and Labs. Run this in
+        <strong>One-time DB migration needed</strong> to unlock <em>Featured on Homepage</em> and the separate <em>Technical Report / PDF</em> upload field for Projects. Run this in
         <strong>Supabase → SQL Editor</strong>:
         <pre style="margin-top:0.5rem;font-size:0.78rem;overflow-x:auto;white-space:pre-wrap;background:rgba(0,0,0,0.06);padding:0.5rem;border-radius:4px">ALTER TABLE public.projects   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+ALTER TABLE public.projects   ADD COLUMN IF NOT EXISTS report_url text NOT NULL DEFAULT '';
 ALTER TABLE public.experience ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
 ALTER TABLE public.labs       ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;</pre>
-        After running it, reload this page and the checkboxes will appear automatically.
+        After running it, reload this page and the new fields will appear automatically.
       </div>
       <div id="list-projects" class="admin-list"></div>
     </section>
@@ -276,6 +277,6 @@ ALTER TABLE public.labs       ADD COLUMN IF NOT EXISTS featured_home boolean NOT
   <div id="admin-toast" class="admin-toast hidden"></div>
 
   <script src="js/supabase-config.js"></script>
-  <script src="admin.js?v=4"></script>
+  <script src="admin.js?v=5"></script>
 </body>
 </html>

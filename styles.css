@@ -1062,6 +1062,7 @@ a.contact-item:hover {
   border-top: 1px solid var(--border);
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 /* Certificates Page */

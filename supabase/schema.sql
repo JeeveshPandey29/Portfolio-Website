@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS public.projects (
   image_url text NOT NULL DEFAULT '',
   demo_url text NOT NULL DEFAULT '',
   code_url text NOT NULL DEFAULT '',
+  report_url text NOT NULL DEFAULT '',
   tags text[] NOT NULL DEFAULT '{}',
   tech text[] NOT NULL DEFAULT '{}',
   sort_order int NOT NULL DEFAULT 100,
@@ -271,6 +272,9 @@ INSERT INTO public.labs (title, description, url, icon, cta_label, sort_order) V
 
 ALTER TABLE public.projects
   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS report_url text NOT NULL DEFAULT '';
 
 ALTER TABLE public.experience
   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;

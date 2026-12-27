@@ -82,8 +82,9 @@
         { name: "title", label: "Title", type: "text", required: true },
         { name: "description", label: "Description", type: "textarea", rows: 3, required: true },
         { name: "image_url", label: "Image URL or Upload", type: "image" },
-        { name: "demo_url", label: "Demo URL / Report File (PDF, DOC, MD)", type: "file" },
+        { name: "demo_url", label: "Demo URL", type: "text" },
         { name: "code_url", label: "Code / Secondary URL", type: "text" },
+        // report_url requires: ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS report_url text NOT NULL DEFAULT '';
         { name: "tags", label: "Filter Tags (comma-separated: Cybersecurity, AI / GenAI, Frontend, API Integration, Technical Report)", type: "csv" },
         { name: "tech", label: "Tech Badges (comma-separated)", type: "csv" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
@@ -275,11 +276,24 @@
 
   // ---- Data Loaders ----
   async function loadAll() {
-    // Check if the featured_home migration has been applied for projects table
-    const { data: fhCheck, error: fhErr } = await sb.from("projects").select("featured_home").limit(1);
+    // Check if the optional migrations (featured_home & report_url) have been applied
+    const [{ error: fhErr }, { error: repErr }] = await Promise.all([
+      sb.from("projects").select("featured_home").limit(1),
+      sb.from("projects").select("report_url").limit(1),
+    ]);
     const hasFeaturedHome = !fhErr;
+    const hasReportUrl = !repErr;
     const banner = document.getElementById("missing-cols-banner");
-    if (banner) banner.classList.toggle("hidden", hasFeaturedHome);
+    if (banner) banner.classList.toggle("hidden", hasFeaturedHome && hasReportUrl);
+
+    if (hasReportUrl && !SCHEMAS.projects.fields.find((f) => f.name === "report_url")) {
+      const codeIdx = SCHEMAS.projects.fields.findIndex((f) => f.name === "code_url");
+      SCHEMAS.projects.fields.splice(codeIdx >= 0 ? codeIdx + 1 : 4, 0, {
+        name: "report_url",
+        label: "Technical Report / PDF (upload or URL)",
+        type: "file",
+      });
+    }
 
     // If migration applied, re-enable featured_home fields in SCHEMAS
     if (hasFeaturedHome) {
@@ -614,7 +628,7 @@
 
           const hint = document.createElement("span");
           hint.className = "admin-hint";
-          hint.textContent = "Optional: upload a PDF/DOC/DOCX/MD report (max 15 MB) to Supabase Storage, or paste any live demo/report URL. Tag as \"Technical Report\" to show in Technical Report Writing.";
+          hint.textContent = "Optional: upload a PDF/DOC/DOCX/MD report (max 15 MB) to Supabase Storage, or paste a report URL (e.g. reports/my-report.pdf). Shown as a Report (PDF) button beside Demo & Code, and in Technical Report Writing.";
           group.appendChild(hint);
         } else {
           const input = document.createElement("input");

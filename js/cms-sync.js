@@ -168,13 +168,38 @@
         }
       }
 
+      const isReportTag = (p) =>
+        Array.isArray(p.tags) &&
+        p.tags.some((t) => {
+          const norm = String(t).trim().toLowerCase();
+          return norm === "technical report" || norm === "technical report writing" || norm === "report";
+        });
+
+      const hasReportFile = (p) => Boolean(p && safeUrl(p.report_url));
+
+      function appendReportButton(footer, url, label) {
+        const reportHref = safeUrl(url);
+        if (!reportHref) return;
+        const a = el("a", "btn btn-outline btn-sm");
+        const ic = el("i", "icon-sm");
+        ic.setAttribute("data-feather", "file-text");
+        a.appendChild(ic);
+        a.appendChild(document.createTextNode(" " + label));
+        a.href = reportHref;
+        if (isExternal(reportHref) || /\.(pdf|docx?|md)$/i.test(reportHref)) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        footer.appendChild(a);
+      }
+
       // Homepage Selected Work (top 3 featured, or first 3 published if column not added yet)
       if (Array.isArray(projRows) && projRows.length) {
+        const regularHome = projRows.filter((p) => !isReportTag(p));
         const homeProjGrid = document.getElementById("home-projects-grid");
-        if (homeProjGrid) {
-          // Use featured_home if the column exists on returned rows, otherwise show first 3
-          const featured = projRows.filter((p) => p.featured_home === true);
-          const pick = (featured.length ? featured : projRows).slice(0, 3);
+        if (homeProjGrid && regularHome.length) {
+          const featured = regularHome.filter((p) => p.featured_home === true);
+          const pick = (featured.length ? featured : regularHome).slice(0, 3);
           homeProjGrid.textContent = "";
           pick.forEach((p) => {
             const card = el("div", "card project-card");
@@ -213,9 +238,67 @@
               if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
               footer.appendChild(a);
             }
+            appendReportButton(footer, p.report_url, "Report (PDF)");
             card.appendChild(footer);
             homeProjGrid.appendChild(card);
           });
+        }
+
+        // Homepage Technical Report Writing section (standalone reports + projects with report_url)
+        const homeReportsGrid = document.getElementById("home-reports-grid");
+        const homeReportsEmpty = document.getElementById("home-reports-empty");
+        if (homeReportsGrid) {
+          const homeReports = projRows.filter((p) => hasReportFile(p) || isReportTag(p)).slice(0, 3);
+          homeReportsGrid.textContent = "";
+          if (homeReports.length) {
+            homeReports.forEach((p) => {
+              const card = el("div", "card project-card");
+              if (p.image_url) {
+                const imgWrap = el("div", "project-image");
+                const img = el("img");
+                img.src = safeUrl(p.image_url);
+                img.alt = p.title;
+                img.loading = "lazy";
+                imgWrap.appendChild(img);
+                card.appendChild(imgWrap);
+              }
+              const content = el("div", "project-content");
+              content.appendChild(el("h3", "project-title", p.title));
+              content.appendChild(el("p", "project-description", p.description || ""));
+              const tags = el("div", "project-tags");
+              (p.tags || []).forEach((t) => tags.appendChild(el("span", "tag", t)));
+              content.appendChild(tags);
+              card.appendChild(content);
+
+              const footer = el("div", "project-footer");
+              const primaryReport = safeUrl(p.report_url) || (isReportTag(p) ? safeUrl(p.demo_url) : "");
+              if (primaryReport) {
+                const a = el("a", "btn btn-primary btn-sm");
+                const ic = el("i", "icon-sm");
+                ic.setAttribute("data-feather", "file-text");
+                a.appendChild(ic);
+                a.appendChild(document.createTextNode(" Read Report (PDF)"));
+                a.href = primaryReport;
+                if (isExternal(primaryReport) || /\.(pdf|docx?|md)$/i.test(primaryReport)) {
+                  a.target = "_blank";
+                  a.rel = "noopener noreferrer";
+                }
+                footer.appendChild(a);
+              }
+              const demoHref = safeUrl(p.demo_url);
+              if (demoHref && demoHref !== primaryReport) {
+                const a = el("a", "btn btn-outline btn-sm", isExternal(demoHref) ? "Live Demo" : "Open");
+                a.href = demoHref;
+                if (isExternal(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+                footer.appendChild(a);
+              }
+              card.appendChild(footer);
+              homeReportsGrid.appendChild(card);
+            });
+            if (homeReportsEmpty) homeReportsEmpty.classList.add("hidden");
+          } else if (homeReportsEmpty) {
+            homeReportsEmpty.classList.remove("hidden");
+          }
         }
       }
 
@@ -324,12 +407,14 @@
       const reportsGrid = document.getElementById("technical-reports-grid");
       const reportsEmpty = document.getElementById("reports-empty-state");
 
-      const isReport = (p) =>
+      const isReportTag = (p) =>
         Array.isArray(p.tags) &&
         p.tags.some((t) => {
           const norm = String(t).trim().toLowerCase();
           return norm === "technical report" || norm === "technical report writing" || norm === "report";
         });
+
+      const hasReportFile = (p) => Boolean(p && safeUrl(p.report_url));
 
       function buildProjectCard(p, reportMode) {
         const card = el("div", "card project-card");
@@ -356,26 +441,65 @@
 
         const footer = el("div", "project-footer");
         const demoHref = safeUrl(p.demo_url);
-        if (demoHref) {
-          const a = el("a", "btn btn-primary btn-sm", reportMode ? "Read Report" : "Demo");
-          a.href = demoHref;
-          if (isExternal(demoHref) || /\.pdf$/i.test(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-          footer.appendChild(a);
-        }
-        const codeHref = safeUrl(p.code_url);
-        if (codeHref) {
-          const a = el("a", "btn btn-outline btn-sm", reportMode ? "Source / Notes" : "Code");
-          a.href = codeHref;
-          if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-          footer.appendChild(a);
+        const reportHref = safeUrl(p.report_url);
+
+        if (reportMode) {
+          const primaryHref = reportHref || demoHref;
+          if (primaryHref) {
+            const a = el("a", "btn btn-primary btn-sm");
+            const ic = el("i", "icon-sm");
+            ic.setAttribute("data-feather", "file-text");
+            a.appendChild(ic);
+            a.appendChild(document.createTextNode(" Read Report (PDF)"));
+            a.href = primaryHref;
+            if (isExternal(primaryHref) || /\.(pdf|docx?|md)$/i.test(primaryHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            footer.appendChild(a);
+          }
+          if (demoHref && demoHref !== primaryHref) {
+            const a = el("a", "btn btn-outline btn-sm", "Demo");
+            a.href = demoHref;
+            if (isExternal(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            footer.appendChild(a);
+          }
+          const codeHref = safeUrl(p.code_url);
+          if (codeHref) {
+            const a = el("a", "btn btn-outline btn-sm", "Code");
+            a.href = codeHref;
+            if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            footer.appendChild(a);
+          }
+        } else {
+          if (demoHref) {
+            const a = el("a", "btn btn-primary btn-sm", "Demo");
+            a.href = demoHref;
+            if (isExternal(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            footer.appendChild(a);
+          }
+          const codeHref = safeUrl(p.code_url);
+          if (codeHref) {
+            const a = el("a", "btn btn-outline btn-sm", "Code");
+            a.href = codeHref;
+            if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            footer.appendChild(a);
+          }
+          if (reportHref) {
+            const a = el("a", "btn btn-outline btn-sm");
+            const ic = el("i", "icon-sm");
+            ic.setAttribute("data-feather", "file-text");
+            a.appendChild(ic);
+            a.appendChild(document.createTextNode(" Report (PDF)"));
+            a.href = reportHref;
+            if (isExternal(reportHref) || /\.(pdf|docx?|md)$/i.test(reportHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            footer.appendChild(a);
+          }
         }
         card.appendChild(footer);
         return card;
       }
 
       if (Array.isArray(data) && data.length) {
-        const regularProjects = data.filter((p) => !isReport(p));
-        const reports = data.filter(isReport);
+        const regularProjects = data.filter((p) => !isReportTag(p));
+        const reports = data.filter((p) => hasReportFile(p) || isReportTag(p));
 
         if (grid && regularProjects.length) {
           grid.textContent = "";
