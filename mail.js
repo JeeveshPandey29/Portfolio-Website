@@ -16,59 +16,125 @@ firebase.initializeApp(firebaseConfig);
 // Reference your database
 var contactformDB = firebase.database().ref('contactform');
 
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/jeeveshpandeyofficial@gmail.com';
+const WHATSAPP_NUMBER = '919170102069';
+
 // Listen to form submit
 const contactFormEl = document.getElementById('contact-form');
 if (contactFormEl) {
     contactFormEl.addEventListener('submit', submitform);
 }
 
+// Optional: send typed message straight via WhatsApp
+const whatsappBtn = document.getElementById('whatsapp-send-btn');
+if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', () => {
+        var name = getElementVal('name').trim();
+        var email = getElementVal('email').trim();
+        var subject = getElementVal('subject').trim();
+        var message = getElementVal('message').trim();
+
+        var lines = [];
+        if (name) lines.push(`Hi Jeevesh, I'm ${name}.`);
+        else lines.push('Hi Jeevesh,');
+        if (subject) lines.push(`Subject: ${subject}`);
+        if (message) lines.push(message);
+        if (email) lines.push(`Reply email: ${email}`);
+
+        var url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+    });
+}
+
 function submitform(e) {
     e.preventDefault();
 
+    // Spam honeypot check
+    var honey = document.getElementById('contact-honey');
+    if (honey && honey.value.trim() !== '') {
+        return;
+    }
+
     var name = getElementVal('name').trim();
     var email = getElementVal('email').trim();
+    var subject = getElementVal('subject').trim();
     var message = getElementVal('message').trim();
 
     if (!name || !email || !message) {
-        showNotification('Please fill in all fields.', false);
+        showNotification('Please fill in name, email, and message.', false);
         return;
     }
 
     var submitBtn = contactFormEl.querySelector('button[type="submit"]');
+    var originalBtnNodes = submitBtn ? Array.from(submitBtn.childNodes).map((n) => n.cloneNode(true)) : null;
     if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
     }
 
-    savemessage(name, email, message)
-        .then(() => {
-            showNotification('Message sent successfully!', true);
-            contactFormEl.reset();
-        })
-        .catch(() => {
-            showNotification('Failed to send message. Please email directly.', false);
+    Promise.allSettled([
+        sendEmailNotification(name, email, subject, message),
+        savemessage(name, email, subject, message)
+    ])
+        .then((results) => {
+            const emailOk = results[0].status === 'fulfilled';
+            const dbOk = results[1].status === 'fulfilled';
+
+            if (emailOk || dbOk) {
+                showNotification(
+                    emailOk ? 'Message sent to Jeevesh!' : 'Message received!',
+                    true
+                );
+                contactFormEl.reset();
+            } else {
+                showNotification('Failed to send. Please email or use WhatsApp.', false);
+            }
         })
         .finally(() => {
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
+                if (originalBtnNodes) submitBtn.replaceChildren(...originalBtnNodes);
+                else submitBtn.textContent = 'Send Message';
             }
         });
 }
 
-const savemessage = (name, email, message) => {
+const sendEmailNotification = (name, email, subject, message) => {
+    return fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            _replyto: email,
+            _subject: subject ? `[Portfolio] ${subject}` : `Portfolio Inquiry from ${name}`,
+            message: message,
+            _template: 'table'
+        })
+    }).then((res) => {
+        if (!res.ok) throw new Error('Email service error');
+        return res.json();
+    });
+};
+
+const savemessage = (name, email, subject, message) => {
     var newcontactform = contactformDB.push();
 
     return newcontactform.set({
         name: name,
         email: email,
+        subject: subject || '',
         message: message,
         createdAt: new Date().toISOString()
     });
 };
 
 const getElementVal = (id) => {
-    return document.getElementById(id).value;
+    const el = document.getElementById(id);
+    return el ? el.value : '';
 };
 
 // Notification popup function (success or error)

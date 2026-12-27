@@ -25,6 +25,7 @@
 
 </head>
 <body>
+  <div id="reading-progress"></div>
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
@@ -73,86 +74,101 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="home-main">
     <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span>Final year · B.Tech CSE (Cyber Security) · AI &amp; GenAI · Open to 2027 roles &amp; internships</span></p>
-        <h1 class="hero-title">
-          Hi, I'm <span class="text-primary">Jeevesh Pandey</span>
-        </h1>
-        <h2 class="hero-subtitle">
-          <span id="typed-text">Cybersecurity &amp; AI Student</span>
-        </h2>
-        <p class="hero-description">
-          I study how systems break, then build and explain the fix. Final-year cybersecurity student actively working with AI &amp; GenAI — with virtual internships at Palo Alto Networks, Fortinet, and Cisco, a password-strength analyzer, and a public AI &amp; Security Lab.
-        </p>
-        <div class="hero-buttons">
-          <a href="projects.html" class="btn btn-primary">
-            View Projects <i data-feather="arrow-right" class="icon-sm"></i>
-          </a>
-          <a href="Jeevesh_Pandey_resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume</a>
-          <a href="genai-lab/index.html" class="btn btn-outline">AI Lab</a>
-        </div>
+    <div class="home-band home-band-hero">
+      <canvas id="hero-network" class="hero-network-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <section class="hero-section">
+          <div class="hero-content">
+            <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span>Final year · B.Tech CSE (Cyber Security) · AI &amp; GenAI · Open to 2027 roles &amp; internships</span></p>
+            <h1 class="hero-title">
+              Hi, I'm <span class="text-primary">Jeevesh Pandey</span>
+            </h1>
+            <h2 class="hero-subtitle">
+              <span id="typed-text">Cybersecurity &amp; AI Student</span>
+            </h2>
+            <p class="hero-description">
+              I study how systems break, then build and explain the fix. Final-year cybersecurity student actively working with AI &amp; GenAI — with virtual internships at Palo Alto Networks, Fortinet, and Cisco, a password-strength analyzer, and a public AI &amp; Security Lab.
+            </p>
+            <div class="hero-buttons">
+              <a href="projects.html" class="btn btn-primary">
+                View Projects <i data-feather="arrow-right" class="icon-sm"></i>
+              </a>
+              <a href="Jeevesh_Pandey_resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume</a>
+              <a href="genai-lab/index.html" class="btn btn-outline">AI Lab</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="profile-image">
+              <img src="images/profile.jpg" alt="JP" width="256" height="256">
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="hero-image">
-        <div class="profile-image">
-          <img src="images/profile.jpg" alt="JP" width="256" height="256">
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <section class="section proof-section">
-      <div class="proof-grid">
-        <div class="proof-item">
-          <span class="proof-value">8.81</span>
-          <span class="proof-label">CGPA</span>
-        </div>
-        <div class="proof-item">
-          <span class="proof-value">2027</span>
-          <span class="proof-label">Graduating</span>
-        </div>
-        <div class="proof-item">
-          <span class="proof-value">3</span>
-          <span class="proof-label">Security internships</span>
-        </div>
-        <div class="proof-item">
-          <span class="proof-value">NPTEL</span>
-          <span class="proof-label">Cyber Security &amp; Privacy</span>
-        </div>
+    <div class="home-band home-band-blue">
+      <div class="container">
+        <section class="section proof-section">
+          <div class="proof-grid">
+            <div class="proof-item">
+              <span class="proof-value">8.81</span>
+              <span class="proof-label">CGPA</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">2027</span>
+              <span class="proof-label">Graduating</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">3</span>
+              <span class="proof-label">Security internships</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">NPTEL</span>
+              <span class="proof-label">Cyber Security &amp; Privacy</span>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <section class="section">
-      <h2 class="section-title">Where I focus</h2>
-      <p class="section-lead">Grounded in coursework, internships, and projects already on this site.</p>
-      <div class="focus-grid">
-        <a class="card focus-card" href="projects.html">
-          <i data-feather="shield" class="icon-primary"></i>
-          <h3>Application security</h3>
-          <p>Vaultifyr checks length, character mix, common words, keyboard walks, and personal-info leaks before a password is reused.</p>
-        </a>
-        <a class="card focus-card" href="experience.html">
-          <i data-feather="activity" class="icon-primary"></i>
-          <h3>Network defense</h3>
-          <p>Palo Alto Networks, Fortinet, and Cisco virtual internships, plus Fortinet FCF and EC-Council Network Defense Essentials.</p>
-        </a>
-        <a class="card focus-card" href="certificates.html">
-          <i data-feather="cloud" class="icon-primary"></i>
-          <h3>Cloud &amp; infrastructure</h3>
-          <p>AWS Academy Cloud Foundations, and a site visit to CtrlS, a Tier IV data center, covering uptime, backup, and physical security.</p>
-        </a>
-        <a class="card focus-card" href="genai-lab/index.html">
-          <i data-feather="cpu" class="icon-primary"></i>
-          <h3>AI &amp; Security Lab</h3>
-          <p>Interactive Prompt Injection &amp; Guardrail simulator, RAG &amp; embeddings deep dive, prompt experiments, and a Markdown quality linter.</p>
-        </a>
+    <div class="home-band theme-sky">
+      <div class="container">
+        <section class="section">
+          <h2 class="section-title">Where I focus</h2>
+          <p class="section-lead">Grounded in coursework, internships, and projects already on this site.</p>
+          <div class="focus-grid">
+            <a class="card focus-card" href="projects.html">
+              <i data-feather="shield" class="icon-primary"></i>
+              <h3>Application security</h3>
+              <p>Vaultifyr checks length, character mix, common words, keyboard walks, and personal-info leaks before a password is reused.</p>
+            </a>
+            <a class="card focus-card" href="experience.html">
+              <i data-feather="activity" class="icon-primary"></i>
+              <h3>Network defense</h3>
+              <p>Palo Alto Networks, Fortinet, and Cisco virtual internships, plus Fortinet FCF and EC-Council Network Defense Essentials.</p>
+            </a>
+            <a class="card focus-card" href="certificates.html">
+              <i data-feather="cloud" class="icon-primary"></i>
+              <h3>Cloud &amp; infrastructure</h3>
+              <p>AWS Academy Cloud Foundations, and a site visit to CtrlS, a Tier IV data center, covering uptime, backup, and physical security.</p>
+            </a>
+            <a class="card focus-card" href="genai-lab/index.html">
+              <i data-feather="cpu" class="icon-primary"></i>
+              <h3>AI &amp; Security Lab</h3>
+              <p>Interactive Prompt Injection &amp; Guardrail simulator, RAG &amp; embeddings deep dive, prompt experiments, and a Markdown quality linter.</p>
+            </a>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
     <!-- Skills Section -->
-    <section class="section">
-      <h2 class="section-title">Skills &amp; Technologies</h2>
+    <div class="home-band home-band-indigo theme-indigo">
+      <div class="container">
+        <section class="section">
+          <h2 class="section-title">Skills &amp; Technologies</h2>
       <div class="skills-groups">
         <div class="card skill-group">
           <h3 class="skill-group-title"><i data-feather="shield" class="icon-sm"></i> Security &amp; Networking</h3>
@@ -191,11 +207,15 @@
           </div>
         </div>
       </div>
-    </section>
+        </section>
+      </div>
+    </div>
 
     <!-- Experience Section -->
-    <section class="section">
-      <h2 class="section-title">Experience</h2>
+    <div class="home-band theme-blue">
+      <div class="container">
+        <section class="section">
+          <h2 class="section-title">Experience</h2>
 
       <!-- Work Experience -->
       <div class="experience-section">
@@ -280,11 +300,15 @@
           </div>
         </div>
       </div>
-    </section>
+        </section>
+      </div>
+    </div>
 
     <!-- Articles Section -->
-    <section class="section">
-      <h2 class="section-title">Featured Articles</h2>
+    <div class="home-band home-band-slate theme-indigo">
+      <div class="container">
+        <section class="section">
+          <h2 class="section-title">Featured Articles</h2>
       <p class="section-lead">Short, practical write-ups across AI and cybersecurity.</p>
       <div class="home-articles-grid">
         <a href="genai-lab/articles/understanding-rag.html" class="card home-article-card">
@@ -317,11 +341,15 @@
           Read more articles <i data-feather="arrow-right" class="icon-sm"></i>
         </a>
       </div>
-    </section>
+        </section>
+      </div>
+    </div>
 
     <!-- Testimonials Section -->
-    <section class="section">
-      <h2 class="section-title">Testimonials</h2>
+    <div class="home-band theme-indigo">
+      <div class="container">
+        <section class="section">
+          <h2 class="section-title">Testimonials</h2>
       <div class="testimonial-grid">
         <div class="card testimonial-card">
           <div class="testimonial-quote">
@@ -377,46 +405,96 @@
           </div>
         </div>
       </div>
-    </section>
+        </section>
+      </div>
+    </div>
 
     <!-- Contact Section -->
-    <section class="section">
-      <h2 class="section-title">Get In Touch</h2>
-      <div class="contact-links">
-        <a href="mailto:jeeveshpandeyofficial@gmail.com" class="contact-link">
-          <i data-feather="mail" class="icon"></i> jeeveshpandeyofficial@gmail.com
-        </a>
-        <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <i data-feather="github" class="icon"></i> GitHub
-        </a>
-        <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <i data-feather="linkedin" class="icon"></i> LinkedIn
-        </a>
-        <a href="tel:+919170102069" class="contact-link">
-          <i data-feather="phone" class="icon"></i> +91 9170102069
-        </a>
-      </div>
+    <div class="home-band home-band-blue theme-blue">
+      <div class="container">
+        <section class="section" id="contact">
+          <h2 class="section-title">Get In Touch</h2>
+          <div class="contact-layout">
+            <div class="contact-info">
+              <p class="contact-intro">
+                Open to 2027 cybersecurity, AI/GenAI, and software engineering roles &amp; internships. Reach out directly or send a message — it lands straight in my inbox.
+              </p>
 
-      <div class="card contact-form-card">
-        <form id="contact-form" class="contact-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input id="name" type="text" placeholder="Your Name" required>
+              <div class="contact-cards">
+                <a href="mailto:jeeveshpandeyofficial@gmail.com" class="contact-item">
+                  <span class="contact-item-icon"><i data-feather="mail" class="icon-sm"></i></span>
+                  <span>
+                    <span class="contact-item-label">Email</span>
+                    <span class="contact-item-value">jeeveshpandeyofficial@gmail.com</span>
+                  </span>
+                </a>
+
+                <a href="https://wa.me/919170102069" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <span class="contact-item-icon"><i data-feather="phone" class="icon-sm"></i></span>
+                  <span>
+                    <span class="contact-item-label">Phone &amp; WhatsApp</span>
+                    <span class="contact-item-value">+91 9170102069</span>
+                  </span>
+                </a>
+
+                <div class="contact-item">
+                  <span class="contact-item-icon"><i data-feather="map-pin" class="icon-sm"></i></span>
+                  <span>
+                    <span class="contact-item-label">Location</span>
+                    <span class="contact-item-value">Pune, India · MIT ADT University</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="contact-social-row">
+                <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-social-btn">
+                  <i data-feather="github" class="icon-sm"></i> GitHub
+                </a>
+                <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-social-btn">
+                  <i data-feather="linkedin" class="icon-sm"></i> LinkedIn
+                </a>
+                <a href="https://wa.me/919170102069" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-social-btn">
+                  <i data-feather="message-circle" class="icon-sm"></i> WhatsApp
+                </a>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input id="email" type="email" placeholder="your.email@example.com" required>
+
+            <div class="card contact-form-card">
+              <form id="contact-form" class="contact-form">
+                <input type="text" id="contact-honey" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your Name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="your.email@example.com" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="subject">Subject <span style="color:var(--muted-foreground);font-weight:400">(optional)</span></label>
+                  <input id="subject" name="subject" type="text" placeholder="Internship opportunity, collaboration, etc.">
+                </div>
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                </div>
+                <div class="contact-form-actions">
+                  <button type="submit" class="btn btn-primary">
+                    <i data-feather="send" class="icon-sm"></i> Send Message
+                  </button>
+                  <button type="button" id="whatsapp-send-btn" class="btn btn-outline">
+                    <i data-feather="message-circle" class="icon-sm"></i> WhatsApp
+                  </button>
+                </div>
+                <p class="contact-form-note">Delivered directly to jeeveshpandeyofficial@gmail.com</p>
+              </form>
             </div>
           </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" rows="4" placeholder="Your message here..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-        </form>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="footer">
