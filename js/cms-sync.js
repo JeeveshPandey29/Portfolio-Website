@@ -193,6 +193,32 @@
         footer.appendChild(a);
       }
 
+      function buildReportRow(p) {
+        const row = el("div", "report-row");
+        const info = el("div", "report-row-info");
+        const docIcon = el("i", "report-row-icon");
+        docIcon.setAttribute("data-feather", "file-text");
+        info.appendChild(docIcon);
+        info.appendChild(el("span", "report-row-title", p.title));
+        row.appendChild(info);
+
+        const reportHref = safeUrl(p.report_url) || (isReportTag(p) ? safeUrl(p.demo_url) : "");
+        if (reportHref) {
+          const btn = el("a", "btn btn-primary btn-sm");
+          const ic = el("i", "icon-sm");
+          ic.setAttribute("data-feather", "external-link");
+          btn.appendChild(ic);
+          btn.appendChild(document.createTextNode(" Report"));
+          btn.href = reportHref;
+          if (isExternal(reportHref) || /\.(pdf|docx?|md)$/i.test(reportHref)) {
+            btn.target = "_blank";
+            btn.rel = "noopener noreferrer";
+          }
+          row.appendChild(btn);
+        }
+        return row;
+      }
+
       // Homepage Selected Work (top 3 featured, or first 3 published if column not added yet)
       if (Array.isArray(projRows) && projRows.length) {
         const regularHome = projRows.filter((p) => !isReportTag(p));
@@ -238,63 +264,20 @@
               if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
               footer.appendChild(a);
             }
-            appendReportButton(footer, p.report_url, "Report (PDF)");
+            appendReportButton(footer, p.report_url, "Report");
             card.appendChild(footer);
             homeProjGrid.appendChild(card);
           });
         }
 
-        // Homepage Technical Report Writing section (standalone reports + projects with report_url)
+        // Homepage Technical Report Writing section (compact title + Report button rows)
         const homeReportsGrid = document.getElementById("home-reports-grid");
         const homeReportsEmpty = document.getElementById("home-reports-empty");
         if (homeReportsGrid) {
-          const homeReports = projRows.filter((p) => hasReportFile(p) || isReportTag(p)).slice(0, 3);
+          const homeReports = projRows.filter((p) => hasReportFile(p) || isReportTag(p));
           homeReportsGrid.textContent = "";
           if (homeReports.length) {
-            homeReports.forEach((p) => {
-              const card = el("div", "card project-card");
-              if (p.image_url) {
-                const imgWrap = el("div", "project-image");
-                const img = el("img");
-                img.src = safeUrl(p.image_url);
-                img.alt = p.title;
-                img.loading = "lazy";
-                imgWrap.appendChild(img);
-                card.appendChild(imgWrap);
-              }
-              const content = el("div", "project-content");
-              content.appendChild(el("h3", "project-title", p.title));
-              content.appendChild(el("p", "project-description", p.description || ""));
-              const tags = el("div", "project-tags");
-              (p.tags || []).forEach((t) => tags.appendChild(el("span", "tag", t)));
-              content.appendChild(tags);
-              card.appendChild(content);
-
-              const footer = el("div", "project-footer");
-              const primaryReport = safeUrl(p.report_url) || (isReportTag(p) ? safeUrl(p.demo_url) : "");
-              if (primaryReport) {
-                const a = el("a", "btn btn-primary btn-sm");
-                const ic = el("i", "icon-sm");
-                ic.setAttribute("data-feather", "file-text");
-                a.appendChild(ic);
-                a.appendChild(document.createTextNode(" Read Report (PDF)"));
-                a.href = primaryReport;
-                if (isExternal(primaryReport) || /\.(pdf|docx?|md)$/i.test(primaryReport)) {
-                  a.target = "_blank";
-                  a.rel = "noopener noreferrer";
-                }
-                footer.appendChild(a);
-              }
-              const demoHref = safeUrl(p.demo_url);
-              if (demoHref && demoHref !== primaryReport) {
-                const a = el("a", "btn btn-outline btn-sm", isExternal(demoHref) ? "Live Demo" : "Open");
-                a.href = demoHref;
-                if (isExternal(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-                footer.appendChild(a);
-              }
-              card.appendChild(footer);
-              homeReportsGrid.appendChild(card);
-            });
+            homeReports.forEach((p) => homeReportsGrid.appendChild(buildReportRow(p)));
             if (homeReportsEmpty) homeReportsEmpty.classList.add("hidden");
           } else if (homeReportsEmpty) {
             homeReportsEmpty.classList.remove("hidden");
@@ -487,7 +470,7 @@
             const ic = el("i", "icon-sm");
             ic.setAttribute("data-feather", "file-text");
             a.appendChild(ic);
-            a.appendChild(document.createTextNode(" Report (PDF)"));
+            a.appendChild(document.createTextNode(" Report"));
             a.href = reportHref;
             if (isExternal(reportHref) || /\.(pdf|docx?|md)$/i.test(reportHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
             footer.appendChild(a);
@@ -495,6 +478,32 @@
         }
         card.appendChild(footer);
         return card;
+      }
+
+      function buildProjectReportRow(p) {
+        const row = el("div", "report-row");
+        const info = el("div", "report-row-info");
+        const docIcon = el("i", "report-row-icon");
+        docIcon.setAttribute("data-feather", "file-text");
+        info.appendChild(docIcon);
+        info.appendChild(el("span", "report-row-title", p.title));
+        row.appendChild(info);
+
+        const reportHref = safeUrl(p.report_url) || (isReportTag(p) ? safeUrl(p.demo_url) : "");
+        if (reportHref) {
+          const btn = el("a", "btn btn-primary btn-sm");
+          const ic = el("i", "icon-sm");
+          ic.setAttribute("data-feather", "external-link");
+          btn.appendChild(ic);
+          btn.appendChild(document.createTextNode(" Report"));
+          btn.href = reportHref;
+          if (isExternal(reportHref) || /\.(pdf|docx?|md)$/i.test(reportHref)) {
+            btn.target = "_blank";
+            btn.rel = "noopener noreferrer";
+          }
+          row.appendChild(btn);
+        }
+        return row;
       }
 
       if (Array.isArray(data) && data.length) {
@@ -510,7 +519,7 @@
         if (reportsGrid) {
           reportsGrid.textContent = "";
           if (reports.length) {
-            reports.forEach((r) => reportsGrid.appendChild(buildProjectCard(r, true)));
+            reports.forEach((r) => reportsGrid.appendChild(buildProjectReportRow(r)));
             if (reportsEmpty) reportsEmpty.classList.add("hidden");
           } else if (reportsEmpty) {
             reportsEmpty.classList.remove("hidden");
