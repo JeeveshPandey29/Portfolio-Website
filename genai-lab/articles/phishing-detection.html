@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding Phishing Detection Systems | Articles</title>
+  <meta name="description" content="How phishing detection works — from email header authentication (SPF, DKIM, DMARC) to ML classification — and why it remains imperfect.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a><span class="breadcrumb-sep">/</span>
+          <span>Phishing Detection</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Security</span>
+          </div>
+          <h1 class="article-title">Understanding Phishing Detection Systems</h1>
+          <p class="article-subtitle">Phishing remains the entry point for the majority of successful cyberattacks. Understanding how detection systems work — and why they are never sufficient on their own — is foundational security knowledge.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> October 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction: Phishing as the Leading Attack Vector</h2>
+          <p>Year after year, phishing is identified as the initial access vector in the majority of data breaches. The Verizon Data Breach Investigations Report consistently places phishing among the top three attack patterns globally. The reason is structural: humans are harder to patch than software, and phishing exploits human psychology — urgency, trust, and authority — rather than code vulnerabilities.</p>
+          <p>Technical controls cannot completely eliminate phishing risk, but they can significantly reduce the volume of malicious messages that reach end users. Understanding how those controls work — and where they break down — is necessary for anyone building or documenting security systems.</p>
+
+          <h2 id="what-is-phishing">What Phishing Is</h2>
+          <p>Phishing is a form of social engineering in which an attacker impersonates a trusted entity to deceive a target into taking an action that benefits the attacker — typically credential disclosure, malware installation, or fund transfer.</p>
+          <p>The primary delivery channels are:</p>
+          <ul>
+            <li><strong>Email (phishing):</strong> The most common vector. Attackers send messages that appear to come from legitimate organizations (banks, cloud providers, employers) with links to credential harvesting sites or malicious attachments.</li>
+            <li><strong>SMS (smishing):</strong> Text messages with malicious links, often impersonating delivery services or financial institutions. SMS has no equivalent of email authentication headers, making it harder to technically verify sender legitimacy.</li>
+            <li><strong>Voice (vishing):</strong> Phone calls where the attacker impersonates IT support, government agencies, or financial institutions to extract information or induce the target to take an action.</li>
+            <li><strong>Website spoofing:</strong> Fake websites that visually replicate legitimate ones (e.g., a bank's login page) to capture credentials or deliver malware. Often delivered via phishing email links.</li>
+          </ul>
+
+          <h2 id="email-header-analysis">Email Header Authentication: SPF, DKIM, DMARC</h2>
+          <p>Email was designed in an era without authentication requirements. The SMTP protocol allows any server to claim to be sending mail from any domain, which trivially enables impersonation. Three complementary standards address this.</p>
+
+          <h3 id="spf">SPF (Sender Policy Framework)</h3>
+          <p>SPF allows a domain owner to publish a DNS TXT record listing which IP addresses and mail servers are authorized to send email on behalf of that domain. When a receiving mail server gets a message claiming to be from <code>@example.com</code>, it queries DNS for <code>example.com</code>'s SPF record and checks whether the sending server's IP is listed.</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">dns</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code># Example SPF record
+example.com.  TXT  "v=spf1 include:_spf.google.com ip4:203.0.113.50 ~all"
+
+# ~all = soft fail (accept but mark) for unauthorized senders
+# -all = hard fail (reject) for unauthorized senders</code></pre>
+          </div>
+          <p><strong>Limitation:</strong> SPF checks the envelope sender (the <code>MAIL FROM</code> address used during SMTP negotiation), not the <code>From:</code> header that the user sees. Attackers can pass SPF while still displaying a spoofed From: address in the email client.</p>
+
+          <h3 id="dkim">DKIM (DomainKeys Identified Mail)</h3>
+          <p>DKIM uses public-key cryptography to sign outgoing email. The sending mail server adds a <code>DKIM-Signature</code> header to each message containing a cryptographic signature computed over parts of the email content and headers. The corresponding public key is published in DNS.</p>
+          <p>Receiving servers verify the signature against the public key. A valid DKIM signature proves two things: the message was sent by someone with access to the private key, and the signed portions of the message have not been modified in transit.</p>
+          <p><strong>Limitation:</strong> DKIM does not prevent email from being sent — it just allows verification that signed mail is authentic. A compromised sending server can generate valid DKIM signatures for malicious mail.</p>
+
+          <h3 id="dmarc">DMARC (Domain-based Message Authentication, Reporting, and Conformance)</h3>
+          <p>DMARC builds on SPF and DKIM by allowing domain owners to specify what receiving servers should do when messages fail authentication, and by requiring that the authenticated domain aligns with the visible <code>From:</code> header domain.</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">dns</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code># Example DMARC record
+_dmarc.example.com.  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc-reports@example.com"
+
+# p=none    → monitor only, take no action
+# p=quarantine → deliver to spam/junk folder
+# p=reject  → reject the message entirely</code></pre>
+          </div>
+          <p>DMARC with <code>p=reject</code> is the strongest configuration and directly blocks direct-domain impersonation. However, it requires that all legitimate mail sources pass SPF or DKIM alignment — a configuration that many organizations get wrong, causing legitimate mail to be rejected.</p>
+
+          <h2 id="url-analysis">URL Analysis</h2>
+          <p>Malicious links are the core payload of most phishing messages. Email security systems analyze URLs through several techniques:</p>
+
+          <h3 id="domain-analysis">Domain-Based Analysis</h3>
+          <ul>
+            <li><strong>Domain age:</strong> Newly registered domains (less than 30 days old) are statistically more likely to be malicious. Legitimate businesses typically have well-established domains.</li>
+            <li><strong>Lookalike domains (homograph attacks):</strong> Attackers register domains that visually resemble legitimate ones using character substitution (<code>rn</code> → <code>m</code>, <code>paypa1.com</code> vs <code>paypal.com</code>) or international character sets (Punycode) where visually similar Unicode characters map to entirely different domain names.</li>
+            <li><strong>Blocklists:</strong> Known malicious domains and URLs are maintained by threat intelligence providers and updated in near-real-time. Messages containing blocklisted URLs are flagged or quarantined.</li>
+          </ul>
+
+          <h3 id="redirect-chains">Redirect Chains</h3>
+          <p>Sophisticated phishing campaigns use redirect chains to bypass URL reputation checks. A message contains a link to a legitimate-looking intermediate URL (sometimes a compromised legitimate site or a URL shortener), which then redirects to the actual credential harvesting page. Security systems that only check the initial URL in the email miss the final destination. Time-of-click URL scanning — where the URL is re-evaluated at click time rather than delivery time — addresses this but adds latency.</p>
+
+          <h2 id="content-analysis">Content Analysis</h2>
+          <p>Beyond technical authentication signals, phishing messages share recognizable linguistic patterns that rule-based and ML-based systems exploit.</p>
+          <ul>
+            <li><strong>Urgency language:</strong> "Your account will be suspended in 24 hours," "Immediate action required," "Verify now to avoid service interruption."</li>
+            <li><strong>Impersonation patterns:</strong> Logos, color schemes, and sender display names that mimic trusted brands. Display name spoofing (showing "PayPal Security" in the From: field while the actual address is <code>no-reply@phishing-domain.com</code>) is extremely common.</li>
+            <li><strong>Suspicious attachments:</strong> Office documents with macros, ISO files, password-protected ZIPs (to bypass content scanning), and HTML attachments that render credential harvesting forms locally.</li>
+            <li><strong>Mismatched links:</strong> Anchor text shows a legitimate URL but the actual <code>href</code> points to a different domain.</li>
+          </ul>
+
+          <h2 id="ml-classification">ML-Based Classification</h2>
+          <p>Modern enterprise email security platforms go beyond static rules and signature-based detection with machine learning classifiers trained on large datasets of known phishing and legitimate email.</p>
+
+          <h3 id="feature-extraction">Feature Extraction</h3>
+          <p>Classifiers operate on features extracted from multiple signal sources:</p>
+          <ul>
+            <li><strong>Header features:</strong> Authentication results, sending IP reputation, header anomalies (e.g., unusual mail routing), mismatch between display name and envelope address.</li>
+            <li><strong>Content features:</strong> N-gram frequency analysis, HTML structure, image-to-text ratio (phishing emails often use images to evade text-based scanning), URL features, attachment type and hash.</li>
+            <li><strong>Behavioral features:</strong> Whether the sender has communicated with this recipient before, whether similar message patterns have been seen across the organization, sending volume anomalies.</li>
+          </ul>
+          <p>Gradient-boosted trees and deep learning models (particularly models with attention mechanisms over email text) are common classifier architectures in enterprise security products. Natural language models are increasingly used to detect semantically unusual language patterns that characterize phishing but are difficult to encode as explicit rules.</p>
+
+          <h2 id="enterprise-solutions">Enterprise Solutions</h2>
+          <p>Several enterprise email security platforms incorporate these techniques into integrated products. The general market includes offerings from vendors such as Microsoft (email security integrated into Microsoft 365), Proofpoint, Mimecast, and others. Each vendor combines authentication enforcement, URL scanning, content analysis, and ML-based classification with different architectural approaches and performance characteristics.</p>
+
+          <div class="callout-note">
+            <strong>Disclaimer:</strong> The above describes the general category of enterprise email security products. Specific capabilities, detection rates, and feature sets vary by vendor, product tier, and configuration. Consult vendor documentation and conduct independent evaluation for procurement decisions.
+          </div>
+
+          <h2 id="limitations">Limitations of Automated Detection</h2>
+
+          <h3 id="zero-day">Zero-Day Phishing</h3>
+          <p>Detection systems that rely on blocklists, domain reputation, or signature matching are inherently reactive — they require prior observation of a threat. A phishing campaign using a brand-new domain, a compromised legitimate site, or a novel payload format will bypass reputation-based controls on first use. Attackers deliberately rotate infrastructure to stay ahead of blocklist updates.</p>
+
+          <h3 id="false-positives">False Positives</h3>
+          <p>Aggressive detection configurations flag legitimate transactional email (password reset emails, invoice notifications, shipping confirmations) as suspicious because they share structural characteristics with phishing. False positives erode user trust in the security system, prompt users to add exceptions, and create operational burden for security teams reviewing quarantine queues.</p>
+
+          <h3 id="user-training">User Training Remains Essential</h3>
+          <p>Automated systems are a layer of defense, not a complete solution. Phishing messages that evade detection reach end users. Organizations that rely solely on technical controls without investing in security awareness training will experience higher rates of successful phishing incidents.</p>
+
+          <h2 id="human-defense-layer">Why No Automated System Is Sufficient</h2>
+          <p>The asymmetry between attacker and defender is fundamental: attackers need to succeed once; defenders need to succeed every time. An attacker can iterate on a campaign in real time, testing variants against detection systems, adjusting content and infrastructure, and targeting the specific users most likely to act. Defensive systems respond to signals from past attacks.</p>
+          <p>Human judgment remains the final defense layer. A user who recognizes that an email requesting urgent action on a financial matter warrants verification through a known-good channel (calling the sender directly rather than using contact details in the email) provides a defense that no automated system can replicate. This is why security awareness training — not just technical controls — is considered a foundational security investment.</p>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>Phishing targets human psychology, not software vulnerabilities — which is why it remains effective despite decades of technical investment.</li>
+            <li>SPF, DKIM, and DMARC address email sender authentication at different layers; DMARC with <code>p=reject</code> is the strongest configuration for preventing direct-domain impersonation.</li>
+            <li>URL analysis, content analysis, and ML-based classification layer defenses beyond authentication, but each has evasion paths.</li>
+            <li>Zero-day phishing campaigns routinely bypass reputation-based controls on first contact.</li>
+            <li>Human judgment and security awareness training are not optional supplements to technical controls — they are necessary components of any defense-in-depth strategy.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Articles</h3>
+          <div class="related-articles">
+            <a href="backup-vs-dr.html" class="related-article-card"><span class="related-article-label">← Previous</span><span class="related-article-title">Backup vs Disaster Recovery</span></a>
+            <a href="ai-improves-docs.html" class="related-article-card"><span class="related-article-label">Next →</span><span class="related-article-title">How AI Can Improve Technical Documentation</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

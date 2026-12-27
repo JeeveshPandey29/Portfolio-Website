@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup vs Disaster Recovery | Articles</title>
+  <meta name="description" content="Backup and disaster recovery are not the same thing. Understand the difference, key metrics like RPO and RTO, and DR strategies.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a><span class="breadcrumb-sep">/</span>
+          <span>Backup vs DR</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Cloud</span>
+            <span class="tag">Security</span>
+          </div>
+          <h1 class="article-title">Backup vs Disaster Recovery</h1>
+          <p class="article-subtitle">Backup and disaster recovery are often mentioned in the same breath, but they solve different problems. Confusing them leads to plans that fail at exactly the moment they are most needed.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> September 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 6 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction: They Are Not the Same Thing</h2>
+          <p>Organizations routinely conflate backup and disaster recovery. The confusion is understandable — both involve copies of data stored somewhere other than the primary system. But they answer fundamentally different questions:</p>
+          <ul>
+            <li><strong>Backup</strong> answers: "Can I restore this specific data that was deleted or corrupted?"</li>
+            <li><strong>Disaster Recovery</strong> answers: "Can my business continue operating when the primary infrastructure is completely unavailable?"</li>
+          </ul>
+          <p>An organization that has excellent backups but no disaster recovery plan will have its data intact and its business offline for days or weeks following an infrastructure failure. An organization that has a disaster recovery plan built entirely on backups may find that restoring from backup takes far too long to meet business continuity requirements.</p>
+
+          <h2 id="backup-defined">Backup Defined</h2>
+          <p>A backup is a <strong>point-in-time copy of data</strong> created for the purpose of restoring that data in the event of accidental deletion, data corruption, ransomware encryption, or logical errors (such as a bad database migration). Backups are not designed to keep a system running — they are designed to recover data to a known good state.</p>
+
+          <h3 id="backup-characteristics">Characteristics</h3>
+          <ul>
+            <li><strong>Scope:</strong> Data-centric. A backup typically covers specific databases, file systems, or volumes — not necessarily the full application stack or infrastructure configuration.</li>
+            <li><strong>Recovery time:</strong> Hours to days, depending on data volume and restore process. Restoring 10 TB from object storage over a network takes time regardless of how well the process is designed.</li>
+            <li><strong>Activation trigger:</strong> A backup is activated when specific data is missing or corrupted — not when an entire site or region is unavailable.</li>
+            <li><strong>Cost profile:</strong> Relatively low. Backup data is written to low-cost object storage and accessed rarely. Lifecycle policies can tier older backups to archive storage.</li>
+          </ul>
+
+          <h2 id="disaster-recovery-defined">Disaster Recovery Defined</h2>
+          <p>Disaster recovery (DR) is a set of policies, tools, and procedures that enable an organization to restore <strong>business operations</strong> when primary infrastructure becomes unavailable — due to a data center failure, region outage, catastrophic cyberattack, or natural disaster.</p>
+          <p>DR is not just about data. It encompasses compute capacity, network configuration, application deployment, DNS routing, authentication systems, and operational runbooks. Restoring data without restoring the application stack that uses it does not constitute recovery.</p>
+
+          <h3 id="dr-characteristics">Characteristics</h3>
+          <ul>
+            <li><strong>Scope:</strong> Full system — infrastructure, applications, network, and data.</li>
+            <li><strong>Recovery time:</strong> Minutes to hours, depending on the DR strategy chosen. Business continuity requirements drive the target.</li>
+            <li><strong>Activation trigger:</strong> Primary infrastructure is unavailable or impaired beyond acceptable thresholds.</li>
+            <li><strong>Cost profile:</strong> Higher. Maintaining pre-provisioned DR infrastructure requires ongoing spend even when it is never used.</li>
+          </ul>
+
+          <h2 id="rpo-rto">Key Metrics: RPO and RTO</h2>
+          <p>Two metrics define the requirements for both backup and DR planning. They must be agreed upon by business stakeholders before any technical solution is designed.</p>
+
+          <h3 id="rpo">Recovery Point Objective (RPO)</h3>
+          <p><strong>RPO</strong> is the maximum amount of data loss (measured in time) that is acceptable following an incident. It answers: "How much data can we afford to lose?"</p>
+          <p>If backups run every 24 hours and the RPO is 24 hours, you are within tolerance. If the RPO is 1 hour but backups only run nightly, you are not — you would lose up to 23 hours of data in a worst-case incident.</p>
+          <p><strong>Example:</strong> An e-commerce platform processes thousands of orders per hour. Its RPO is 15 minutes, meaning continuous replication or near-continuous backup is required. A personal blog might accept an RPO of 7 days and need only a weekly backup.</p>
+
+          <h3 id="rto">Recovery Time Objective (RTO)</h3>
+          <p><strong>RTO</strong> is the maximum tolerable duration of downtime following an incident. It answers: "How long can the business afford to be offline?"</p>
+          <p>RTO drives the DR strategy choice more than any other single factor. A 72-hour RTO is achievable by restoring from backup. A 15-minute RTO requires a pre-provisioned hot standby environment.</p>
+          <p><strong>Example:</strong> A hospital's patient management system may have an RTO of 4 hours. An internal reporting dashboard might tolerate 48 hours. The same organization has different RTOs for different systems.</p>
+
+          <h2 id="comparison-table">Backup vs Disaster Recovery: Comparison</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Backup</th>
+                <th>Disaster Recovery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Scope</strong></td>
+                <td>Data (files, databases, volumes)</td>
+                <td>Full system (data + infra + apps)</td>
+              </tr>
+              <tr>
+                <td><strong>Objective</strong></td>
+                <td>Restore lost or corrupted data</td>
+                <td>Restore business operations</td>
+              </tr>
+              <tr>
+                <td><strong>RPO</strong></td>
+                <td>Hours to days (backup frequency)</td>
+                <td>Minutes to hours (replication lag)</td>
+              </tr>
+              <tr>
+                <td><strong>RTO</strong></td>
+                <td>Hours to days (restore time)</td>
+                <td>Minutes to hours (failover time)</td>
+              </tr>
+              <tr>
+                <td><strong>Cost</strong></td>
+                <td>Low (cold/archive storage)</td>
+                <td>High (pre-provisioned standby)</td>
+              </tr>
+              <tr>
+                <td><strong>When activated</strong></td>
+                <td>Data deletion, corruption, logical error</td>
+                <td>Primary site/region unavailable</td>
+              </tr>
+              <tr>
+                <td><strong>Granularity</strong></td>
+                <td>Individual files, tables, objects</td>
+                <td>Entire system or service tier</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="backup-types">Backup Types</h2>
+          <p>Three backup strategies are commonly used, differing in what data they include and how they relate to previous backups:</p>
+          <ul>
+            <li><strong>Full backup:</strong> A complete copy of all selected data. Self-contained and simple to restore from, but slow to create and consumes the most storage. Typically run weekly or monthly as a baseline.</li>
+            <li><strong>Incremental backup:</strong> Copies only data that changed since the last backup of any type (full or incremental). Fast and storage-efficient, but restoring requires applying the full backup plus every incremental backup in sequence — which increases restore complexity and time.</li>
+            <li><strong>Differential backup:</strong> Copies all data that changed since the last full backup. Larger than an incremental but simpler to restore — you only need the last full backup plus the most recent differential.</li>
+          </ul>
+          <p>Most enterprise backup systems use a hybrid schedule: a weekly full backup with daily incrementals, providing a balance of restore speed and storage efficiency.</p>
+
+          <h2 id="dr-strategies">DR Strategies</h2>
+          <p>DR strategies exist on a spectrum from lowest cost / highest RTO to highest cost / lowest RTO. The right choice depends on the RTO and RPO agreed upon by the business.</p>
+
+          <h3 id="pilot-light">Pilot Light</h3>
+          <p>The minimum DR configuration. Core data is replicated to the DR region, but compute resources are not provisioned. When a disaster occurs, infrastructure must be provisioned from scratch (using Infrastructure-as-Code) before the system can serve traffic.</p>
+          <p><strong>Cost:</strong> Low. Storage replication costs only. <strong>RTO:</strong> Hours (provisioning time).</p>
+
+          <h3 id="warm-standby">Warm Standby</h3>
+          <p>A scaled-down version of the production environment runs continuously in the DR region. It can handle a reduced load but cannot serve full production traffic without scaling up. During a disaster, the environment is scaled to full capacity and traffic is redirected.</p>
+          <p><strong>Cost:</strong> Moderate (reduced-capacity running costs). <strong>RTO:</strong> Minutes to an hour (scale-up plus DNS failover).</p>
+
+          <h3 id="hot-standby">Hot Standby</h3>
+          <p>A full-capacity copy of the production environment runs in the DR region at all times. It is ready to serve traffic immediately upon failover, typically with DNS or load balancer routing changes. Data replication is synchronous or near-synchronous.</p>
+          <p><strong>Cost:</strong> High (full duplicate infrastructure). <strong>RTO:</strong> Minutes or less.</p>
+
+          <h3 id="active-active">Active-Active</h3>
+          <p>Traffic is distributed across two or more regions simultaneously in normal operations. There is no "primary" and "DR" — all regions are active. When one region fails, traffic is redistributed to the remaining regions, often automatically.</p>
+          <p><strong>Cost:</strong> Highest (multiple full production environments). <strong>RTO:</strong> Near-zero (traffic redistribution is automated). <strong>RPO:</strong> Near-zero with synchronous replication.</p>
+
+          <h2 id="321-rule">The 3-2-1 Backup Rule</h2>
+          <p>The 3-2-1 rule is the most widely referenced best practice for backup resilience:</p>
+          <ul>
+            <li><strong>3</strong> copies of the data (one primary plus two backups)</li>
+            <li><strong>2</strong> different storage media types (e.g., primary on block storage, backup on object storage)</li>
+            <li><strong>1</strong> copy stored offsite or in a different cloud region</li>
+          </ul>
+          <p>Modern adaptations add a fourth requirement — <strong>1 copy offline or air-gapped</strong> — specifically to protect against ransomware that can traverse networked storage and encrypt backup targets. This is sometimes called the 3-2-1-1 rule.</p>
+
+          <h2 id="testing">Testing Requirements</h2>
+          <p>Untested backups and DR plans fail at a rate that surprises most organizations. Common failure modes discovered only during an actual incident:</p>
+          <ul>
+            <li>Backup files that are incomplete due to silent write errors or permission issues</li>
+            <li>Restore procedures that depend on tooling or credentials no longer available</li>
+            <li>Database backups that restore the schema but fail on foreign key constraints with actual data</li>
+            <li>DR runbooks written for a previous version of the infrastructure</li>
+            <li>DNS TTL values that cause traffic to continue hitting the failed region for hours after failover</li>
+          </ul>
+
+          <div class="callout-note">
+            <strong>Best practice:</strong> Treat backup and DR testing as a regular operational activity, not a one-time validation. Many organizations schedule quarterly game days where DR procedures are executed against a staging environment. Backup restore tests should validate not just that a file is recovered, but that the application using it functions correctly with the restored data.
+          </div>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>Backup restores data; disaster recovery restores operations. Both are necessary; neither substitutes for the other.</li>
+            <li>RPO defines acceptable data loss; RTO defines acceptable downtime. Both must be defined by the business before technical solutions are designed.</li>
+            <li>DR strategies range from pilot light (hours of RTO, low cost) to active-active (near-zero RTO, high cost). Match the strategy to the business requirement.</li>
+            <li>The 3-2-1 rule provides a baseline for backup resilience; add an offline copy for ransomware protection.</li>
+            <li>An untested backup or DR plan is not a plan — it is a hypothesis. Regular testing is non-negotiable.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Articles</h3>
+          <div class="related-articles">
+            <a href="storage-types.html" class="related-article-card"><span class="related-article-label">← Previous</span><span class="related-article-title">Object Storage vs Block Storage vs File Storage</span></a>
+            <a href="phishing-detection.html" class="related-article-card"><span class="related-article-label">Next →</span><span class="related-article-title">Understanding Phishing Detection Systems</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

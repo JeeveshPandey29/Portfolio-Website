@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | Jeevesh Pandey Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-body">
+
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-brand">
+        <a href="index.html">Jeevesh<span class="text-primary">Pandey</span></a>
+        <span class="admin-badge">Admin</span>
+      </div>
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">View Site</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="logout-btn" class="btn btn-outline btn-sm hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="auth-wrapper">
+    <div class="card auth-card">
+      <h1 class="auth-title">Admin Sign In</h1>
+      <p class="auth-subtitle">Authenticated server-side via Supabase Auth. No password is stored in source code.</p>
+
+      <div id="setup-banner" class="admin-setup-banner hidden">
+        <strong>Setup required:</strong> Add your Supabase <code>SUPABASE_URL</code> and public <code>SUPABASE_ANON_KEY</code> in <code>js/supabase-config.js</code>, and run <code>supabase/schema.sql</code> in Supabase SQL Editor. See <strong>ADMIN_SETUP.md</strong>.
+      </div>
+
+      <form id="login-form">
+        <div class="admin-form-group">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" class="admin-input" autocomplete="username" required placeholder="admin@example.com">
+        </div>
+        <div class="admin-form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" class="admin-input" autocomplete="current-password" required placeholder="Enter password">
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">Sign In</button>
+        <p id="login-error" class="admin-error hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- OPTIONAL MFA CHALLENGE VIEW (Shown only if TOTP is enrolled on this account) -->
+  <section id="mfa-view" class="auth-wrapper hidden">
+    <div class="card auth-card">
+      <h1 class="auth-title">Two-Factor Verification</h1>
+      <p class="auth-subtitle">Enter the 6-digit code from Google Authenticator to continue.</p>
+      <form id="mfa-form">
+        <div class="admin-form-group">
+          <label for="mfa-code">Authenticator Code</label>
+          <input id="mfa-code" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" class="admin-input" autocomplete="one-time-code" required placeholder="123456">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Verify Code</button>
+        <p id="mfa-error" class="admin-error hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main id="dashboard-view" class="container admin-main hidden">
+    <div class="admin-tabs" role="tablist">
+      <button class="admin-tab active" data-tab="site"><i data-feather="home" class="icon-sm"></i> Home &amp; About</button>
+      <button class="admin-tab" data-tab="projects"><i data-feather="folder" class="icon-sm"></i> Projects</button>
+      <button class="admin-tab" data-tab="certificates"><i data-feather="award" class="icon-sm"></i> Certificates</button>
+      <button class="admin-tab" data-tab="experience"><i data-feather="briefcase" class="icon-sm"></i> Experience</button>
+      <button class="admin-tab" data-tab="articles"><i data-feather="file-text" class="icon-sm"></i> Articles</button>
+      <button class="admin-tab" data-tab="labs"><i data-feather="cpu" class="icon-sm"></i> AI Lab</button>
+      <button class="admin-tab" data-tab="security"><i data-feather="shield" class="icon-sm"></i> Security (2FA)</button>
+    </div>
+
+    <!-- Home & About -->
+    <section id="tab-site" class="admin-panel-section active">
+      <div class="admin-toolbar">
+        <h2>Home &amp; About Settings</h2>
+      </div>
+
+      <form id="home-settings-form" class="card admin-settings-card">
+        <h3 style="margin-bottom:1rem">Homepage</h3>
+        <div class="admin-form-group">
+          <label for="home-status-pill">Status Pill</label>
+          <input id="home-status-pill" type="text" class="admin-input">
+        </div>
+        <div class="admin-form-group">
+          <label for="home-description">Hero Description</label>
+          <textarea id="home-description" rows="3" class="admin-textarea"></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label for="home-typed">Rotating Subtitle Phrases (comma-separated)</label>
+          <input id="home-typed" type="text" class="admin-input">
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="home-email">Contact Email</label>
+            <input id="home-email" type="email" class="admin-input">
+          </div>
+          <div class="admin-form-group">
+            <label for="home-phone">Contact Phone</label>
+            <input id="home-phone" type="text" class="admin-input">
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="home-github">GitHub URL</label>
+            <input id="home-github" type="url" class="admin-input">
+          </div>
+          <div class="admin-form-group">
+            <label for="home-linkedin">LinkedIn URL</label>
+            <input id="home-linkedin" type="url" class="admin-input">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label for="home-stats">Proof Stats (JSON array of {"value","label"})</label>
+          <textarea id="home-stats" rows="4" class="admin-textarea"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Save Home Settings</button>
+      </form>
+
+      <form id="about-settings-form" class="card admin-settings-card">
+        <h3 style="margin-bottom:1rem">About Page</h3>
+        <div class="admin-form-group">
+          <label for="about-paragraphs">Bio Paragraphs (separate paragraphs with a blank line)</label>
+          <textarea id="about-paragraphs" rows="6" class="admin-textarea"></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label for="about-education">Education Entries (JSON array of {"degree","year","institution","description"})</label>
+          <textarea id="about-education" rows="6" class="admin-textarea"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Save About Settings</button>
+      </form>
+    </section>
+
+    <!-- Projects -->
+    <section id="tab-projects" class="admin-panel-section">
+      <div class="admin-toolbar">
+        <h2>Projects</h2>
+        <button class="btn btn-primary btn-sm" data-add="projects"><i data-feather="plus" class="icon-sm"></i> Add Project</button>
+      </div>
+      <div id="list-projects" class="admin-list"></div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="tab-certificates" class="admin-panel-section">
+      <div class="admin-toolbar">
+        <h2>Certificates</h2>
+        <button class="btn btn-primary btn-sm" data-add="certificates"><i data-feather="plus" class="icon-sm"></i> Add Certificate</button>
+      </div>
+      <div id="list-certificates" class="admin-list"></div>
+    </section>
+
+    <!-- Experience -->
+    <section id="tab-experience" class="admin-panel-section">
+      <div class="admin-toolbar">
+        <h2>Experience &amp; Events</h2>
+        <button class="btn btn-primary btn-sm" data-add="experience"><i data-feather="plus" class="icon-sm"></i> Add Entry</button>
+      </div>
+      <div id="list-experience" class="admin-list"></div>
+    </section>
+
+    <!-- Articles -->
+    <section id="tab-articles" class="admin-panel-section">
+      <div class="admin-toolbar">
+        <h2>Articles</h2>
+        <button class="btn btn-primary btn-sm" data-add="articles"><i data-feather="plus" class="icon-sm"></i> Add Article</button>
+      </div>
+      <div id="list-articles" class="admin-list"></div>
+    </section>
+
+    <!-- AI Lab -->
+    <section id="tab-labs" class="admin-panel-section">
+      <div class="admin-toolbar">
+        <h2>AI &amp; Security Lab</h2>
+        <button class="btn btn-primary btn-sm" data-add="labs"><i data-feather="plus" class="icon-sm"></i> Add Lab Card</button>
+      </div>
+      <div id="list-labs" class="admin-list"></div>
+    </section>
+
+    <!-- Security / Optional 2FA -->
+    <section id="tab-security" class="admin-panel-section">
+      <div class="admin-toolbar">
+        <h2>Security &amp; Optional Google Authenticator (2FA)</h2>
+      </div>
+      <div class="card admin-settings-card">
+        <p id="security-status" style="margin-bottom:1rem;color:var(--muted-foreground)"></p>
+        <div id="mfa-enroll-area">
+          <button type="button" id="mfa-enroll-btn" class="btn btn-primary btn-sm">Enable Google Authenticator (TOTP)</button>
+        </div>
+        <div id="mfa-qr-panel" class="hidden" style="margin-top:1rem">
+          <p style="font-size:0.9rem">1. Scan this QR code in Google Authenticator (or enter the secret manually):</p>
+          <div class="admin-qr-box"><img id="mfa-qr-img" alt="TOTP QR code"></div>
+          <p style="font-size:0.8rem;color:var(--muted-foreground)">Secret: <code id="mfa-secret-text"></code></p>
+          <form id="mfa-enroll-verify-form" style="max-width:18rem;margin-top:0.85rem">
+            <div class="admin-form-group">
+              <label for="mfa-enroll-code">2. Enter 6-digit code to activate</label>
+              <input id="mfa-enroll-code" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" class="admin-input" required placeholder="123456">
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Activate 2FA</button>
+          </form>
+        </div>
+        <div id="mfa-factors-list" style="margin-top:1.25rem"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- REUSABLE CRUD MODAL -->
+  <div id="editor-modal" class="admin-modal hidden" role="dialog" aria-modal="true">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <h3 id="editor-title">Add Item</h3>
+        <button id="editor-close" class="close-modal" aria-label="Close modal">
+          <i data-feather="x" class="icon"></i>
+        </button>
+      </div>
+      <form id="editor-form">
+        <div id="editor-body" class="admin-modal-body"></div>
+        <div class="admin-modal-footer">
+          <button type="button" id="editor-cancel" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="submit" id="editor-save" class="btn btn-primary btn-sm">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="admin-toast hidden"></div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

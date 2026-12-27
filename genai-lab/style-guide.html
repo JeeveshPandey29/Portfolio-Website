@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation Style Guide | AI &amp; Security Lab</title>
+  <meta name="description" content="A condensed sample style guide demonstrating documentation writing standards — voice, tense, terminology, heading conventions, code formatting, and more.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L0L6M7MFY9');
+  </script>
+</head>
+<body>
+
+  <div id="reading-progress"></div>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="article-content">
+
+        <div class="breadcrumb">
+          <a href="index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Documentation Style Guide</span>
+        </div>
+
+        <div class="article-header">
+          <div class="doc-type-badge doc-type-release" style="margin-bottom:0.75rem">
+            <i data-feather="edit-3" class="icon-sm"></i> Style Reference
+          </div>
+          <h1 class="article-title">Documentation Style Guide</h1>
+          <p class="article-subtitle">A condensed sample style guide demonstrating documentation writing standards. Based on industry conventions from the Google Developer Documentation Style Guide, Microsoft Writing Style Guide, and established technical writing best practices.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+            <span class="article-meta-item"><i data-feather="book" class="icon-sm"></i> 10 rules</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div>
+              <strong>Sample style guide.</strong> This is a condensed demonstration of documentation writing standards. A real organizational style guide would be considerably longer, product-specific, and maintained collaboratively by the writing team over time.
+            </div>
+          </div>
+
+          <h2 id="introduction">Introduction</h2>
+          <p>A style guide is a shared contract between everyone who contributes to a documentation set. Its purpose is consistency: when all writers follow the same rules for voice, tense, terminology, and formatting, readers experience a coherent set of documents rather than a collection of individually authored texts that feel different from each other.</p>
+          <p>Consistency also benefits tooling. Linters, quality checkers, and AI-assisted drafting tools all perform better against a clearly defined style guide — because they have explicit rules to check against rather than trying to infer implicit preferences from example documents.</p>
+
+          <h2 id="rule-1">Rule 1: Active Voice</h2>
+          <p>Write in active voice. Active voice makes sentences clearer, shorter, and more direct. It puts the actor first and the action second. Passive voice obscures who is doing what — which is especially problematic in procedures, where the reader needs to know exactly what to do.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              The configuration file is loaded by the application at startup. An error message will be displayed if the file cannot be found.
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              The application loads the configuration file at startup. If the application cannot find the file, it displays an error message.
+            </div>
+          </div>
+
+          <h2 id="rule-2">Rule 2: Present Tense</h2>
+          <p>Use present tense to describe what the system does. Future tense ("the system will display") implies that something has not happened yet — which is rarely the intended meaning in documentation that describes current product behavior. Reserve future tense for release notes describing upcoming features.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              When you click Save, the system will validate the form and will display a confirmation message. If an error occurred, the system will highlight the affected field.
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              When you click Save, the system validates the form and displays a confirmation message. If an error occurs, the system highlights the affected field.
+            </div>
+          </div>
+
+          <h2 id="rule-3">Rule 3: Clear instructions</h2>
+          <p>Use imperative mood (command form) for procedure steps. The imperative is direct and concise — it tells the reader exactly what to do without hedging. Avoid "you should", "you can", "you need to", or "it is necessary to" in procedural steps.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              You should click Save to save your changes. It is necessary to confirm the dialog that appears. You can also press Enter to confirm.
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              1. Click <strong>Save</strong>.<br>
+              2. In the confirmation dialog, click <strong>OK</strong>.<br>
+              <em>Alternative: Press Enter to confirm.</em>
+            </div>
+          </div>
+
+          <h2 id="rule-4">Rule 4: Consistent terminology</h2>
+          <p>Choose one term for each UI element, concept, or object and use it consistently throughout the entire documentation set. Do not use "button", "control", "widget", and "element" interchangeably for the same UI object. Synonym drift confuses readers and breaks search — a user who searches for "button" will not find content that says "control".</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              Click the Save button. After pressing the Save control, the widget updates. The element changes color to indicate success.
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              Click <strong>Save</strong>. After you click <strong>Save</strong>, the button changes color to indicate that the system saved your changes.
+            </div>
+          </div>
+
+          <h2 id="rule-5">Rule 5: Sentence simplicity</h2>
+          <p>Keep sentences under approximately 25 words. Long sentences are harder to parse, especially in a second language, and they are more likely to contain ambiguous pronoun references or buried conditions. When a sentence exceeds 25 words, look for a conjunction (and, but, because, which, that) where it can be split into two sentences.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              After the installation completes, which typically takes between five and ten minutes depending on your hardware and network speed, the installer will prompt you to restart the system, which is required before the application can be used.
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              The installation typically takes 5–10 minutes. After the installation completes, the installer prompts you to restart the system. Restart before using the application.
+            </div>
+          </div>
+
+          <h2 id="rule-6">Rule 6: Heading conventions</h2>
+          <p>Use sentence case for all headings — capitalize only the first word and proper nouns. Do not use title case (capitalizing every major word) unless the organization's style explicitly requires it. Use H1 for the document title, H2 for top-level sections, H3 for subsections. Do not skip heading levels — do not jump from H1 to H3 without an H2 in between, as this breaks accessibility and document navigation.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              <strong style="font-size:1.1rem"># Installing the Application</strong><br>
+              <strong>### Configure The Network Settings</strong><br>
+              <em style="font-size:0.8rem">(Skipped H2, Title Case, capitalized "The")</em>
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              <strong style="font-size:1.1rem"># Installing the application</strong><br>
+              <strong>## Configure network settings</strong><br>
+              <strong>### Set the primary DNS server</strong>
+            </div>
+          </div>
+
+          <h2 id="rule-7">Rule 7: Code formatting</h2>
+          <p>Always use inline code formatting for: commands, file paths, parameter names, code values, configuration keys, environment variables, and data types. Use fenced code blocks (triple backtick) for multiline code, terminal output, configuration file content, and any code that the reader needs to copy and run. Never use quotation marks as a substitute for code formatting.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              Run the "install.sh" script with "sudo". The script creates the "/opt/myapp" directory and sets the "PORT" environment variable to "8080".
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              Run <code>install.sh</code> with <code>sudo</code>. The script creates the <code>/opt/myapp</code> directory and sets the <code>PORT</code> environment variable to <code>8080</code>.
+            </div>
+          </div>
+
+          <h2 id="rule-8">Rule 8: Warning and note conventions</h2>
+          <p>Use the correct admonition type for the severity of the information. Misusing these conventions — for example, using WARNING for informational notes — desensitizes readers and causes them to ignore warnings when it matters. Use the following conventions consistently:</p>
+          <ul>
+            <li><strong>NOTE:</strong> Helpful information that is not critical. The reader can proceed safely without it, but it may save time or prevent confusion.</li>
+            <li><strong>IMPORTANT:</strong> Information that prevents a common error. The reader risks a non-destructive mistake if they skip this.</li>
+            <li><strong>WARNING:</strong> Actions with potential for data loss, service disruption, or security risk. The reader risks significant negative consequences if they skip this.</li>
+          </ul>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              <strong>WARNING:</strong> The default port is 8080. You can change this in the configuration file.
+              <br><br>
+              <em style="font-size:0.8rem">(Using WARNING for informational content)</em>
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              <strong>NOTE:</strong> The default port is 8080. To use a different port, update the <code>PORT</code> value in <code>config.yaml</code>.
+              <br><br>
+              <strong>WARNING:</strong> Running <code>reset --hard</code> permanently deletes uncommitted changes. This action cannot be undone.
+            </div>
+          </div>
+
+          <h2 id="rule-9">Rule 9: Numbered procedures</h2>
+          <p>Always use numbered lists for sequential steps. Use bullet lists only for non-sequential items — a list of features, a list of supported platforms, a list of prerequisites that can be completed in any order. Including an expected result after each step helps readers confirm they are on the right track before proceeding to the next step.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              To install the application, first run the installer. Then configure the settings. You can also restart the service. Make sure to check the logs.
+              <br><br>
+              <em style="font-size:0.8rem">(Prose instead of numbered steps, no expected results)</em>
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              1. Run <code>sudo ./install.sh</code>.<br>
+              &nbsp;&nbsp;&nbsp;<em>The installer prints "Installation complete."</em><br>
+              2. Edit <code>/opt/myapp/config.yaml</code> to set your preferences.<br>
+              3. Restart the service: <code>sudo systemctl restart myapp</code>.<br>
+              &nbsp;&nbsp;&nbsp;<em>The service status changes to "active (running)".</em>
+            </div>
+          </div>
+
+          <h2 id="rule-10">Rule 10: User-centric writing</h2>
+          <p>Write from the user's perspective, in second person ("you"). Focus on what the user needs to accomplish, not on how the system works internally. The reader wants to know what to do — not what the system is doing behind the scenes — unless the internal behavior is relevant to a decision the user needs to make.</p>
+
+          <div class="style-example">
+            <div class="style-example-bad">
+              <div class="style-example-label">❌ Avoid</div>
+              The system processes the authentication token by validating it against the JWT signature, checking the expiry claim, and verifying the issuer field before granting access to the resource endpoint.
+            </div>
+            <div class="style-example-good">
+              <div class="style-example-label">✓ Prefer</div>
+              To access a protected resource, include a valid JWT in the <code>Authorization</code> header of your request. The token must not be expired and must be issued by the configured authorization server.
+            </div>
+          </div>
+
+          <h2 id="terminology">Preferred Terminology</h2>
+          <p>Use consistent terminology across all documents. The following table lists preferred terms and the alternatives to avoid.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Use this</th>
+                <th>Not this</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>select</code></td>
+                <td>"click on"</td>
+                <td>"Select" works for mouse, keyboard, and touch. "Click on" is device-specific.</td>
+              </tr>
+              <tr>
+                <td><code>enter</code></td>
+                <td>"type in", "input"</td>
+                <td>"Enter" is the standard verb for putting text into a field.</td>
+              </tr>
+              <tr>
+                <td><code>verify</code></td>
+                <td>"make sure", "ensure", "check that"</td>
+                <td>"Verify" is precise and action-oriented.</td>
+              </tr>
+              <tr>
+                <td>"the following"</td>
+                <td>"below" (when referring to content that follows)</td>
+                <td>"Below" depends on visual layout, which may change. "The following" is content-relative.</td>
+              </tr>
+              <tr>
+                <td>"earlier in this document"</td>
+                <td>"above" (when referring to previous content)</td>
+                <td>Same reason — layout-independent.</td>
+              </tr>
+              <tr>
+                <td><code>run</code></td>
+                <td>"execute", "invoke", "call" (for CLI commands)</td>
+                <td>"Run" is the most natural and widely understood verb for executing a command.</td>
+              </tr>
+              <tr>
+                <td>"press [key]"</td>
+                <td>"hit [key]", "push [key]"</td>
+                <td>"Press" is the standard verb for keyboard keys.</td>
+              </tr>
+              <tr>
+                <td>"the application displays"</td>
+                <td>"you will see", "it shows"</td>
+                <td>Attribute behavior to the subject — the application — not to a vague pronoun.</td>
+              </tr>
+              <tr>
+                <td>"by default"</td>
+                <td>"out of the box", "automatically"</td>
+                <td>"By default" is precise and widely understood in technical contexts.</td>
+              </tr>
+              <tr>
+                <td>"for example"</td>
+                <td>"e.g." (in prose)</td>
+                <td>Spell out "for example" in running text. Use "e.g." only inside parentheses.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="reading-list">Reading List</h2>
+          <p>The following style guides are authoritative references for technical documentation. Each covers different aspects of writing, and reading them in combination provides a comprehensive foundation.</p>
+
+          <ul>
+            <li>
+              <strong><a href="https://developers.google.com/style" target="_blank" rel="noopener noreferrer">Google Developer Documentation Style Guide</a></strong> — Practical, example-driven guidance for developer documentation. Covers voice, tense, UI element terminology, code formatting, accessible language, and internationalization considerations. Freely available and actively maintained. An excellent default reference for technical writers working on developer-facing content.
+            </li>
+            <li>
+              <strong><a href="https://learn.microsoft.com/en-us/style-guide/welcome/" target="_blank" rel="noopener noreferrer">Microsoft Writing Style Guide</a></strong> — Microsoft's comprehensive style guide covering writing principles, bias-free communication, content planning, and A–Z word usage. Particularly strong on accessibility language, global writing considerations, and brand voice. Freely available online.
+            </li>
+            <li>
+              <strong>The Chicago Manual of Style</strong> — The authoritative reference for complex editorial questions: grammar edge cases, punctuation rules, citation formats, and cross-reference conventions. More useful as a reference for specific questions than as a daily style guide. Available in print and as a subscription online resource at <a href="https://www.chicagomanualofstyle.org" target="_blank" rel="noopener noreferrer">chicagomanualofstyle.org</a>.
+            </li>
+          </ul>
+
+        </div><!-- end prose -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted-foreground);margin-bottom:1rem">Related Pages</h3>
+          <div class="related-articles">
+            <a href="workflow.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Technical Writing Workflow</span>
+            </a>
+            <a href="quality-checker.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Documentation Quality Checker</span>
+            </a>
+            <a href="documentation/index.html" class="related-article-card">
+              <span class="related-article-label">Showcase</span>
+              <span class="related-article-title">Technical Documentation Samples</span>
+            </a>
+            <a href="ai-assistant.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">AI Documentation Assistant</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div><!-- end article-layout -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../index.html" class="footer-nav-link">Home</a>
+            <a href="../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../experience.html" class="footer-nav-link">Experience</a>
+            <a href="articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="genai-lab.js"></script>
+
+</body>
+</html>

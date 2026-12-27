@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding the TLS Handshake | Articles</title>
+  <meta name="description" content="A clear walkthrough of the TLS 1.3 handshake — what happens between a client and server before any application data is exchanged.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>TLS Handshake</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem"><span class="tag">Networking</span><span class="tag">Security</span></div>
+          <h1 class="article-title">Understanding the TLS Handshake</h1>
+          <p class="article-subtitle">What happens between a client and a server in the milliseconds before your browser displays a padlock icon.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> September 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction</h2>
+          <p>Every time you visit a website over HTTPS, your browser and the web server perform a brief negotiation before any page content is transferred. This negotiation is the TLS handshake — and it accomplishes three critical goals: verifying the server's identity, agreeing on encryption algorithms, and establishing the keys that will protect the subsequent conversation.</p>
+          <p>TLS (Transport Layer Security) is the successor to SSL. TLS 1.3, published as RFC 8446 in 2018, simplified the handshake significantly compared to TLS 1.2, reducing round trips and removing obsolete cipher suites. This article focuses on TLS 1.3.</p>
+
+          <h2 id="what-the-handshake-establishes">What the Handshake Establishes</h2>
+          <p>The TLS handshake negotiates:</p>
+          <ul>
+            <li><strong>Protocol version:</strong> Both parties confirm they support TLS 1.3.</li>
+            <li><strong>Cipher suite:</strong> The combination of key exchange algorithm, authentication algorithm, and symmetric encryption cipher to use.</li>
+            <li><strong>Server identity:</strong> The client verifies the server's certificate against a trusted Certificate Authority (CA).</li>
+            <li><strong>Session keys:</strong> Both parties derive the same symmetric encryption key without transmitting it over the network, using a key exchange algorithm such as ECDHE.</li>
+          </ul>
+
+          <h2 id="tls-13-handshake-steps">TLS 1.3 Handshake Steps</h2>
+
+          <h3 id="client-hello">Step 1 — ClientHello</h3>
+          <p>The client sends a <code>ClientHello</code> message containing:</p>
+          <ul>
+            <li>A random value (<em>client random</em>)</li>
+            <li>A list of supported cipher suites</li>
+            <li>Key share data (the client's public key for one or more key exchange groups)</li>
+            <li>The <strong>SNI</strong> (Server Name Indication) extension: the hostname the client wants to connect to, so servers hosting multiple domains can present the correct certificate</li>
+          </ul>
+
+          <h3 id="server-hello">Step 2 — ServerHello + Certificate + Finished</h3>
+          <p>The server responds with:</p>
+          <ul>
+            <li><strong>ServerHello:</strong> the chosen cipher suite and the server's key share public key</li>
+            <li><strong>Certificate:</strong> the server's X.509 certificate, signed by a CA that the client trusts</li>
+            <li><strong>CertificateVerify:</strong> a digital signature over the handshake transcript, proving the server possesses the private key corresponding to the certificate</li>
+            <li><strong>Finished:</strong> a MAC over the entire handshake, confirming integrity</li>
+          </ul>
+          <p>Crucially, in TLS 1.3 the server's <code>Certificate</code> and <code>Finished</code> messages are already <strong>encrypted</strong> using keys derived from the key share exchange — so eavesdroppers cannot see the server's certificate.</p>
+
+          <h3 id="key-derivation">Step 3 — Key Derivation</h3>
+          <p>Both the client and server independently compute the same session keys using the ECDHE key exchange. Neither party sends the actual keys over the network — they each derive them from the same shared secret using the HKDF key derivation function. The result is a set of symmetric keys for encrypting application data in both directions.</p>
+
+          <h3 id="client-finished">Step 4 — Client Finished</h3>
+          <p>The client sends its own <code>Finished</code> message. After this, both sides have authenticated each other (in the server-auth model) and possess matching session keys. Application data exchange begins.</p>
+
+          <h2 id="tls-13-vs-12">TLS 1.3 vs TLS 1.2</h2>
+          <table>
+            <thead><tr><th>Property</th><th>TLS 1.2</th><th>TLS 1.3</th></tr></thead>
+            <tbody>
+              <tr><td>Round trips before data</td><td>2 full round trips</td><td>1 round trip (0-RTT possible for resumption)</td></tr>
+              <tr><td>Certificate visibility</td><td>Certificate sent in plaintext</td><td>Certificate encrypted</td></tr>
+              <tr><td>Forward secrecy</td><td>Optional</td><td>Mandatory (ECDHE always used)</td></tr>
+              <tr><td>Removed cipher suites</td><td>Supports weak ciphers (RC4, 3DES)</td><td>Only strong modern suites</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="certificate-chain">Certificate Chain and Trust</h2>
+          <p>When the server presents its certificate, the client validates it by tracing a <strong>chain of trust</strong> from the server certificate up to a root CA certificate that is pre-installed in the client's trust store.</p>
+          <p>Each certificate in the chain is signed by the one above it. The root CA certificate is self-signed and trusted unconditionally — because your operating system and browser vendor have decided to trust it. This is why certificate validation errors (expired certificate, mismatched hostname, untrusted CA) cause browsers to block the connection.</p>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>The TLS handshake authenticates the server and establishes a shared encryption key without transmitting the key over the network.</li>
+            <li>TLS 1.3 completes in one round trip, compared to two for TLS 1.2, and encrypts more of the handshake itself.</li>
+            <li>Forward secrecy means that even if the server's long-term private key is later compromised, past sessions cannot be decrypted.</li>
+            <li>The trust model depends entirely on Certificate Authorities — which is why certificate management and CA compromise are significant attack surfaces.</li>
+          </ul>
+
+          <h2 id="conclusion">Conclusion</h2>
+          <p>The TLS handshake is one of the most important and most-used security protocols in existence, yet most of its operation is invisible to users and developers. Understanding it helps technical writers document HTTPS requirements accurately, helps developers configure servers correctly, and helps security professionals identify misconfigurations before they become vulnerabilities.</p>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Articles</h3>
+          <div class="related-articles">
+            <a href="rest-apis.html" class="related-article-card"><span class="related-article-label">Next</span><span class="related-article-title">How REST APIs Work</span></a>
+            <a href="phishing-detection.html" class="related-article-card"><span class="related-article-label">Related</span><span class="related-article-title">Understanding Phishing Detection Systems</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

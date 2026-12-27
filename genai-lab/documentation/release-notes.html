@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Notes — DataVault 3.2 | AI &amp; Security Lab</title>
+  <meta name="description" content="DataVault 3.2 Release Notes — new features, improvements, bug fixes, known issues, and compatibility.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="../index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="index.html">Documentation</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Release Notes</span>
+        </div>
+
+        <div class="article-header">
+          <span class="doc-type-badge doc-type-release">Release Notes</span>
+          <h1 class="article-title">DataVault 3.2 — Release Notes</h1>
+          <p class="article-subtitle">What's new, changed, and fixed in DataVault 3.2. Includes compatibility information for customers upgrading from 3.1.x.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> Release date: October 15, 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+          </div>
+          <div class="article-tags">
+            <span class="tag">DataVault</span><span class="tag">3.2</span><span class="tag">Release Notes</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div><strong>Fictional product notice:</strong> DataVault is a fictional product. This document is a writing sample demonstrating professional release note structure.</div>
+          </div>
+
+          <h2 id="release-overview">Release Overview</h2>
+          <p>DataVault 3.2 introduces significant performance improvements to the backup engine, a redesigned web dashboard, new API authentication options, and resolves 23 defects reported in the 3.1.x series. This is a major release that requires a planned maintenance window for upgrade.</p>
+
+          <table>
+            <thead><tr><th>Property</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Version</td><td>3.2.0</td></tr>
+              <tr><td>Release Date</td><td>October 15, 2026</td></tr>
+              <tr><td>Previous Version</td><td>3.1.4</td></tr>
+              <tr><td>Upgrade Path</td><td>3.0.x → 3.1.x → 3.2.0</td></tr>
+              <tr><td>Minimum Database</td><td>PostgreSQL 13</td></tr>
+              <tr><td>Est. Upgrade Time</td><td>30–60 minutes</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="new-features">New Features</h2>
+
+          <h3 id="feature-dashboard">Redesigned Web Dashboard</h3>
+          <p>The web dashboard has been rebuilt with a new design system. Key improvements include:</p>
+          <ul>
+            <li>Unified navigation panel replacing the previous multi-menu layout</li>
+            <li>Real-time backup job status with per-job progress indicators</li>
+            <li>New storage utilization heat map on the overview page</li>
+            <li>Keyboard navigation support throughout the interface</li>
+          </ul>
+
+          <h3 id="feature-oauth">OAuth 2.0 Authentication for the API</h3>
+          <p>The NexAPI v2 interface now supports OAuth 2.0 client credentials flow in addition to the existing API key authentication. This allows integration with enterprise identity providers such as Okta, Azure AD, and Google Workspace.</p>
+
+          <h3 id="feature-incremental">Incremental Backup Acceleration</h3>
+          <p>The incremental backup engine has been rewritten to use a parallel comparison algorithm. In internal benchmarks on a 2 TB dataset, incremental job duration decreased by approximately 40% compared to DataVault 3.1.4.</p>
+
+          <div class="callout callout-tip">
+            <i data-feather="check-circle" class="callout-icon"></i>
+            <div><strong>Note on benchmarks:</strong> Performance results vary based on hardware, dataset characteristics, and network conditions. The 40% figure reflects internal lab testing and should not be treated as a guaranteed improvement for all deployments.</div>
+          </div>
+
+          <h3 id="feature-retention">Granular Retention Policies</h3>
+          <p>Administrators can now configure retention policies at the dataset level. New policy options include:</p>
+          <ul>
+            <li>Time-based retention: specify days, weeks, months, or years</li>
+            <li>Version-based retention: keep the last N snapshots</li>
+            <li>Legal hold flag: mark datasets as non-deletable regardless of retention policy</li>
+          </ul>
+
+          <h2 id="improvements">Improvements</h2>
+          <ul>
+            <li><strong>Login performance:</strong> Reduced login response time from an average of 800 ms to 120 ms by caching session tokens.</li>
+            <li><strong>Audit log export:</strong> Audit logs can now be exported directly to CSV from the dashboard without using the API.</li>
+            <li><strong>Error messages:</strong> API error responses now include a <code>request_id</code> field to aid in support diagnosis.</li>
+            <li><strong>Documentation links:</strong> Inline help links in the dashboard now point to version-specific documentation pages.</li>
+            <li><strong>Installer pre-check:</strong> The installation script now validates all prerequisites and reports failures before modifying any system state.</li>
+          </ul>
+
+          <h2 id="bug-fixes">Bug Fixes</h2>
+          <table>
+            <thead><tr><th>Issue ID</th><th>Severity</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>DV-2841</td><td>Critical</td><td>Backup jobs scheduled during daylight saving time transitions were silently skipped.</td></tr>
+              <tr><td>DV-2887</td><td>High</td><td>The dashboard displayed incorrect storage utilization percentages when a dataset exceeded 2 TB.</td></tr>
+              <tr><td>DV-2901</td><td>High</td><td>API <code>DELETE /datasets/{id}</code> returned 200 instead of 204 and left orphaned metadata records.</td></tr>
+              <tr><td>DV-2934</td><td>Medium</td><td>Audit log entries were missing the <code>user_agent</code> field for API calls made with OAuth tokens.</td></tr>
+              <tr><td>DV-2952</td><td>Medium</td><td>The web dashboard session expired after 15 minutes even when the idle timeout was set to 60 minutes.</td></tr>
+              <tr><td>DV-2960</td><td>Low</td><td>The installer unnecessarily requested a reboot on Windows Server 2022 systems where no reboot was required.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="known-issues">Known Issues</h2>
+          <table>
+            <thead><tr><th>Issue ID</th><th>Description</th><th>Workaround</th></tr></thead>
+            <tbody>
+              <tr><td>DV-3001</td><td>Dashboard heat map does not render correctly in Firefox 118 or earlier.</td><td>Use Firefox 119+, Chrome, or Edge.</td></tr>
+              <tr><td>DV-3012</td><td>Concurrent API requests from the same OAuth token may occasionally return 429 responses even below the rate limit.</td><td>Implement exponential backoff with jitter in API clients.</td></tr>
+              <tr><td>DV-3018</td><td>Legal hold status is not reflected in the CSV audit log export.</td><td>Use the API (<code>GET /datasets/{id}</code>) to verify hold status programmatically.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="compatibility">Compatibility Information</h2>
+          <table>
+            <thead><tr><th>Component</th><th>DataVault 3.2 Support</th></tr></thead>
+            <tbody>
+              <tr><td>Ubuntu 22.04 LTS</td><td>Supported</td></tr>
+              <tr><td>Ubuntu 20.04 LTS</td><td>Supported</td></tr>
+              <tr><td>Ubuntu 18.04 LTS</td><td>Not supported (EOL)</td></tr>
+              <tr><td>Windows Server 2022</td><td>Supported</td></tr>
+              <tr><td>Windows Server 2019</td><td>Supported</td></tr>
+              <tr><td>Windows Server 2016</td><td>Not supported</td></tr>
+              <tr><td>PostgreSQL 15</td><td>Supported (recommended)</td></tr>
+              <tr><td>PostgreSQL 13</td><td>Supported (minimum)</td></tr>
+              <tr><td>PostgreSQL 12 or earlier</td><td>Not supported</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-warning">
+            <i data-feather="alert-triangle" class="callout-icon"></i>
+            <div><strong>Upgrade requirement:</strong> Direct upgrades from DataVault 2.x to 3.2 are not supported. First upgrade to the latest 3.1.x release, then upgrade to 3.2.0.</div>
+          </div>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Documentation</h3>
+          <div class="related-articles">
+            <a href="install-guide.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Installation Guide</span>
+            </a>
+            <a href="troubleshooting.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Troubleshooting Guide</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="../articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

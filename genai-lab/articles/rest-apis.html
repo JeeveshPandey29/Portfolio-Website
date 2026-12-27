@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How REST APIs Work | Articles</title>
+  <meta name="description" content="REST APIs explained from first principles — resources, HTTP methods, statelessness, and authentication patterns.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a><span class="breadcrumb-sep">/</span>
+          <span>REST APIs</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem"><span class="tag">Networking</span><span class="tag">API</span></div>
+          <h1 class="article-title">How REST APIs Work</h1>
+          <p class="article-subtitle">REST explained from first principles — resources, HTTP methods, statelessness, and why this architectural style became the dominant pattern for web APIs.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> October 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction</h2>
+          <p>REST — Representational State Transfer — is an architectural style for building networked systems, described by Roy Fielding in his 2000 doctoral dissertation. It is not a protocol or a standard; it is a set of constraints. Any system that follows these constraints is called RESTful.</p>
+          <p>Today, most publicly accessible web APIs are REST APIs because REST aligns naturally with HTTP, is simple to understand, and produces APIs that are easy to explore and document.</p>
+
+          <h2 id="core-concepts">Core Concepts</h2>
+
+          <h3 id="resources">Resources</h3>
+          <p>Everything in a REST API is a <strong>resource</strong> — a conceptual entity that can be identified, addressed, and manipulated. A resource might be a user account, a document, an order, or a configuration setting.</p>
+          <p>Each resource has a <strong>URI</strong> (Uniform Resource Identifier) that uniquely identifies it:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">text</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>/users           → the collection of all users
+/users/42        → the user with ID 42
+/users/42/orders → the orders belonging to user 42</code></pre>
+          </div>
+
+          <h3 id="representations">Representations</h3>
+          <p>A resource itself is an abstract concept — the data it represents is transferred as a <strong>representation</strong>. The most common representation format for REST APIs is JSON, though XML and plain text are also used. The client and server negotiate the format using the <code>Accept</code> and <code>Content-Type</code> HTTP headers.</p>
+
+          <h3 id="statelessness">Statelessness</h3>
+          <p>Each HTTP request must contain all information required to process it. The server does not store client session state between requests. This constraint is fundamental to REST's scalability — any server in a pool can handle any request because no session state needs to be synchronized.</p>
+          <p>Authentication tokens (such as Bearer tokens in the <code>Authorization</code> header) are the mechanism for maintaining identity across requests without server-side sessions.</p>
+
+          <h2 id="http-methods">HTTP Methods and Their Semantics</h2>
+          <table>
+            <thead><tr><th>Method</th><th>Semantic</th><th>Safe?</th><th>Idempotent?</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td>Retrieve a resource</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td><code>POST</code></td><td>Create a new resource or trigger an action</td><td>No</td><td>No</td></tr>
+              <tr><td><code>PUT</code></td><td>Replace an entire resource</td><td>No</td><td>Yes</td></tr>
+              <tr><td><code>PATCH</code></td><td>Partially update a resource</td><td>No</td><td>No (typically)</td></tr>
+              <tr><td><code>DELETE</code></td><td>Remove a resource</td><td>No</td><td>Yes</td></tr>
+              <tr><td><code>HEAD</code></td><td>Same as GET but no response body</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td><code>OPTIONS</code></td><td>Describe communication options</td><td>Yes</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Safe</strong> means the request does not modify server state. <strong>Idempotent</strong> means making the same request multiple times produces the same result as making it once — an important property for retry logic.</p>
+
+          <h2 id="request-response-cycle">The Request-Response Cycle</h2>
+          <p>A REST API interaction follows this pattern:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">http</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code># Client creates a new user
+POST /v1/users
+Authorization: Bearer eyJhb...
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Jeevesh Pandey",
+  "email": "jeeveshpandeyofficial@gmail.com",
+  "role": "viewer"
+}
+
+# Server responds
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /v1/users/2847
+
+{
+  "id": 2847,
+  "name": "Jeevesh Pandey",
+  "created_at": "2026-11-07T10:00:00Z"
+}</code></pre>
+          </div>
+
+          <h2 id="status-codes">Status Codes as Communication</h2>
+          <p>HTTP status codes are part of the REST contract. Well-designed APIs use them accurately so clients can handle responses programmatically without parsing error messages.</p>
+          <table>
+            <thead><tr><th>Range</th><th>Category</th><th>Common Codes</th></tr></thead>
+            <tbody>
+              <tr><td>2xx</td><td>Success</td><td>200 OK, 201 Created, 204 No Content</td></tr>
+              <tr><td>3xx</td><td>Redirection</td><td>301 Moved Permanently, 304 Not Modified</td></tr>
+              <tr><td>4xx</td><td>Client error</td><td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests</td></tr>
+              <tr><td>5xx</td><td>Server error</td><td>500 Internal Server Error, 503 Service Unavailable</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="documentation">Why REST APIs Require Good Documentation</h2>
+          <p>Because REST is an architectural style rather than a strict specification, there is no single machine-readable contract that a client can auto-discover. API documentation must answer:</p>
+          <ul>
+            <li>What resources exist and what URIs identify them?</li>
+            <li>What methods does each resource support?</li>
+            <li>What are the request parameters, headers, and body schemas?</li>
+            <li>What response schemas and status codes should clients handle?</li>
+            <li>How does authentication work?</li>
+            <li>What are the rate limits and error formats?</li>
+          </ul>
+          <p>OpenAPI (formerly Swagger) has become the de facto standard for machine-readable REST API specifications. For technical writers, an OpenAPI spec can serve as the source of truth for endpoint documentation.</p>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>REST is an architectural style built on HTTP — not a protocol.</li>
+            <li>Resources are the nouns; HTTP methods are the verbs.</li>
+            <li>Statelessness enables horizontal scaling but requires clients to send authentication on every request.</li>
+            <li>HTTP status codes carry semantic meaning — use them accurately.</li>
+            <li>REST APIs depend on documentation because they have no built-in self-description mechanism.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Articles</h3>
+          <div class="related-articles">
+            <a href="tls-handshake.html" class="related-article-card"><span class="related-article-label">← Previous</span><span class="related-article-title">Understanding the TLS Handshake</span></a>
+            <a href="understanding-rag.html" class="related-article-card"><span class="related-article-label">Next →</span><span class="related-article-title">Understanding RAG</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

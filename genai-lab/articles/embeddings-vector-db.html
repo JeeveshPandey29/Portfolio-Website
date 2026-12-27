@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embeddings and Vector Databases Explained | Articles</title>
+  <meta name="description" content="A deep dive into text embeddings, vector databases, similarity search algorithms, and their role in RAG systems.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a><span class="breadcrumb-sep">/</span>
+          <span>Embeddings &amp; Vector DBs</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">GenAI</span>
+            <span class="tag">Cloud</span>
+          </div>
+          <h1 class="article-title">Embeddings and Vector Databases Explained</h1>
+          <p class="article-subtitle">How text is converted into numeric vectors that encode semantic meaning, and how vector databases make similarity search fast enough for production workloads.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> October 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction: The Problem of Semantic Search</h2>
+          <p>Traditional keyword search works by matching exact tokens. A query for "password recovery" will not return documents that only use the phrase "reset your login credentials" — even though both refer to the same concept. This is the fundamental limitation of lexical search: it operates on surface form, not meaning.</p>
+          <p>Semantic search solves this by representing both queries and documents as points in a mathematical space where closeness corresponds to similarity in meaning. To do this, you need two things: a way to convert text into that representation (embeddings) and a data store that can efficiently find the nearest points at scale (a vector database).</p>
+
+          <h2 id="what-are-embeddings">What Are Embeddings?</h2>
+          <p>An <strong>embedding</strong> is a dense numeric vector — an ordered list of floating-point numbers — that encodes the semantic content of a piece of text. Unlike sparse representations (such as TF-IDF or one-hot vectors), embeddings are typically 384 to 3,072 dimensions, with each dimension capturing some latent feature of meaning learned during model training.</p>
+          <p>The defining property of a good embedding model is that texts with similar meaning produce vectors that are close together in the vector space, while texts with different meanings produce vectors that are far apart. This property is what makes semantic similarity computable as a mathematical operation.</p>
+
+          <div class="callout-note">
+            <strong>Key insight:</strong> Embeddings are not handcrafted feature vectors. They are learned representations. The model discovers what dimensions of meaning are useful by training on massive text corpora with objectives that require it to understand semantic relationships.
+          </div>
+
+          <h3 id="practical-example">Practical Example</h3>
+          <p>Consider two queries that mean essentially the same thing:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">text</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>Query A: "How do I reset my password?"
+Query B: "password recovery process"
+
+Cosine similarity: ~0.91  ← high similarity
+
+Query A: "How do I reset my password?"
+Query C: "quarterly earnings report format"
+
+Cosine similarity: ~0.12  ← low similarity</code></pre>
+          </div>
+          <p>Despite sharing no words, queries A and B produce embedding vectors that are nearly identical in direction. This is what allows a semantic search system to return the right help article regardless of how the user phrases their question.</p>
+
+          <h2 id="how-embedding-models-work">How Embedding Models Work</h2>
+          <p>Modern embedding models are built on the <strong>transformer architecture</strong>, the same foundation underlying large language models. The key difference is in their training objective: where a generative LLM is trained to predict the next token, an embedding model is trained to produce representations where semantically similar inputs cluster together.</p>
+
+          <h3 id="sentence-encoding">Sentence-Level Encoding</h3>
+          <p>Early transformer models (like BERT) produced a separate vector for each token in the input. For retrieval purposes, you need a single vector representing the entire input. This is achieved through <strong>pooling</strong> — commonly mean pooling (averaging all token vectors) or using a dedicated <code>[CLS]</code> token representation.</p>
+          <p><strong>Sentence-BERT (SBERT)</strong> introduced a Siamese network training approach: two sentences are encoded in parallel and a contrastive loss function pushes similar sentence pairs closer together and dissimilar pairs further apart. This training strategy produces representations that are meaningfully comparable across sentences, not just within the same document.</p>
+          <p>Contemporary embedding models like OpenAI's <code>text-embedding-3-small</code> and <code>text-embedding-3-large</code>, Cohere's Embed v3, and open-source models from the Sentence-Transformers library follow this general paradigm with architectural improvements and larger training datasets.</p>
+
+          <h2 id="what-are-vector-databases">What Are Vector Databases?</h2>
+          <p>A vector database is a specialized data store designed to store, index, and query high-dimensional vectors efficiently. Standard relational databases are not suited to this workload: finding the nearest neighbor to a 1,536-dimensional vector among one million stored vectors through brute-force comparison requires computing one million dot products or distance calculations per query — which is too slow for interactive applications.</p>
+          <p>Vector databases solve this with <strong>approximate nearest neighbor (ANN)</strong> algorithms that trade a small amount of recall accuracy for a large gain in query speed.</p>
+
+          <h3 id="ann-algorithms">ANN Algorithms</h3>
+          <p>Two algorithms dominate production vector search workloads:</p>
+          <ul>
+            <li><strong>HNSW (Hierarchical Navigable Small World):</strong> Builds a multi-layer graph where nodes are vectors and edges connect similar vectors. Queries navigate the graph from coarse to fine layers, arriving at approximate nearest neighbors in O(log n) time. HNSW offers excellent recall and query speed but has high memory requirements because the graph must be held in RAM.</li>
+            <li><strong>IVF (Inverted File Index):</strong> Clusters vectors into centroids using k-means, then at query time searches only the clusters whose centroids are closest to the query vector. IVF is more memory-efficient than HNSW but typically has lower recall for the same search budget. It is often combined with <strong>Product Quantization (PQ)</strong> to compress vectors further.</li>
+          </ul>
+
+          <h2 id="popular-vector-databases">Popular Vector Databases</h2>
+          <table>
+            <thead>
+              <tr><th>Database</th><th>Type</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pinecone</strong></td><td>Managed cloud service</td><td>Fully hosted, no infrastructure to manage; strong managed offering for production RAG</td></tr>
+              <tr><td><strong>Weaviate</strong></td><td>Open-source / cloud</td><td>GraphQL API, native multi-modal support, built-in vectorizers</td></tr>
+              <tr><td><strong>Qdrant</strong></td><td>Open-source / cloud</td><td>Written in Rust; strong filtering during ANN search (payload filtering)</td></tr>
+              <tr><td><strong>Chroma</strong></td><td>Open-source</td><td>Lightweight, easy local development, common in prototypes and tutorials</td></tr>
+              <tr><td><strong>pgvector</strong></td><td>Postgres extension</td><td>Adds vector similarity search to an existing Postgres database; ideal when you want to avoid a separate vector store</td></tr>
+              <tr><td><strong>Milvus</strong></td><td>Open-source</td><td>Horizontally scalable, designed for billion-scale deployments</td></tr>
+            </tbody>
+          </table>
+          <div class="callout-note">
+            <strong>Note:</strong> The information above describes the general nature of these products. Features and pricing evolve frequently — always consult the official documentation for current specifications.
+          </div>
+
+          <h2 id="distance-metrics">Distance Metrics</h2>
+          <p>The choice of distance metric determines how "similarity" is measured between two vectors. Different embedding models are trained with different metrics in mind, and using the wrong metric can significantly degrade retrieval quality.</p>
+
+          <h3 id="cosine-similarity">Cosine Similarity</h3>
+          <p>Measures the angle between two vectors, ignoring their magnitude. Two vectors pointing in the same direction have cosine similarity of 1.0; orthogonal vectors score 0.0; opposite vectors score -1.0.</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">python</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>import numpy as np
+
+def cosine_similarity(a, b):
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+# Similar texts → high score
+score = cosine_similarity(embed("reset password"), embed("password recovery"))
+# → ~0.91
+
+# Unrelated texts → low score
+score = cosine_similarity(embed("reset password"), embed("stock market trends"))
+# → ~0.08</code></pre>
+          </div>
+          <p>Cosine similarity is the most commonly used metric for text embeddings because text vectors often have variable magnitude depending on text length, and cosine similarity is invariant to magnitude.</p>
+
+          <h3 id="dot-product">Dot Product</h3>
+          <p>The raw dot product (without normalization) is faster to compute than cosine similarity. When embedding models produce L2-normalized vectors (magnitude = 1.0), dot product and cosine similarity are mathematically equivalent. OpenAI's embedding models produce normalized vectors, which is why their documentation recommends dot product for efficiency.</p>
+
+          <h3 id="l2-distance">L2 (Euclidean) Distance</h3>
+          <p>Measures the straight-line distance between two points in the vector space. Smaller values indicate more similar vectors. L2 is sensitive to vector magnitude, which makes it less suitable for text embeddings unless vectors are normalized. It is more commonly used in image embeddings and certain scientific applications.</p>
+
+          <h2 id="indexing-and-querying">How Vectors Are Indexed and Queried</h2>
+          <p>A typical vector database workflow proceeds as follows:</p>
+          <ol>
+            <li><strong>Upsert:</strong> Each document chunk is converted to a vector and stored with its ID and any metadata (source URL, title, timestamp, etc.) as a payload.</li>
+            <li><strong>Index build:</strong> The database constructs an ANN index (e.g., HNSW graph) over the stored vectors. For large collections this is an offline operation.</li>
+            <li><strong>Query:</strong> At search time, the query text is embedded, and the database performs ANN search returning the top-k most similar vectors.</li>
+            <li><strong>Filtering:</strong> Most production systems apply metadata filters alongside vector search — for example, restricting results to documents from a specific product version or date range. This is called <strong>filtered ANN search</strong> and is significantly more complex than pure vector search.</li>
+          </ol>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">python</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code># Conceptual example using a generic vector DB client
+query_vector = embed_model.encode("How do I reset my password?")
+
+results = vector_db.query(
+    vector=query_vector,
+    top_k=5,
+    filter={"product": "portal-v3", "language": "en"},
+    include_metadata=True
+)
+
+for result in results:
+    print(f"Score: {result.score:.3f} | Source: {result.metadata['source']}")
+    print(result.metadata["text"][:200])
+    print("---")</code></pre>
+          </div>
+
+          <h2 id="role-in-rag">Role in RAG Systems</h2>
+          <p>Vector databases are the retrieval backbone of Retrieval-Augmented Generation (RAG) systems. In a RAG pipeline:</p>
+          <ul>
+            <li>The <strong>indexing phase</strong> embeds all documents and stores them in the vector database.</li>
+            <li>The <strong>retrieval phase</strong> embeds the user's query, queries the vector database for the most similar document chunks, and returns their text content.</li>
+            <li>The retrieved chunks are injected into the LLM prompt as grounding context, reducing hallucinations and enabling citable answers.</li>
+          </ul>
+          <p>The quality of retrieval directly determines the quality of generation. A RAG system with poor retrieval — whether due to a weak embedding model, poor chunking, or insufficient index coverage — will produce poor answers regardless of how capable the generative model is. This is sometimes called the <em>retrieval bottleneck</em>.</p>
+
+          <h2 id="limitations">Limitations and Considerations</h2>
+
+          <h3 id="embedding-drift">Embedding Drift</h3>
+          <p>If you upgrade your embedding model, the new model's vector space is not compatible with vectors produced by the old model. The entire index must be re-embedded, which can be expensive for large document collections. This is called embedding drift or model version mismatch, and it is a real operational concern in production systems.</p>
+
+          <h3 id="out-of-vocabulary">Out-of-Vocabulary and Domain Terms</h3>
+          <p>General-purpose embedding models may perform poorly on highly technical or domain-specific terminology that was underrepresented in their training data. A model trained on general web text may not meaningfully distinguish between two product-specific error codes, for instance. Fine-tuning embedding models on domain-specific corpora can address this but adds significant complexity.</p>
+
+          <h3 id="dimensionality">Dimensionality Considerations</h3>
+          <p>Higher-dimensional embeddings capture more nuance but increase storage, memory, and compute requirements. A 3,072-dimension vector requires 3× more storage than a 1,024-dimension vector. Some embedding providers (including OpenAI with <code>text-embedding-3</code> models) support <strong>Matryoshka Representation Learning (MRL)</strong>, which allows you to truncate vectors to a shorter dimension without re-embedding, trading some retrieval quality for storage savings.</p>
+
+          <h3 id="not-exact-search">ANN Is Approximate</h3>
+          <p>ANN algorithms sacrifice some recall for speed. In practice, well-tuned HNSW indexes achieve 95–99% recall at competitive query speeds, which is sufficient for most applications. However, for use cases requiring guaranteed exact nearest neighbors, ANN is not appropriate.</p>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>Embeddings convert text into dense vectors where semantic similarity maps to geometric proximity.</li>
+            <li>Embedding models are transformer-based and trained with contrastive objectives — they are not manually engineered features.</li>
+            <li>Vector databases use ANN algorithms (primarily HNSW and IVF) to make similarity search fast at scale.</li>
+            <li>Cosine similarity is the standard metric for text embeddings; use dot product when vectors are pre-normalized.</li>
+            <li>In RAG systems, retrieval quality is the binding constraint on generation quality.</li>
+            <li>Plan for embedding drift: index re-building is an operational necessity when upgrading models.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Articles</h3>
+          <div class="related-articles">
+            <a href="understanding-rag.html" class="related-article-card"><span class="related-article-label">Related</span><span class="related-article-title">Understanding Retrieval-Augmented Generation (RAG)</span></a>
+            <a href="storage-types.html" class="related-article-card"><span class="related-article-label">Next →</span><span class="related-article-title">Object Storage vs Block Storage vs File Storage</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

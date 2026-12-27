@@ -34,35 +34,37 @@ function setupMobileMenu() {
 }
 
 // Project Filtering Functionality
+let projectFilterController = null
 function setupProjectFilters() {
+  if (projectFilterController) projectFilterController.abort()
+  projectFilterController = new AbortController()
+  const { signal } = projectFilterController
+
   const filterButtons = document.querySelectorAll(".btn-filter")
   const projectCards = document.querySelectorAll(".project-card")
 
   if (filterButtons.length > 0 && projectCards.length > 0) {
+    function applyFilter(filter) {
+      projectCards.forEach((card) => {
+        if (filter === "all") {
+          card.style.display = "flex"
+        } else {
+          const tags = (card.getAttribute("data-tags") || "").split(",").map((tag) => tag.trim())
+          card.style.display = tags.includes(filter) ? "flex" : "none"
+        }
+      })
+    }
+
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        // Remove active class from all buttons
         filterButtons.forEach((btn) => btn.classList.remove("active"))
-
-        // Add active class to clicked button
         button.classList.add("active")
-
-        const filter = button.getAttribute("data-filter")
-
-        projectCards.forEach((card) => {
-          if (filter === "all") {
-            card.style.display = "flex"
-          } else {
-            const tags = card.getAttribute("data-tags").split(",")
-            if (tags.includes(filter)) {
-              card.style.display = "flex"
-            } else {
-              card.style.display = "none"
-            }
-          }
-        })
-      })
+        applyFilter(button.getAttribute("data-filter") || "all")
+      }, { signal })
     })
+
+    const activeBtn = document.querySelector(".btn-filter.active")
+    if (activeBtn) applyFilter(activeBtn.getAttribute("data-filter") || "all")
   }
 }
 
@@ -83,34 +85,34 @@ function setupCertificateModal() {
         id: 1,
         title: "Network Defense Essentials (NDE)",
         organization: "EC-Council",
-        issueDate: "Jan 27, 2025",
+        issueDate: "Jan 2025",
         image: "images/C7.png",
       },
       {
         id: 2,
         title: "CyberSecurity Fundamentals",
         organization: "IBM",
-        issueDate: "Feb 16, 2025",
+        issueDate: "Feb 2025",
         image: "images/C11.png",
       },
       {
         id: 3,
         title: "Program Management for IT Professionals",
-        organization: "Linkedin Learning",
+        organization: "LinkedIn Learning",
         issueDate: "Aug 2024",
         image: "images/C2.png",
       },
       {
         id: 4,
-        title: "Swift 5 Essential Trainings",
-        organization: "Linkedin Learning",
-        issueDate: "Sep 2024",
+        title: "Swift 5 Essential Training",
+        organization: "LinkedIn Learning",
+        issueDate: "Aug 2024",
         image: "images/C3.png",
       },
       {
         id: 5,
         title: "Learning the JavaScript Language",
-        organization: "Linkedin Learning",
+        organization: "LinkedIn Learning",
         issueDate: "Sep 2024",
         image: "images/C4.png",
       },
@@ -121,24 +123,20 @@ function setupCertificateModal() {
         issueDate: "Feb 2025",
         image: "images/C5.png",
       },
-
-
       {
         id: 7,
-        title: "DBMS",
-        organization: "Meta by COURSERA",
+        title: "Database Management Systems (DBMS)",
+        organization: "Meta via Coursera",
         issueDate: "Feb 2025",
         image: "images/C6.png",
       },
-
       {
         id: 8,
         title: "Career Essentials in Generative AI",
-        organization: "Microsoft and LinkedIn",
+        organization: "Microsoft & LinkedIn",
         issueDate: "Aug 2024",
         image: "images/C1.png",
       },
-
       {
         id: 9,
         title: "Introduction to Cybersecurity Essentials",
@@ -146,48 +144,41 @@ function setupCertificateModal() {
         issueDate: "Feb 2025",
         image: "images/C8.png",
       },
-
       {
         id: 10,
         title: "CyberSecurity Architecture",
         organization: "IBM",
-        issueDate: "Feb 2025",
+        issueDate: "Feb 2024",
         image: "images/C9.png",
       },
-
       {
         id: 11,
-        title: "Introduction to CyberSecurity Careers",
+        title: "Introduction to Cybersecurity Careers",
         organization: "IBM",
         issueDate: "Feb 2025",
         image: "images/C10.png",
       },
-
-
       {
         id: 12,
         title: "Operating System Basics",
-        organization: "CISCO",
-        issueDate: "April 2025",
+        organization: "Cisco Networking Academy",
+        issueDate: "Apr 2025",
         image: "images/C12.png",
       },
-
       {
         id: 13,
         title: "Networking Basics",
-        organization: "CISCO",
-        issueDate: "April 2025",
+        organization: "Cisco Networking Academy",
+        issueDate: "Apr 2025",
         image: "images/C13.png",
       },
-
       {
         id: 14,
         title: "Cisco AICTE Virtual Internship Program 2025",
-        organization: "CISCO Networking Academy",
+        organization: "Cisco Networking Academy",
         issueDate: "Aug 2025",
         image: "images/cisco.png",
       },
-
       {
         id: 15,
         title: "Cyber Security and Privacy",
@@ -195,56 +186,48 @@ function setupCertificateModal() {
         issueDate: "Dec 2025",
         image: "images/nptel1.png",
       },
-
       {
         id: 16,
         title: "Introduction to CyberSecurity",
-        organization: "CISCO Networking Academy",
+        organization: "Cisco Networking Academy",
         issueDate: "Aug 2025",
-        image: "images/cisco.png",
+        image: "images/cisco1.png",
       },
-
       {
         id: 17,
         title: "CyberSecurity Fundamentals: Apprentice",
         organization: "Palo Alto Networks",
-        issueDate: "June 2025",
+        issueDate: "Jun 2025",
         image: "images/palo1.png",
       },
-
       {
         id: 18,
-        title: "AWS Academy Graduate - Cloud Foundations - Training Badge",
-        organization: "AWS ACADEMY",
+        title: "AWS Academy Graduate — Cloud Foundations",
+        organization: "AWS Academy",
         issueDate: "Oct 2025",
         image: "images/aws1.png",
       },
-
       {
         id: 19,
-        title: "FCF- Getting Started in Cybersecurity 3.0",
-        organization: "FORTINET Training Institute",
+        title: "FCF — Getting Started in Cybersecurity 3.0",
+        organization: "Fortinet Training Institute",
         issueDate: "Sep 2025",
         image: "images/fortinet1.png",
       },
-
       {
         id: 20,
         title: "Network Security Associate Virtual Internship",
-        organization: "AICTE via Eduskills by FORTINET",
+        organization: "Fortinet (AICTE / EduSkills)",
         issueDate: "Sep 2025",
         image: "images/eduskill1.png",
       },
-
       {
         id: 21,
         title: "CyberSecurity Virtual Internship",
-        organization: "AICTE via Eduskills by Palo Alto Networks",
-        issueDate: "June 2025",
+        organization: "Palo Alto Networks (AICTE / EduSkills)",
+        issueDate: "Jun 2025",
         image: "images/eduskill2.png",
       },
-
-
     ]
 
     // Open modal when view button is clicked
@@ -281,88 +264,95 @@ function setupCertificateModal() {
         document.body.style.overflow = "auto" // Re-enable scrolling
       }
     })
+
+    // Close modal on Escape key
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.style.display === "flex") {
+        modal.style.display = "none"
+        document.body.style.overflow = "auto"
+      }
+    })
   }
 }
 
-// Contact Form Functionality
-function setupContactForm() {
-  const contactForm = document.getElementById("contact-form");
+// Certificate Filtering, Search & Sorting Functionality
+let certFilterController = null
+function setupCertificateFilters() {
+  if (certFilterController) certFilterController.abort()
+  certFilterController = new AbortController()
+  const { signal } = certFilterController
 
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+  const filterButtons = document.querySelectorAll(".btn-cert-filter")
+  const grid = document.getElementById("certificates-grid")
+  const searchInput = document.getElementById("cert-search")
+  const sortSelect = document.getElementById("cert-sort")
+  const countStatus = document.getElementById("cert-count-status")
+  const emptyState = document.getElementById("cert-empty-state")
 
-      const name = document.getElementById("name").value;
-      const email = document.getElementById("email").value;
-      const message = document.getElementById("message").value;
+  if (!grid) return
+  const cards = Array.from(grid.querySelectorAll(".certificate-card[data-category]"))
+  if (cards.length === 0) return
 
-      // Save form data to Firebase
+  const currentActiveBtn = document.querySelector(".btn-cert-filter.active")
+  let activeFilter = currentActiveBtn ? (currentActiveBtn.getAttribute("data-filter") || "all") : "all"
 
-      // Show success popup (custom, not alert)
+  function applyControls() {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : ""
+    const sortBy = sortSelect ? sortSelect.value : "featured"
 
-      // Reset the form
-      contactForm.reset();
-    });
+    // Sort DOM order
+    const sorted = [...cards].sort((a, b) => {
+      if (sortBy === "newest") {
+        return (b.dataset.date || "").localeCompare(a.dataset.date || "") || Number(a.dataset.rank) - Number(b.dataset.rank)
+      }
+      if (sortBy === "oldest") {
+        return (a.dataset.date || "").localeCompare(b.dataset.date || "") || Number(a.dataset.rank) - Number(b.dataset.rank)
+      }
+      if (sortBy === "org") {
+        return (a.dataset.org || "").localeCompare(b.dataset.org || "") || (a.dataset.title || "").localeCompare(b.dataset.title || "")
+      }
+      return Number(a.dataset.rank) - Number(b.dataset.rank)
+    })
+
+    let visible = 0
+    sorted.forEach((card) => {
+      const categories = (card.dataset.category || "").split(",").map((c) => c.trim())
+      const matchesCat = activeFilter === "all" || categories.includes(activeFilter)
+      const haystack = `${card.dataset.title || ""} ${card.dataset.org || ""} ${card.dataset.date || ""} ${card.textContent.toLowerCase()}`
+      const matchesQuery = !query || haystack.includes(query)
+      const show = matchesCat && matchesQuery
+
+      card.style.display = show ? "flex" : "none"
+      if (show) visible++
+      grid.appendChild(card)
+    })
+
+    if (countStatus) {
+      countStatus.textContent = `Showing ${visible} of ${cards.length} certificates`
+    }
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", visible > 0)
+    }
   }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((btn) => btn.classList.remove("active"))
+      button.classList.add("active")
+      activeFilter = button.getAttribute("data-filter") || "all"
+      applyControls()
+    }, { signal })
+  })
+
+  if (searchInput) searchInput.addEventListener("input", applyControls, { signal })
+  if (sortSelect) sortSelect.addEventListener("change", applyControls, { signal })
+
+  applyControls()
 }
-
-// ===== Image Protection (basic) =====
-document.addEventListener("DOMContentLoaded", () => {
-  // 1) Disable drag on all images
-  document.querySelectorAll("img").forEach((img) => {
-    img.setAttribute("draggable", "false");
-
-    img.addEventListener("dragstart", (e) => {
-      e.preventDefault();
-    });
-  });
-
-  // 2) Disable right click ONLY on images
-  document.addEventListener("contextmenu", (e) => {
-    if (e.target.tagName === "IMG") {
-      e.preventDefault();
-    }
-  });
-
-  // 3) Block opening image in new tab using clicks
-  document.addEventListener("click", (e) => {
-    // if clicked element is image
-    if (e.target.tagName === "IMG") {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-
-    // if image is inside a link (<a>)
-    const link = e.target.closest("a");
-    if (link && link.querySelector("img")) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  });
-
-  // 4) Block middle click (mouse wheel click) on images
-  document.addEventListener("auxclick", (e) => {
-    if (e.target.tagName === "IMG") {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  });
-
-  // 5) Block Ctrl + Click (opens new tab sometimes)
-  document.addEventListener("mousedown", (e) => {
-    if (e.ctrlKey && e.target.tagName === "IMG") {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  });
-});
-
-
 
 // Initialize all functionality when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
   // Initialize Feather icons
-  let feather // Declare feather variable
   if (typeof feather !== "undefined") {
     feather.replace()
   }
@@ -377,6 +367,25 @@ document.addEventListener("DOMContentLoaded", () => {
   setupThemeToggle()
   setupMobileMenu()
   setupProjectFilters()
+  setupCertificateFilters()
   setupCertificateModal()
-  setupContactForm()
+  setupReveal()
 })
+
+function setupReveal() {
+  const nodes = document.querySelectorAll(".section, .proof-section, .focus-card, .card")
+  if (!nodes.length || !("IntersectionObserver" in window)) return
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+  nodes.forEach((node) => node.classList.add("reveal"))
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible")
+        observer.unobserve(entry.target)
+      }
+    })
+  }, { threshold: 0.12 })
+
+  nodes.forEach((node) => observer.observe(node))
+}

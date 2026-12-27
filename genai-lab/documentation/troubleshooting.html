@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting Guide — DataVault | AI &amp; Security Lab</title>
+  <meta name="description" content="DataVault troubleshooting guide — connection failures, authentication errors, performance issues, and backup job failures.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="../index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="index.html">Documentation</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Troubleshooting Guide</span>
+        </div>
+
+        <div class="article-header">
+          <span class="doc-type-badge doc-type-troubleshoot">Troubleshooting</span>
+          <h1 class="article-title">DataVault Troubleshooting Guide</h1>
+          <p class="article-subtitle">Structured resolution procedures for the most common DataVault issues — connection failures, authentication errors, performance degradation, and backup failures.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> Last updated: November 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 10 min read</span>
+          </div>
+          <div class="article-tags">
+            <span class="tag">Troubleshooting</span><span class="tag">DataVault</span><span class="tag">Debugging</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div>This guide uses a consistent format: <strong>Problem → Symptoms → Possible Causes → Resolution → Verification</strong>. Work through the resolution steps in order before moving to the next possible cause.</div>
+          </div>
+
+          <h2 id="service-fails-to-start">Problem 1: DataVault Service Fails to Start</h2>
+
+          <h3 id="symptoms-1">Symptoms</h3>
+          <ul>
+            <li><code>systemctl status datavault</code> shows <code>failed</code> or <code>activating</code> indefinitely</li>
+            <li>The web dashboard is not accessible at <code>https://&lt;server&gt;:8443</code></li>
+            <li>No DataVault process appears in <code>ps aux | grep datavault</code></li>
+          </ul>
+
+          <h3 id="causes-1">Possible Causes</h3>
+          <ol>
+            <li>Database is not running or unreachable</li>
+            <li>Port 8443 or 9443 is already in use by another process</li>
+            <li>SSL certificate file is missing or has incorrect permissions</li>
+            <li>Configuration file contains a syntax error</li>
+          </ol>
+
+          <h3 id="resolution-1">Resolution Steps</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Check service logs for the specific error</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+                  <pre><code>sudo journalctl -u datavault -n 100 --no-pager</code></pre>
+                </div>
+                Look for lines beginning with <code>ERROR</code> or <code>FATAL</code>. These identify the root cause.
+              </div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Verify the database is running</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+                  <pre><code>sudo systemctl status postgresql
+psql -h localhost -U dvadmin -d datavault -c "SELECT 1;"</code></pre>
+                </div>
+                If PostgreSQL is not running, start it with <code>sudo systemctl start postgresql</code> before retrying DataVault.
+              </div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Check for port conflicts</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+                  <pre><code>sudo ss -tlnp | grep -E '8443|9443'</code></pre>
+                </div>
+                If another process occupies port 8443, either stop that process or change DataVault's <code>server.port</code> in <code>datavault.conf</code>.
+              </div>
+            </li>
+            <li>
+              <div class="step-num">4</div>
+              <div class="step-body"><strong>Verify SSL certificate permissions</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+                  <pre><code>ls -la /opt/datavault/certs/
+# server.crt and server.key should be readable by the datavault user</code></pre>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <h3 id="verify-1">Verification</h3>
+          <p>After resolving the issue, start the service and confirm it is running:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>sudo systemctl start datavault
+sudo systemctl status datavault
+# Expected: active (running)</code></pre>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <h2 id="auth-failures">Problem 2: API Authentication Failures (401 Unauthorized)</h2>
+
+          <h3 id="symptoms-2">Symptoms</h3>
+          <ul>
+            <li>All API requests return <code>401 Unauthorized</code></li>
+            <li>The error body contains <code>"code": "TOKEN_EXPIRED"</code> or <code>"code": "INVALID_TOKEN"</code></li>
+          </ul>
+
+          <h3 id="causes-2">Possible Causes</h3>
+          <ol>
+            <li>Bearer token has expired (tokens expire after 3600 seconds)</li>
+            <li>Incorrect token being sent — a development token used against production</li>
+            <li>The token was revoked by an administrator</li>
+          </ol>
+
+          <h3 id="resolution-2">Resolution Steps</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Request a new token</strong>Re-authenticate using the <code>POST /v2/auth/token</code> endpoint. See <a href="api-docs.html#authentication">API Authentication</a>.
+              </div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Confirm you are sending the token correctly</strong>The header must be exactly: <code>Authorization: Bearer &lt;token&gt;</code> — with a space after <code>Bearer</code>.</div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Check whether the token was revoked</strong>Administrators can review active tokens in the dashboard under <strong>Settings → API Tokens</strong>.</div>
+            </li>
+          </ol>
+
+          <div class="section-divider"></div>
+
+          <h2 id="backup-fails">Problem 3: Backup Job Fails with "Snapshot Error"</h2>
+
+          <h3 id="symptoms-3">Symptoms</h3>
+          <ul>
+            <li>Backup job status shows <code>FAILED</code> with error code <code>SNAPSHOT_ERR_005</code></li>
+            <li>The job log contains <code>Insufficient disk space on backup target</code></li>
+          </ul>
+
+          <h3 id="causes-3">Possible Causes</h3>
+          <ol>
+            <li>Backup target storage is full or below the minimum free space threshold (10% by default)</li>
+            <li>The backup target directory does not exist or has incorrect permissions</li>
+            <li>The network path to the backup target is unreachable</li>
+          </ol>
+
+          <h3 id="resolution-3">Resolution Steps</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Check available disk space on the backup target</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+                  <pre><code>df -h /mnt/backup-target</code></pre>
+                </div>
+                If utilization exceeds 90%, archive or delete old snapshots to free space.
+              </div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Review and apply retention policies</strong>Navigate to <strong>Datasets → [Dataset Name] → Retention Policy</strong> and ensure older snapshots are being cleaned up automatically.</div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Retry the backup job</strong>After freeing space, manually trigger a retry from <strong>Jobs → [Job Name] → Retry</strong>.</div>
+            </li>
+          </ol>
+
+          <h3 id="verify-3">Verification</h3>
+          <p>A successful retry will show job status <code>COMPLETED</code> in the dashboard and a new snapshot entry in the dataset snapshot list.</p>
+
+          <div class="section-divider"></div>
+
+          <h2 id="related-info">Related Information</h2>
+          <p>For issues not covered here, collect a diagnostic bundle and contact support:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">bash</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>sudo /opt/datavault/bin/dvctl diagnostics --bundle /tmp/dv-diag.zip --redact-secrets</code></pre>
+          </div>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Documentation</h3>
+          <div class="related-articles">
+            <a href="install-guide.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Installation Guide</span>
+            </a>
+            <a href="cloud-backup.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Cloud Backup &amp; Recovery</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="../articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

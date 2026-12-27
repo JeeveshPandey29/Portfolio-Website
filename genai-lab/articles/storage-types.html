@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Object Storage vs Block Storage vs File Storage | Articles</title>
+  <meta name="description" content="A clear comparison of the three fundamental cloud storage types — block, file, and object — with use cases and a decision guide.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a><span class="breadcrumb-sep">/</span>
+          <span>Storage Types</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Cloud</span>
+          </div>
+          <h1 class="article-title">Object Storage vs Block Storage vs File Storage</h1>
+          <p class="article-subtitle">The three fundamental storage types used in cloud architecture each exist because no single model is optimal for every workload. Understanding the difference determines whether your application performs — or struggles.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> September 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 6 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction: Why Storage Type Matters</h2>
+          <p>When architects talk about "storage" in a cloud context, they are rarely referring to a single concept. Block storage, file storage, and object storage are three distinct paradigms with different access models, consistency guarantees, scalability characteristics, and cost profiles. Choosing the wrong one for a workload is not merely suboptimal — it can make the workload functionally impossible or prohibitively expensive.</p>
+          <p>This article describes each type precisely, compares them directly, and provides a decision guide for matching storage type to workload requirements.</p>
+
+          <h2 id="block-storage">Block Storage</h2>
+          <p>Block storage presents raw storage capacity to the operating system as a volume — a contiguous sequence of fixed-size blocks with no inherent file system or directory structure. The OS or application formats the volume with whatever file system it requires (ext4, NTFS, XFS) and manages the layout of files on top of those blocks.</p>
+
+          <h3 id="block-how-it-works">How It Works</h3>
+          <p>When an application writes data, the OS translates the write into block-level I/O operations targeting specific block addresses on the volume. This happens over a local bus (NVMe, SATA) for physical hardware or over a network fabric (iSCSI, Fibre Channel, or the cloud provider's proprietary protocol) for cloud block storage. The network distance is abstracted: to the OS, the volume appears local.</p>
+
+          <h3 id="block-use-cases">Use Cases</h3>
+          <ul>
+            <li><strong>Relational databases:</strong> Databases like PostgreSQL and MySQL manage their own internal data structures on raw block volumes and require predictable, low-latency I/O.</li>
+            <li><strong>Operating system volumes:</strong> The root volume of a virtual machine must be block storage so the OS can boot and manage its own file system.</li>
+            <li><strong>High-performance applications:</strong> Any workload requiring sub-millisecond I/O latency and consistent IOPS (input/output operations per second).</li>
+          </ul>
+
+          <h3 id="block-examples">Cloud Examples</h3>
+          <p><strong>AWS EBS (Elastic Block Store)</strong> provides block volumes that attach to EC2 instances. Volume types range from general-purpose SSD (gp3) to provisioned IOPS SSD (io2) for high-performance databases. <strong>Azure Managed Disks</strong> offer equivalent functionality with Premium SSD, Standard SSD, and Ultra Disk tiers. <strong>Google Persistent Disk</strong> provides similar capabilities on GCP.</p>
+          <p>A key characteristic of most cloud block storage: a volume is typically attached to one instance at a time (with limited multi-attach exceptions). It does not provide inherent shared access.</p>
+
+          <h2 id="file-storage">File Storage</h2>
+          <p>File storage exposes a file system abstraction — directories, files, and path-based access — over a network protocol. Multiple clients can mount the same file system simultaneously and read or write files using standard POSIX operations or SMB semantics. The storage service manages the underlying block layout internally; clients never deal with blocks.</p>
+
+          <h3 id="file-how-it-works">How It Works</h3>
+          <p>Clients connect to a file server using NFS (common on Linux) or SMB/CIFS (common on Windows). The file system is accessed via a mount point, and file operations (open, read, write, list) are translated into network protocol operations to the file server. Concurrency and locking are managed by the protocol, enabling multiple clients to safely share access to the same files.</p>
+
+          <h3 id="file-use-cases">Use Cases</h3>
+          <ul>
+            <li><strong>Shared application data:</strong> Multiple application servers that need to read or write the same configuration files, uploaded user content, or rendered assets.</li>
+            <li><strong>Home directories:</strong> Enterprise environments where users need their files accessible from any workstation.</li>
+            <li><strong>Content management systems:</strong> CMS platforms that store media assets in a shared file system accessible to multiple web server instances.</li>
+            <li><strong>Legacy application lift-and-shift:</strong> Applications that were designed assuming a shared file system and cannot be easily refactored.</li>
+          </ul>
+
+          <h3 id="file-examples">Cloud Examples</h3>
+          <p><strong>AWS EFS (Elastic File System)</strong> provides NFS-based shared file storage that scales automatically and can be mounted simultaneously by thousands of EC2 instances or containers. <strong>AWS FSx for Windows File Server</strong> provides managed SMB file storage for Windows workloads. <strong>Azure Files</strong> offers both SMB and NFS protocol file shares as a managed service. <strong>Google Filestore</strong> provides managed NFS on GCP.</p>
+
+          <h2 id="object-storage">Object Storage</h2>
+          <p>Object storage abandons the file system hierarchy entirely. Data is stored as discrete objects in a flat namespace (a bucket or container). Each object consists of the data itself, a globally unique key (which can include forward slashes to mimic a directory path), and a rich metadata payload. Objects are accessed via HTTP-based APIs (typically REST), not by mounting a volume or file system.</p>
+
+          <h3 id="object-how-it-works">How It Works</h3>
+          <p>A client puts an object by sending an HTTP PUT or POST request with the object key and data. Retrieval uses HTTP GET with the key. There are no directories — what looks like a folder path in an S3 key like <code>reports/2026/q3/summary.pdf</code> is simply part of the key string. The bucket is the top-level organizational unit, and keys are globally unique within a bucket.</p>
+          <p>Object storage systems are designed for <strong>eventual consistency</strong> (though AWS S3 now offers strong consistency for read-after-write) and for massively distributed storage — data is typically replicated across multiple availability zones automatically.</p>
+
+          <h3 id="object-use-cases">Use Cases</h3>
+          <ul>
+            <li><strong>Backups and archives:</strong> Object storage's flat namespace and HTTP API make it ideal for backup tools that write completed backup sets as objects.</li>
+            <li><strong>Media storage:</strong> Images, video, and audio files accessed via CDN or direct URL are a natural fit for object storage.</li>
+            <li><strong>Data lakes:</strong> Petabyte-scale analytical datasets stored as Parquet or ORC files, queried by tools like AWS Athena or Apache Spark.</li>
+            <li><strong>Static website hosting:</strong> HTML, CSS, and JavaScript files served directly from object storage without a web server.</li>
+            <li><strong>Log and event archival:</strong> High-volume log streams written once and rarely modified.</li>
+          </ul>
+
+          <h3 id="object-examples">Cloud Examples</h3>
+          <p><strong>AWS S3 (Simple Storage Service)</strong> is the reference implementation of cloud object storage. <strong>Google Cloud Storage</strong> and <strong>Azure Blob Storage</strong> offer equivalent capabilities. <strong>Cloudflare R2</strong> and <strong>MinIO</strong> (self-hosted) provide S3-compatible APIs for organizations with specific data sovereignty or cost requirements.</p>
+
+          <h2 id="comparison-table">Comparison: Block vs File vs Object</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Block Storage</th>
+                <th>File Storage</th>
+                <th>Object Storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Access method</strong></td>
+                <td>Volume mount (iSCSI, NVMe)</td>
+                <td>Network file system (NFS, SMB)</td>
+                <td>HTTP API (REST, S3-compatible)</td>
+              </tr>
+              <tr>
+                <td><strong>Namespace</strong></td>
+                <td>Raw blocks; OS manages hierarchy</td>
+                <td>Directory tree</td>
+                <td>Flat (bucket + key)</td>
+              </tr>
+              <tr>
+                <td><strong>Shared access</strong></td>
+                <td>Single instance (typically)</td>
+                <td>Multiple concurrent clients</td>
+                <td>Multiple concurrent clients</td>
+              </tr>
+              <tr>
+                <td><strong>Consistency</strong></td>
+                <td>Strong (local to instance)</td>
+                <td>Protocol-dependent locking</td>
+                <td>Strong read-after-write (S3); eventually consistent (others)</td>
+              </tr>
+              <tr>
+                <td><strong>Latency</strong></td>
+                <td>Sub-millisecond (SSD tiers)</td>
+                <td>Low milliseconds</td>
+                <td>Single-digit to tens of milliseconds</td>
+              </tr>
+              <tr>
+                <td><strong>Scalability</strong></td>
+                <td>Vertical (volume size limits)</td>
+                <td>Moderate horizontal</td>
+                <td>Virtually unlimited horizontal</td>
+              </tr>
+              <tr>
+                <td><strong>Cost</strong></td>
+                <td>Highest per GB</td>
+                <td>Moderate</td>
+                <td>Lowest per GB</td>
+              </tr>
+              <tr>
+                <td><strong>Typical use cases</strong></td>
+                <td>Databases, OS volumes, VMs</td>
+                <td>Shared app data, home dirs, CMS</td>
+                <td>Backups, media, data lakes, static assets</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="how-to-choose">How to Choose: A Decision Guide</h2>
+          <p>Start with the access pattern required by the application:</p>
+          <ol>
+            <li><strong>Does the application need raw block I/O with POSIX semantics?</strong> If yes, use block storage. Databases, VM root volumes, and applications that call <code>fsync()</code> directly fall here.</li>
+            <li><strong>Does the application need a shared, mountable file system accessible by multiple servers simultaneously?</strong> If yes, use file storage (NFS or SMB). CMS platforms and shared configuration scenarios fall here.</li>
+            <li><strong>Is the data written once (or infrequently) and accessed via API or URL, often by many consumers?</strong> If yes, use object storage. Backups, media assets, and data lake files fall here.</li>
+          </ol>
+          <p>Cost is a secondary consideration: object storage is typically 5–10× cheaper per GB than block storage. For large datasets that do not require low-latency random access, object storage is the economically dominant choice.</p>
+
+          <h2 id="backup-context">Backup Context: Why Object Storage Dominates Cloud Backup</h2>
+          <p>Cloud backup tools overwhelmingly write backup data to object storage rather than block or file storage. The reasons are structural:</p>
+          <ul>
+            <li>Backup data is written sequentially in large objects (full or incremental backup sets) — a workload that maps cleanly to the object PUT API.</li>
+            <li>Backups are read rarely and only for recovery — high latency on reads is acceptable.</li>
+            <li>Backup datasets grow indefinitely — object storage scales to petabytes without capacity planning.</li>
+            <li>Object storage lifecycle policies enable automatic tiering from hot to cold (e.g., S3 Standard → S3 Glacier Instant Retrieval → S3 Glacier Deep Archive) as backups age, dramatically reducing long-term retention costs.</li>
+            <li>Versioning and object lock features on S3-compatible stores support ransomware-resistant backup architectures.</li>
+          </ul>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>Block storage provides raw volumes for the OS to format — use it for databases and VM root disks where low-latency IOPS are required.</li>
+            <li>File storage provides a shared, mountable file system over NFS or SMB — use it when multiple servers need concurrent access to the same files.</li>
+            <li>Object storage provides a flat, API-accessible namespace — use it for backups, media, data lakes, and static assets where scale and cost matter more than latency.</li>
+            <li>Each type maps to a different access pattern. Workload access requirements, not cost alone, should drive the initial selection.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Articles</h3>
+          <div class="related-articles">
+            <a href="embeddings-vector-db.html" class="related-article-card"><span class="related-article-label">← Previous</span><span class="related-article-title">Embeddings and Vector Databases Explained</span></a>
+            <a href="backup-vs-dr.html" class="related-article-card"><span class="related-article-label">Next →</span><span class="related-article-title">Backup vs Disaster Recovery</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

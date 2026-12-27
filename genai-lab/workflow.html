@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Writing Workflow | AI &amp; Security Lab</title>
+  <meta name="description" content="A full documentation lifecycle — from requirement gathering to post-publication maintenance, including collaboration patterns with dev, PM, and QA teams.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L0L6M7MFY9');
+  </script>
+</head>
+<body>
+
+  <div id="reading-progress"></div>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="article-content">
+
+        <div class="breadcrumb">
+          <a href="index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Technical Writing Workflow</span>
+        </div>
+
+        <div class="article-header">
+          <div class="doc-type-badge doc-type-guide" style="margin-bottom:0.75rem">
+            <i data-feather="git-branch" class="icon-sm"></i> Workflow Reference
+          </div>
+          <h1 class="article-title">Technical Writing Workflow</h1>
+          <p class="article-subtitle">The full documentation lifecycle — from requirement gathering through understanding, planning, drafting, review, QA, publication, and ongoing maintenance.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+            <span class="article-meta-item"><i data-feather="layers" class="icon-sm"></i> 10 stages</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction</h2>
+          <p>Technical documentation does not begin when you open a text editor and does not end when you click publish. It is a lifecycle — a repeating cycle of discovery, creation, verification, publication, and maintenance. Each stage has distinct activities, distinct stakeholders, and distinct failure modes.</p>
+          <p>The ten stages below describe the complete lifecycle for a documentation task, from initial requirement gathering to post-publication maintenance. This workflow applies whether the document is a 200-word release note or a 50-page integration guide.</p>
+
+          <h2 id="lifecycle">Documentation Lifecycle</h2>
+
+          <div class="workflow-timeline">
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">1</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Requirement Gathering</div>
+                <div class="workflow-step-desc">Meet with product managers, engineers, and support teams to understand what needs to be documented, who the audience is, and what the deadline is. Identify whether the document is a new creation or an update to an existing document. Clarify scope: what is in scope, what is explicitly out of scope, and what decisions are deferred. A requirement gathering session that produces a clear scope statement saves significant rework later.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">2</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Understanding Product Functionality</div>
+                <div class="workflow-step-desc">Study the product before writing about it. Use the product, review specifications, watch feature demos, read the engineering design document, and ask engineers direct questions. Never write documentation about something you have not understood end-to-end — the gaps in your understanding become gaps in the documentation. For complex features, schedule a dedicated walkthrough with the engineering lead. Take notes using your own words, not the engineer's jargon, to surface gaps in your understanding immediately.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">3</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Research and Information Verification</div>
+                <div class="workflow-step-desc">Cross-reference information from multiple sources before writing. Verify version numbers, parameter names, CLI syntax, and behavioral descriptions with the engineering team. Do not rely solely on a specification document — specifications describe intended behavior, not current behavior. If a spec says a command takes three flags and the actual product takes four, the spec is wrong. Verify against the actual product.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">4</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Documentation Planning</div>
+                <div class="workflow-step-desc">Choose the appropriate document type for the content: installation guide, API reference, release notes, troubleshooting guide, conceptual overview, or how-to guide. Create a structured outline before writing. Identify reusable content from the existing documentation library that can be single-sourced rather than duplicated. Plan the review timeline: when will the first draft be ready, when is SME review scheduled, and what is the publication deadline?</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">5</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Drafting</div>
+                <div class="workflow-step-desc">Write the first complete draft following the style guide and the appropriate template for the document type. Focus on completeness in the first pass — get all the necessary information on the page in the right structure before refining prose quality. It is easier to edit a complete rough draft than to write around a gap. Use active voice, present tense, and imperative mood for steps from the start — these are harder to retrofit than structure.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">6</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Technical Review</div>
+                <div class="workflow-step-desc">Share the draft with the subject-matter expert — the engineer who built the feature or the product manager who owns it — for technical accuracy review. This is not an editorial review; it is a factual verification. Document all SME feedback formally, track it in your review tool (GitHub PR comments, Google Docs suggestions, Confluence comments), and resolve every comment before moving forward. Never publish a document with open SME comments.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">7</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Editing and Style Checks</div>
+                <div class="workflow-step-desc">Apply editorial review after technical accuracy is confirmed. Check for: active voice throughout, consistent terminology (no synonym drift), correct heading hierarchy, proper use of notes and warnings vs. plain prose, sentence length and readability, and consistency with the style guide. Run a readability score (target Flesch-Kincaid Grade 8–10 for most technical docs). This stage is about clarity and consistency, not accuracy — accuracy was addressed in technical review.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">8</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">QA Validation</div>
+                <div class="workflow-step-desc">Reproduce every procedure in the document using the actual product in a representative environment. Run the installation steps from start to finish. Execute the API calls described in the API reference. Follow the troubleshooting steps until the issue resolves. Verify that expected results match actual product behavior. Fix every discrepancy before publishing. A procedure that fails at step 3 in QA will fail for your customers — and it will reach them faster, because they will find it before you do.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">9</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Publishing</div>
+                <div class="workflow-step-desc">Publish through the organization's documentation publishing pipeline. Tag the document with version, publication date, and relevant metadata (product version, platform, document type). Announce updates to stakeholders — support teams, customer success, and relevant engineering teams — so they know the new documentation exists. For major new documents, include a summary of what is covered and where to find it.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">10</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Maintenance</div>
+                <div class="workflow-step-desc">Documentation degrades over time as products change. Schedule periodic review dates at publication time — for example, "review at the next major release or in six months, whichever comes first." Monitor support tickets and user feedback channels for documentation gaps: if the same question appears repeatedly in support, the documentation either does not cover it or covers it poorly. Update when product behavior changes. Archive or deprecate outdated documents with a clear pointer to the replacement.</div>
+              </div>
+            </div>
+
+          </div><!-- end workflow-timeline -->
+
+          <h2 id="collaboration">Collaboration</h2>
+          <p>Technical writing is inherently a team sport. The technical writer does not own the product knowledge — engineers do. The technical writer does not own the scope — product managers do. The technical writer does not own the test environment — QA engineers do. The technical writer's role is to synthesize contributions from all of these stakeholders into clear, accurate, usable documentation.</p>
+
+          <div class="callout callout-tip">
+            <i data-feather="users" class="callout-icon"></i>
+            <div>
+              <strong>Collaboration roles:</strong> Engineers provide technical truth — they know how the product actually works. Product managers define scope and priority — they know what matters to users and what the deadline is. QA engineers validate procedure accuracy — they know whether the documented steps produce the expected results. A technical writer who works in isolation from all three produces documentation that is structurally sound but factually unreliable.
+            </div>
+          </div>
+
+          <p>Building strong working relationships with these stakeholders is as important as writing skill. Engineers are more responsive to review requests from writers who ask precise questions rather than vague ones. ("In step 4, when the command succeeds, what does the terminal output exactly say?" is a better question than "Is this correct?") Product managers are more likely to include documentation in sprint planning when the writer has demonstrated that documentation gaps become support tickets. QA engineers are natural allies — they share the same goal of ensuring that documented behavior matches actual behavior.</p>
+
+          <h2 id="tools">Tools by Phase</h2>
+          <p>The following table lists typical tools used in each phase of the documentation lifecycle. These are common choices, not prescriptions — the right tool depends on the organization's existing stack.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Common Tools</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Planning</strong></td>
+                <td>Jira, Confluence, Google Docs</td>
+                <td>Track documentation tasks alongside engineering tasks for visibility</td>
+              </tr>
+              <tr>
+                <td><strong>Writing</strong></td>
+                <td>Markdown, AsciiDoc, DITA, VS Code</td>
+                <td>Docs-as-code workflows enable version control and PR-based review</td>
+              </tr>
+              <tr>
+                <td><strong>Review</strong></td>
+                <td>Google Docs comments, GitHub PRs, Confluence inline comments</td>
+                <td>Async review is more efficient than synchronous meetings for most review cycles</td>
+              </tr>
+              <tr>
+                <td><strong>QA</strong></td>
+                <td>The actual product, staging environments</td>
+                <td>QA must be performed on a representative environment, not a developer's local machine</td>
+              </tr>
+              <tr>
+                <td><strong>Publishing</strong></td>
+                <td>Confluence, GitBook, ReadTheDocs, Docusaurus</td>
+                <td>Choice depends on audience (internal vs. external) and source format (Markdown vs. DITA)</td>
+              </tr>
+              <tr>
+                <td><strong>Maintenance</strong></td>
+                <td>Analytics, support ticket review, version control history</td>
+                <td>Page analytics and support ticket frequency identify which documents need attention first</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div><!-- end prose -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted-foreground);margin-bottom:1rem">Related Pages</h3>
+          <div class="related-articles">
+            <a href="style-guide.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Documentation Style Guide</span>
+            </a>
+            <a href="ai-assistant.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">AI Documentation Assistant</span>
+            </a>
+            <a href="quality-checker.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Documentation Quality Checker</span>
+            </a>
+            <a href="documentation/index.html" class="related-article-card">
+              <span class="related-article-label">Showcase</span>
+              <span class="related-article-title">Technical Documentation Samples</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div><!-- end article-layout -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../index.html" class="footer-nav-link">Home</a>
+            <a href="../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../experience.html" class="footer-nav-link">Experience</a>
+            <a href="articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="genai-lab.js"></script>
+
+</body>
+</html>

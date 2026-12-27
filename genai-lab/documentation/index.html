@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Documentation Showcase | AI &amp; Security Lab</title>
+  <meta name="description" content="Professional documentation samples — installation guides, API docs, release notes, troubleshooting guides, and cloud backup documentation.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="breadcrumb">
+        <a href="../index.html">AI Lab</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Documentation Showcase</span>
+      </div>
+
+      <div class="disclaimer-banner">
+        <i data-feather="alert-triangle" class="icon-sm" style="flex-shrink:0;margin-top:2px;color:#f59e0b"></i>
+        <span><strong>Note:</strong> All documentation samples use fictional product names (e.g., DataVault, NexAPI). These are original writing samples demonstrating technical writing skills. No real company or proprietary product information is referenced.</span>
+      </div>
+
+      <h1 class="page-title">Technical Documentation Showcase</h1>
+      <p style="text-align:center;color:var(--muted-foreground);margin-top:-1rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto">
+        Five professional documentation samples covering the major document types produced by technical writers in software and cloud infrastructure teams.
+      </p>
+
+      <!-- Search -->
+      <div class="blog-search-wrapper">
+        <i data-feather="search" class="blog-search-icon icon-sm"></i>
+        <input type="search" id="search-input" class="blog-search-input" placeholder="Search documentation…" aria-label="Search documentation">
+      </div>
+
+      <!-- Filter -->
+      <div class="blog-filters">
+        <button class="btn btn-filter btn-tag-filter active" data-tag="all">All</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Guide">Guide</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="API">API Reference</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Release">Release Notes</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Troubleshoot">Troubleshooting</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Cloud">Cloud</button>
+      </div>
+
+      <div class="blog-grid" id="doc-grid">
+
+        <a href="install-guide.html" class="blog-card" data-tags="Guide" data-searchable="Product Installation Configuration Guide Prerequisites System Requirements Troubleshooting DataVault Guide">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="doc-type-badge doc-type-guide">Guide</span>
+          </div>
+          <div class="blog-card-title">Product Installation &amp; Configuration Guide</div>
+          <div class="blog-card-excerpt">Step-by-step instructions for installing and configuring DataVault 3.2 — covering prerequisites, system requirements, configuration parameters, verification, and troubleshooting.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 12 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Updated Nov 2026</span>
+          </div>
+        </a>
+
+        <a href="api-docs.html" class="blog-card" data-tags="API" data-searchable="REST API Documentation Authentication HTTP Methods Endpoints JSON Request Response Status Codes Error Handling NexAPI">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="doc-type-badge doc-type-api">API Reference</span>
+          </div>
+          <div class="blog-card-title">REST API Documentation</div>
+          <div class="blog-card-excerpt">Complete API reference for NexAPI v2 — authentication, HTTP methods, endpoint descriptions, request/response examples, status codes, and error handling patterns.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 15 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Updated Nov 2026</span>
+          </div>
+        </a>
+
+        <a href="release-notes.html" class="blog-card" data-tags="Release" data-searchable="Release Notes New Features Improvements Bug Fixes Known Issues Compatibility DataVault 3.2">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="doc-type-badge doc-type-release">Release Notes</span>
+          </div>
+          <div class="blog-card-title">Product Release Notes — DataVault 3.2</div>
+          <div class="blog-card-excerpt">Release overview for DataVault 3.2 — new features, performance improvements, resolved defects, known issues, and compatibility matrix.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Updated Nov 2026</span>
+          </div>
+        </a>
+
+        <a href="troubleshooting.html" class="blog-card" data-tags="Troubleshoot" data-searchable="Troubleshooting Guide Problem Symptoms Causes Resolution Steps Verification DataVault">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="doc-type-badge doc-type-troubleshoot">Troubleshooting</span>
+          </div>
+          <div class="blog-card-title">Troubleshooting Guide</div>
+          <div class="blog-card-excerpt">Structured resolution guides for common DataVault issues — connection failures, authentication errors, performance degradation, and backup job failures.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 10 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Updated Nov 2026</span>
+          </div>
+        </a>
+
+        <a href="cloud-backup.html" class="blog-card" data-tags="Cloud" data-searchable="Cloud Backup Recovery Strategies Data Retention Disaster Recovery Security CloudStore">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="doc-type-badge doc-type-cloud">Cloud</span>
+          </div>
+          <div class="blog-card-title">Cloud Backup &amp; Recovery Documentation</div>
+          <div class="blog-card-excerpt">Concepts, strategies, and procedures for cloud backup and disaster recovery using CloudStore — backup policies, RPO/RTO, retention, and security considerations.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 14 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Updated Nov 2026</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div id="no-results" class="no-results">
+        <i data-feather="search" style="width:2rem;height:2rem;color:var(--muted-foreground);margin-bottom:0.75rem"></i>
+        <p>No documents match your search. Try a different term.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="../articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

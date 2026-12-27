@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation Quality Checker | AI &amp; Security Lab</title>
+  <meta name="description" content="DocQC — a Python CLI tool for automated documentation quality analysis, with a live JavaScript-based browser demo.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L0L6M7MFY9');
+  </script>
+</head>
+<body>
+
+  <div id="reading-progress"></div>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="article-content">
+
+        <div class="breadcrumb">
+          <a href="index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Documentation Quality Checker</span>
+        </div>
+
+        <!-- Disclaimer Banner -->
+        <div class="disclaimer-banner">
+          <i data-feather="info" class="icon" style="color:#f59e0b;flex-shrink:0;margin-top:0.1rem"></i>
+          <div>
+            <strong>Two separate implementations.</strong> This page showcases a Python documentation linting tool (planned / in development) and includes a live JavaScript-based demo in the browser. The JS demo and Python tool are separate implementations — the JS demo runs entirely in your browser and does not call any external service.
+          </div>
+        </div>
+
+        <div class="article-header">
+          <div class="doc-type-badge doc-type-guide" style="margin-bottom:0.75rem">
+            <i data-feather="check-square" class="icon-sm"></i> Python Tool + JS Demo
+          </div>
+          <h1 class="article-title">Documentation Quality Checker</h1>
+          <p class="article-subtitle">DocQC is a Python CLI tool for automated documentation quality analysis. It validates heading hierarchy, passive voice, sentence length, broken links, missing metadata, and more — giving documentation teams a fast, repeatable linting pipeline.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+            <span class="article-meta-item"><i data-feather="code" class="icon-sm"></i> Python · JavaScript</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="project-overview">Project Overview</h2>
+          <p>Technical documentation accumulates quality issues over time: heading hierarchies break when documents are merged, passive voice creeps in during rushed edits, link rot makes troubleshooting guides useless, and missing prerequisites leave readers stranded at step one. Manual review catches these issues — but manual review is slow, inconsistent, and easy to skip under deadline pressure.</p>
+          <p>DocQC solves this by bringing software engineering discipline to documentation: a linter that runs in CI, enforces configurable rules, and produces structured reports. The goal is to make documentation quality measurable and to catch regressions before they reach readers.</p>
+
+          <h2 id="features">Features</h2>
+          <p>DocQC implements the following quality checks:</p>
+          <ul style="list-style:none;padding-left:0">
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Markdown validation — ensures files are syntactically valid Markdown</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Heading hierarchy checks — detects skipped heading levels (H1 → H3 without H2)</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Broken-link detection — validates internal and external hyperlinks</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Missing metadata detection — flags documents without required frontmatter fields</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Terminology consistency — detects mixed usage of synonymous terms</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Basic style-guide checks — passive voice detection, second-person usage, imperative mood in steps</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Long sentence warnings — flags sentences exceeding 35 words</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Missing prerequisites detection — flags procedures that lack a prerequisites section</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Missing expected-result checks — identifies procedure steps without expected results</li>
+            <li style="padding:0.35rem 0"><span style="color:#22c55e;font-weight:700;margin-right:0.5rem">✓</span> Duplicate heading detection — catches repeated headings that break document navigation</li>
+          </ul>
+
+          <h2 id="architecture">Architecture</h2>
+          <p>DocQC is a Python CLI application built with <code>argparse</code> for command-line argument handling, <code>python-markdown</code> for AST-based Markdown parsing, and <code>requests</code> for external link validation. Rules are implemented as independent modules to make the rule set configurable and extensible. Output is available in JSON, YAML, or human-readable terminal format.</p>
+
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">Project Structure</span>
+              <button class="btn-copy-code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre><code>docqc/
+├── docqc/
+│   ├── __init__.py
+│   ├── cli.py          # argparse entry point
+│   ├── parser.py       # markdown parsing
+│   ├── rules/
+│   │   ├── headings.py
+│   │   ├── links.py
+│   │   ├── style.py
+│   │   └── metadata.py
+│   └── reporter.py     # JSON/YAML/terminal output
+├── tests/
+├── pyproject.toml
+└── README.md</code></pre>
+          </div>
+
+          <h2 id="code-examples">Python Code Examples</h2>
+
+          <h3 id="installation">Installation</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">Shell</span>
+              <button class="btn-copy-code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre><code>pip install docqc</code></pre>
+          </div>
+          <p style="font-size:0.8125rem;color:var(--muted-foreground);margin-top:-0.5rem">Note: The package name is planned. DocQC is currently in development and has not yet been published to PyPI.</p>
+
+          <h3 id="basic-usage">Basic Usage</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">Shell</span>
+              <button class="btn-copy-code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre><code># Check a directory of Markdown files, output JSON
+docqc check ./docs/ --output json
+
+# Check a single file with terminal output
+docqc check ./docs/installation.md
+
+# Check with a custom rules config
+docqc check ./docs/ --config .docqc.yml --output yaml
+
+# Check only specific rule categories
+docqc check ./docs/ --rules headings,style,links</code></pre>
+          </div>
+
+          <h3 id="heading-rule-source">Heading Hierarchy Rule — Source Example</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">Python</span>
+              <button class="btn-copy-code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre><code>"""
+docqc/rules/headings.py
+Checks heading hierarchy for skipped levels and duplicate headings.
+"""
+import re
+from dataclasses import dataclass
+from typing import List
+
+
+@dataclass
+class Issue:
+    line: int
+    level: str       # "error" | "warning" | "info"
+    message: str
+
+
+def check_heading_hierarchy(markdown_text: str) -> List[Issue]:
+    """
+    Scan a Markdown document for heading-related issues.
+
+    Rules enforced:
+      - Exactly one H1 per document
+      - No skipped heading levels (e.g., H1 -> H3 without H2)
+      - No duplicate heading text within the same document
+    """
+    issues: List[Issue] = []
+    lines = markdown_text.splitlines()
+
+    seen_headings: list[str] = []
+    prev_level: int = 0
+    h1_count: int = 0
+
+    for line_num, line in enumerate(lines, start=1):
+        match = re.match(r'^(#{1,6})\s+(.+)', line)
+        if not match:
+            continue
+
+        level = len(match.group(1))   # number of # characters
+        text  = match.group(2).strip()
+
+        # Rule 1: Count H1s
+        if level == 1:
+            h1_count += 1
+
+        # Rule 2: Check for skipped levels
+        if prev_level > 0 and level > prev_level + 1:
+            issues.append(Issue(
+                line=line_num,
+                level="warning",
+                message=(
+                    f"Heading level jumps from H{prev_level} to H{level}. "
+                    f"Skipping heading levels breaks screen-reader navigation."
+                )
+            ))
+
+        # Rule 3: Check for duplicate headings
+        normalized = text.lower()
+        if normalized in seen_headings:
+            issues.append(Issue(
+                line=line_num,
+                level="error",
+                message=f'Duplicate heading: "{text}". Each heading must be unique.'
+            ))
+        else:
+            seen_headings.append(normalized)
+
+        prev_level = level
+
+    # Rule 1 result: enforce exactly one H1
+    if h1_count == 0:
+        issues.append(Issue(line=0, level="error",
+                            message="Document has no H1 title."))
+    elif h1_count > 1:
+        issues.append(Issue(line=0, level="warning",
+                            message=f"Document has {h1_count} H1 headings. Use exactly one."))
+
+    return issues</code></pre>
+          </div>
+
+          <h2 id="sample-io">Sample Input / Output</h2>
+          <h3>Sample Markdown Input</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">Markdown</span>
+              <button class="btn-copy-code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre><code># Installation Guide
+
+The application can be installed by running the install script which should be executed with administrator privileges.
+
+### Configure the application
+
+Edit the YAML file and set the required values.
+
+## Verify the installation
+
+Run systemctl status myapp to check if the application is running.</code></pre>
+          </div>
+
+          <h3>Resulting JSON Output</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">JSON</span>
+              <button class="btn-copy-code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre><code>{
+  "file": "installation-guide.md",
+  "summary": {
+    "errors": 0,
+    "warnings": 3,
+    "info": 2,
+    "passed": false
+  },
+  "issues": [
+    {
+      "line": 3,
+      "level": "warning",
+      "rule": "style.passive_voice",
+      "message": "Possible passive voice: 'can be installed'. Prefer active: 'Run the install script'."
+    },
+    {
+      "line": 5,
+      "level": "warning",
+      "rule": "headings.hierarchy",
+      "message": "Heading jumps from H1 to H3. Skipping H2 breaks screen-reader navigation."
+    },
+    {
+      "line": 7,
+      "level": "info",
+      "rule": "style.undefined_term",
+      "message": "'the YAML file' is referenced without specifying the file path or name."
+    },
+    {
+      "line": 10,
+      "level": "warning",
+      "rule": "style.inline_code",
+      "message": "Command 'systemctl status myapp' should be wrapped in a code block."
+    },
+    {
+      "line": 0,
+      "level": "info",
+      "rule": "structure.prerequisites",
+      "message": "No 'Prerequisites' section found. Technical guides should state requirements upfront."
+    }
+  ]
+}</code></pre>
+          </div>
+
+          <h2 id="github">GitHub Repository</h2>
+          <div class="card" style="border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;background:var(--card);display:flex;align-items:flex-start;gap:1rem;margin:1rem 0">
+            <div style="width:2.5rem;height:2.5rem;border-radius:var(--radius);background:rgba(59,130,246,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <i data-feather="github" style="color:var(--foreground)"></i>
+            </div>
+            <div>
+              <div style="font-weight:600;margin-bottom:0.35rem">docqc on GitHub</div>
+              <p style="font-size:0.875rem;color:var(--muted-foreground);margin:0">The GitHub repository will be linked here once the project is published. DocQC is currently in active development. The heading hierarchy checker and passive voice detector are feature-complete; link checking and metadata validation are in progress.</p>
+            </div>
+          </div>
+
+          <h2 id="live-demo">Live Browser Demo</h2>
+          <p>The demo below implements a subset of DocQC's rules in JavaScript to demonstrate the concept directly in your browser. Paste any Markdown content and click "Run Quality Check" to see issues flagged in real time.</p>
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div>This browser-based demo implements a subset of DocQC's rules in JavaScript to demonstrate the concept. The production implementation uses Python with a full AST-based Markdown parser, configurable rule sets, and JSON/YAML output.</div>
+          </div>
+
+          <div class="checker-demo">
+            <div class="checker-demo-header">
+              <i data-feather="check-square" class="icon" style="color:var(--primary)"></i>
+              <span class="checker-demo-title">DocQC — Browser Demo</span>
+              <span class="checker-demo-badge">Runs in Browser · No Server</span>
+            </div>
+            <div class="checker-input-area">
+              <label for="checker-input" style="display:block;font-size:0.8125rem;font-weight:600;margin-bottom:0.5rem;color:var(--foreground)">Markdown Input</label>
+              <textarea
+                id="checker-input"
+                class="checker-textarea"
+                placeholder="Paste your Markdown content here...&#10;&#10;Try pasting a document with:&#10;- Missing H1 heading&#10;- Skipped heading levels (H1 then H3)&#10;- Passive voice sentences&#10;- Long sentences over 35 words&#10;- CLI commands outside code blocks"
+              ></textarea>
+              <button id="run-checker" class="btn btn-primary" style="margin-top:1rem">
+                <i data-feather="play" class="icon-sm"></i> Run Quality Check
+              </button>
+            </div>
+            <div id="checker-results" class="checker-results"></div>
+          </div>
+
+        </div><!-- end prose -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted-foreground);margin-bottom:1rem">Related Pages</h3>
+          <div class="related-articles">
+            <a href="ai-assistant.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">AI Documentation Assistant</span>
+            </a>
+            <a href="workflow.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Technical Writing Workflow</span>
+            </a>
+            <a href="style-guide.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Documentation Style Guide</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div><!-- end article-layout -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../index.html" class="footer-nav-link">Home</a>
+            <a href="../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../experience.html" class="footer-nav-link">Experience</a>
+            <a href="articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="genai-lab.js"></script>
+
+</body>
+</html>

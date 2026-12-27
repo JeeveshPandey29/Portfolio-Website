@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Documentation Assistant | AI &amp; Security Lab</title>
+  <meta name="description" content="A proposed AI-assisted documentation workflow — from raw technical notes to publication-ready content with mandatory human review gates.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L0L6M7MFY9');
+  </script>
+</head>
+<body>
+
+  <div id="reading-progress"></div>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="article-content">
+
+        <div class="breadcrumb">
+          <a href="index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>AI Documentation Assistant</span>
+        </div>
+
+        <!-- Disclaimer Banner -->
+        <div class="disclaimer-banner">
+          <i data-feather="alert-triangle" class="icon" style="color:#f59e0b;flex-shrink:0;margin-top:0.1rem"></i>
+          <div>
+            <strong>Proposed Workflow — Not a Deployed System.</strong> This page showcases a proposed workflow for AI-assisted documentation. It is not a deployed AI system. No LLM API calls are made anywhere on this page. The interactive prototype below is a pure frontend simulation.
+          </div>
+        </div>
+
+        <div class="article-header">
+          <div class="doc-type-badge doc-type-guide" style="margin-bottom:0.75rem">
+            <i data-feather="zap" class="icon-sm"></i> AI Workflow
+          </div>
+          <h1 class="article-title">AI Documentation Assistant</h1>
+          <p class="article-subtitle">A proposed nine-stage workflow for using AI to assist in technical documentation — with human oversight at every stage and a mandatory human review gate before publication.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 6 min read</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="overview">Overview</h2>
+          <p>This page showcases a proposed workflow for using AI to assist in technical documentation. The workflow is designed with human oversight at every stage — AI performs time-consuming pattern-matching and drafting tasks, while humans retain responsibility for factual accuracy, product knowledge, and final publication decisions.</p>
+          <p>The goal is not to replace the technical writer. It is to handle the mechanical parts of documentation — initial structuring, grammar passes, completeness checking — so the technical writer can focus on what requires domain expertise: verifying accuracy, filling knowledge gaps, and making judgment calls about how to explain something clearly.</p>
+
+          <h2 id="workflow">Nine-Stage Workflow</h2>
+          <p>The workflow below represents the full lifecycle of an AI-assisted documentation task, from raw input to publication-ready output.</p>
+
+          <div class="workflow-timeline">
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">1</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Input raw technical notes</div>
+                <div class="workflow-step-desc">The subject-matter expert (SME) or engineer provides structured notes covering the feature description, parameters, expected behavior, edge cases, and any known limitations. The quality of the output depends directly on the completeness of this input.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">2</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Identify intended audience</div>
+                <div class="workflow-step-desc">Determine whether the document is for developers, system administrators, end users, or internal teams. Audience affects terminology, assumed knowledge level, the depth of technical detail, and the overall tone. A document written for sysadmins reads very differently from one written for developers.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">3</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Generate structured documentation</div>
+                <div class="workflow-step-desc">AI uses the notes and audience context to generate a first draft following the appropriate documentation template — installation guide, API reference, release notes, troubleshooting guide, and so on. The template determines which sections are required and in what order.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">4</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Organize into reusable sections</div>
+                <div class="workflow-step-desc">The draft is structured into discrete, reusable content modules: prerequisites, procedures, verification steps, troubleshooting, and related articles. Modular structure enables single-sourcing — the same prerequisite section can be reused across multiple documents without duplication.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">5</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Check grammar and readability</div>
+                <div class="workflow-step-desc">AI checks for passive voice constructions, sentence complexity, reading level (target: Grade 8–10 for most technical docs), and terminology consistency against the style guide. This is mechanical work that AI handles reliably — freeing the editor for substantive review.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">6</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Identify missing steps and prerequisites</div>
+                <div class="workflow-step-desc">AI analyzes the procedure for structural gaps: missing steps, missing expected results, missing prerequisites, and undefined terms. It cross-references the procedure against the input notes to flag items that were mentioned in the notes but are absent from the draft.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">7</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Flag potentially unsupported claims</div>
+                <div class="workflow-step-desc">AI identifies statements that make claims about performance, compatibility, or behavior that are not supported by the provided input notes. Examples: assertions about speed improvements, claims that a feature works on all platforms, statements that something "always" or "never" happens.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">8</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Generate review checklist</div>
+                <div class="workflow-step-desc">A document-type-specific review checklist is generated for the human reviewer. The checklist is tailored to the document type: an API reference checklist differs from an installation guide checklist. The reviewer works through the checklist before approving the draft for publication.</div>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="workflow-step-connector">
+                <div class="workflow-step-num">9</div>
+                <div class="workflow-step-line"></div>
+              </div>
+              <div class="workflow-step-content">
+                <div class="workflow-step-title">Human verification required before publication</div>
+                <div class="workflow-step-desc">A human technical writer and SME review the draft against the generated checklist. Every item must be resolved. The document is approved for publication only after this review is complete. This step is not optional and cannot be delegated back to AI.</div>
+              </div>
+            </div>
+
+          </div><!-- end workflow-timeline -->
+
+          <h2 id="why-human-review">Why Human Review Is Mandatory</h2>
+          <p>Steps 1 through 8 are AI-assisted — they reduce the time and effort required to produce a first draft and catch common structural and stylistic issues. Step 9 is different in kind, not just in degree.</p>
+          <p>Human review is mandatory because AI systems cannot do the things that matter most in technical documentation:</p>
+          <ul>
+            <li><strong>Execute the procedure.</strong> AI cannot run the installation steps, observe whether they work, and verify that the expected results match actual product behavior. A procedure that looks correct on paper may fail at step 4 in a real environment.</li>
+            <li><strong>Verify product knowledge.</strong> AI does not know your product. It knows language patterns. If the input notes describe a feature that was removed in the last release, the AI will write documentation for a feature that no longer exists.</li>
+            <li><strong>Resolve ambiguity.</strong> When the input notes are incomplete or ambiguous, AI fills in the gaps with plausible-sounding content. A human reviewer needs to catch these fabrications and correct them with accurate information.</li>
+            <li><strong>Make judgment calls.</strong> Some information is sensitive, some is legally significant, and some requires a decision about what level of detail is appropriate for the audience. These are human decisions.</li>
+          </ul>
+
+          <div class="callout callout-warning">
+            <i data-feather="alert-triangle" class="callout-icon"></i>
+            <div>
+              <strong>AI cannot verify that a documented procedure works correctly.</strong> It cannot execute steps, observe outputs, or detect whether documentation describes a feature that no longer exists. Human technical review is not optional.
+            </div>
+          </div>
+
+          <h2 id="interactive-prototype">Interactive Prototype (Simulated)</h2>
+          <p>The demo below simulates how the AI-assisted drafting step (step 3) might work in a real implementation. Enter raw technical notes in the input area and click the button to see a simulated structured documentation draft. This is a pure frontend demonstration — no AI API calls are made.</p>
+
+          <div class="checker-demo">
+            <div class="checker-demo-header">
+              <i data-feather="cpu" class="icon" style="color:var(--primary)"></i>
+              <span class="checker-demo-title">Documentation Draft Generator</span>
+              <span class="checker-demo-badge">SIMULATION — No API Calls</span>
+            </div>
+            <div class="checker-input-area">
+              <label for="ai-input" style="display:block;font-size:0.8125rem;font-weight:600;margin-bottom:0.5rem;color:var(--foreground)">Raw Technical Notes</label>
+              <textarea
+                id="ai-input"
+                class="checker-textarea"
+                placeholder="Paste your raw technical notes here...&#10;&#10;Example: Install on Ubuntu 22.04, requires Python 3.10+, run install.sh with sudo, creates /opt/myapp directory, needs port 8080 open, check status with systemctl status myapp"
+                style="min-height:140px"
+              ></textarea>
+
+              <label for="ai-output" style="display:block;font-size:0.8125rem;font-weight:600;margin:1rem 0 0.5rem;color:var(--foreground)">Structured Documentation Draft</label>
+              <textarea
+                id="ai-output"
+                class="checker-textarea"
+                readonly
+                placeholder="Output will appear here after you click Generate Draft..."
+                style="min-height:300px;background-color:var(--muted);cursor:default"
+              ></textarea>
+
+              <button id="ai-generate-btn" class="btn btn-primary" style="margin-top:1rem">
+                <i data-feather="zap" class="icon-sm"></i> Generate Draft (Simulated)
+              </button>
+            </div>
+          </div>
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div>
+              <strong>Simulation disclaimer:</strong> This is a frontend simulation for demonstration purposes. It does not call any AI API. The output is a static template filled with placeholder content based on simple text detection — not language model inference. In a real implementation, this workflow would use a secure backend to handle LLM requests, keeping API keys and model configuration entirely server-side and never exposing them in frontend JavaScript.
+            </div>
+          </div>
+
+          <h2 id="security-note">Security Note</h2>
+          <p>Any real implementation of an AI-assisted documentation workflow requires careful attention to security, especially in how the application communicates with LLM providers.</p>
+          <ul>
+            <li><strong>Never expose API keys in frontend JavaScript.</strong> API keys included in client-side code are publicly visible to anyone who views the page source or network requests. They will be discovered and abused.</li>
+            <li><strong>Use a backend proxy.</strong> All LLM API calls should be made from a server-side component (e.g., a Node.js, Python Flask, or FastAPI backend) that holds the API key in an environment variable. The frontend sends user input to your backend, which calls the LLM API, and returns the result.</li>
+            <li><strong>Use environment variables.</strong> Store API keys in <code>.env</code> files or secrets management services (AWS Secrets Manager, Azure Key Vault, HashiCorp Vault). Never hard-code keys in source files and never commit <code>.env</code> files to version control.</li>
+            <li><strong>Implement rate limiting.</strong> Protect your backend endpoint against abuse with per-user rate limits. Without rate limiting, a single user (or automated script) can exhaust your API quota.</li>
+            <li><strong>Apply content filtering.</strong> LLM inputs and outputs should be filtered for harmful content before being stored, displayed, or passed to downstream systems. Most LLM providers offer moderation APIs.</li>
+            <li><strong>Log and audit.</strong> Maintain logs of requests and responses for audit purposes, especially if the system is used to generate customer-facing documentation.</li>
+          </ul>
+
+        </div><!-- end prose / article-body -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted-foreground);margin-bottom:1rem">Related Pages</h3>
+          <div class="related-articles">
+            <a href="prompt-lab.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Prompt Engineering Lab</span>
+            </a>
+            <a href="quality-checker.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Documentation Quality Checker</span>
+            </a>
+            <a href="articles/ai-improves-docs.html" class="related-article-card">
+              <span class="related-article-label">Article</span>
+              <span class="related-article-title">How AI Can Improve Technical Documentation</span>
+            </a>
+            <a href="workflow.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Technical Writing Workflow</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div><!-- end article-layout -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../index.html" class="footer-nav-link">Home</a>
+            <a href="../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../experience.html" class="footer-nav-link">Experience</a>
+            <a href="articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+
+  <script src="genai-lab.js"></script>
+  <script>
+    // AI Assistant simulation — purely frontend, no API calls
+    document.getElementById('ai-generate-btn').addEventListener('click', function () {
+      const input = document.getElementById('ai-input').value.trim();
+      const output = document.getElementById('ai-output');
+
+      if (!input) {
+        output.value = 'Please enter some technical notes in the input area above.';
+        return;
+      }
+
+      const timestamp = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+      // Simple keyword detection to lightly personalize the template
+      const isInstall   = /install|setup|configure/i.test(input);
+      const isAPI       = /api|endpoint|request|response/i.test(input);
+      const hasPython   = /python/i.test(input);
+      const hasPort     = /port\s*\d+/i.test(input);
+      const portMatch   = input.match(/port\s*(\d+)/i);
+      const portNum     = portMatch ? portMatch[1] : '8080';
+      const docType     = isAPI ? 'API Reference' : isInstall ? 'Installation Guide' : 'Technical Guide';
+
+      output.value =
+`--- SIMULATED OUTPUT (NOT AI GENERATED) ---
+This is a static frontend template, not LLM output.
+Generated: ${timestamp}
+---
+
+# ${docType}
+
+## Prerequisites
+
+Before you begin, ensure the following requirements are met:
+
+${hasPython ? '- Python 3.10 or later is installed on the target system.\n' : ''}- The target system meets the minimum hardware requirements.
+${hasPort ? `- Port ${portNum} is open in the firewall and not in use by another process.\n` : ''}- You have administrator or sudo access on the target system.
+- The installation package is available on the target system.
+
+---
+
+## Overview
+
+This document describes the installation and initial configuration procedure.
+The information in this document is based on the input notes provided.
+
+> **Important:** Review all prerequisites before starting. Incomplete prerequisites
+> are the most common cause of installation failures.
+
+---
+
+## Procedure
+
+### Step 1: Download the installation package
+
+1. Download the installation package to the target system.
+2. Verify the package integrity using the provided checksum.
+   **Expected result:** The checksum matches the value provided in the release notes.
+
+### Step 2: Run the installer
+
+1. Open a terminal on the target system.
+2. Navigate to the directory containing the installation package.
+3. Run the installation script:
+   \`\`\`
+   sudo ./install.sh
+   \`\`\`
+4. Follow the on-screen prompts to complete the installation.
+   **Expected result:** The installer reports "Installation complete" with no errors.
+
+### Step 3: Verify the installation
+
+1. Check the service status:
+   \`\`\`
+   systemctl status myapp
+   \`\`\`
+   **Expected result:** The service status shows "active (running)".
+${hasPort ? `\n2. Verify the service is listening on port ${portNum}:\n   \`\`\`\n   ss -tlnp | grep ${portNum}\n   \`\`\`\n   **Expected result:** The port appears in the output as LISTEN.\n` : ''}
+---
+
+## Troubleshooting
+
+| Symptom | Possible cause | Resolution |
+|---------|---------------|------------|
+| Service fails to start | Missing dependency | Check system logs: \`journalctl -u myapp\` |
+| Port conflict | Port in use | Identify the conflicting process and stop it |
+| Permission denied | Insufficient privileges | Run the installer with sudo |
+
+---
+
+## Related information
+
+- Release notes
+- Configuration reference
+- Support contact
+
+---
+[END SIMULATED OUTPUT]
+[REMINDER: This output requires human review before use. Verify all steps against the actual product.]`;
+    });
+  </script>
+
+</body>
+</html>

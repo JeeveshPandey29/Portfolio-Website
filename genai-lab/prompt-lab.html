@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Engineering Lab | AI &amp; Security Lab</title>
+  <meta name="description" content="Eight documented GenAI prompt experiments for technical documentation tasks — with objectives, example inputs, output structures, and limitation notes.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L0L6M7MFY9');
+  </script>
+</head>
+<body>
+
+  <div id="reading-progress"></div>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="article-content">
+
+        <div class="breadcrumb">
+          <a href="index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Prompt Engineering Lab</span>
+        </div>
+
+        <div class="article-header">
+          <div class="doc-type-badge doc-type-api" style="margin-bottom:0.75rem">
+            <i data-feather="terminal" class="icon-sm"></i> Prompt Experiments
+          </div>
+          <h1 class="article-title">Prompt Engineering Lab</h1>
+          <p class="article-subtitle">Practical prompt engineering experiments for technical documentation tasks. Each experiment documents objective, input prompt, example input, expected output structure, evaluation criteria, and honest limitation notes.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+            <span class="article-meta-item"><i data-feather="layers" class="icon-sm"></i> 8 experiments</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction</h2>
+          <p>This section documents practical prompt engineering experiments designed for technical documentation tasks. Each experiment uses a structured format — objective, prompt template, example input, expected output, and evaluation criteria — to make the experiments reproducible and comparable.</p>
+          <p>These prompts are intended to serve as starting points for real workflows, not production-ready solutions. Prompt engineering is iterative: what works for one LLM version, one document type, or one organization's style guide may need significant adjustment for another.</p>
+
+          <h3 id="llm-limitations">LLM Limitations Relevant to Documentation</h3>
+          <p>Before working with LLMs for documentation, it helps to understand where they routinely fail:</p>
+          <ul>
+            <li><strong>Hallucinations.</strong> LLMs generate text that is statistically plausible given their training data. They do not "know" facts — they predict text. This means they can confidently write incorrect version numbers, non-existent parameter names, and fabricated feature descriptions.</li>
+            <li><strong>Stale context.</strong> LLMs have a training cutoff date. They have no knowledge of your product's current behavior, recent releases, or deprecated features. Product-specific prompts must supply this context explicitly.</li>
+            <li><strong>Ambiguity amplification.</strong> Vague prompts produce vague outputs. If your instructions are ambiguous, the LLM will fill in the blanks with plausible-sounding content that may not match your intent.</li>
+            <li><strong>Instruction following is not verification.</strong> An LLM follows instructions about format and structure but cannot verify that the resulting content is accurate.</li>
+          </ul>
+
+          <div class="callout callout-warning">
+            <i data-feather="alert-triangle" class="callout-icon"></i>
+            <div>
+              <strong>All prompts in this lab are designed for use with human oversight.</strong> LLM outputs require review before use in published documentation. No experiment in this lab produces output that is safe to publish without a human technical review step.
+            </div>
+          </div>
+
+          <h2 id="experiments">Prompt Experiments</h2>
+
+          <div class="experiment-grid">
+
+            <!-- Experiment 01 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 01</div>
+                <div class="experiment-title">Transform Raw Notes into Structured Documentation</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Convert unstructured SME notes into a formatted installation procedure with numbered steps, prerequisites, and expected results.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"You are a technical writer. Convert the following raw notes into a structured installation procedure with numbered steps, prerequisites, and expected results. Use active voice and present tense. Notes: [RAW_NOTES]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">"Install on ubuntu, need python 3.10+, run install.sh with sudo, creates /opt/myapp, needs port 8080 open, check status with systemctl status myapp"</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">H2 heading "Prerequisites", numbered steps in logical order, each step includes an expected result statement.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Are all original notes covered? Are steps numbered and in logical order? Is a prerequisites section present? Are expected results included for each step?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">LLM may invent steps not present in the original notes. Always verify the output procedure against the actual product behavior before publishing.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 02 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 02</div>
+                <div class="experiment-title">Rewrite for Beginners</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Make a complex technical explanation accessible to non-technical readers without losing the essential meaning.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Rewrite the following technical explanation for a non-technical audience. Avoid jargon. Use analogies where helpful. Keep sentences under 20 words where possible. Original: [TECHNICAL_TEXT]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">"TLS performs asymmetric key exchange during handshake to establish symmetric session keys, ensuring forward secrecy via ephemeral ECDHE parameters."</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Plain language explanation using at least one analogy. No unexplained acronyms. Sentences under 20 words.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Can a non-technical reader understand this without a glossary? Are all key concepts explained? Are analogies accurate?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">Over-simplification may lose technical precision important to some readers. May require multiple iterations to balance accessibility with accuracy.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 03 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 03</div>
+                <div class="experiment-title">Generate Troubleshooting Procedure</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Generate a structured troubleshooting guide from an issue description, following a standard troubleshooting template.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Generate a troubleshooting guide section for the following issue. Use this structure: Problem Description, Symptoms, Possible Causes (numbered list), Resolution Steps (numbered with expected results), Verification, Related Information. Issue: [ISSUE_DESCRIPTION]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">"Users report they cannot log in after a password reset. The login page shows 'Invalid credentials' even with the correct new password."</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Complete structured troubleshooting entry with all six sections. Possible causes numbered. Resolution steps numbered with expected results. Verification step included.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Are possible causes comprehensive and ranked by likelihood? Do resolution steps include verification? Are steps numbered correctly?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">Causes and resolutions are generic — they may not match your specific system architecture. SME review is required to confirm applicability.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 04 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 04</div>
+                <div class="experiment-title">Generate Release Notes from Changelog</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Convert a developer-facing git-style changelog into professional, user-facing release notes grouped by category.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Convert the following developer changelog into professional release notes. Group changes by: New Features, Improvements, Bug Fixes. Write for end users, not developers. Remove internal issue IDs. Use plain language. Changelog: [CHANGELOG]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">"fix: DV-2841 null pointer in scheduler during DST transitions; feat: add OAuth2 support; perf: incremental backup engine 40% faster on 2TB datasets; fix: DV-2887 storage % wrong when &gt;2TB"</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Formatted release notes with three H3 sections: New Features, Improvements, Bug Fixes. Each entry is a complete sentence, user-facing, with issue IDs removed.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Are all changelog entries accounted for? Are issue IDs removed? Is language user-facing rather than developer-facing?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">LLM may categorize a fix as an improvement or vice versa. Use developer judgment to verify groupings before publishing.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 05 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 05</div>
+                <div class="experiment-title">Identify Missing Documentation Steps</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Find procedural gaps in a draft document — missing steps, unexplained assumptions, missing expected results, missing prerequisites, and undefined terms.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Review the following documentation procedure for completeness. Identify: (1) missing steps, (2) steps that assume knowledge not explained, (3) missing expected results, (4) missing prerequisites, (5) undefined terms. Procedure: [PROCEDURE_TEXT]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">A 3-step procedure that says "Step 2: Configure the yaml file" without specifying which YAML file, where it is located, or what values to set.</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Bulleted list of issues found, each with a line reference and a suggested fix or clarification question for the SME.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Are identified gaps genuinely missing from the procedure? Are there false positives (gaps that are actually explained elsewhere)? Is the issue description actionable?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">LLM identifies gaps based on language patterns, not product knowledge. It cannot know whether a step is truly missing or is intentionally omitted for a specific audience. Human review required.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 06 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 06</div>
+                <div class="experiment-title">Improve API Documentation</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Enhance sparse API endpoint documentation with a clear description, example request and response, and complete parameter descriptions.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Improve the following API endpoint documentation. Add: a clear description, an example request with realistic values, an example response, and a description of each parameter. Endpoint: [API_DOC]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">"POST /users — creates user. Params: name (string), email (string), role (string)"</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Full endpoint documentation with: description, HTTP method + path, parameters table (name, type, required, description), example request body, example response with HTTP status code.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Are all parameters documented? Are examples realistic and well-formed JSON? Are edge cases or validation rules mentioned?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">LLM invents example values that may not conform to your actual API schema (e.g., role enum values). Verify all examples against the real API spec before publishing.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 07 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 07</div>
+                <div class="experiment-title">Generate Documentation Review Checklist</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Create a document-type-specific review checklist covering technical accuracy, style, structural completeness, and accessibility.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Generate a review checklist for a [DOCUMENT_TYPE] document. The checklist should cover: technical accuracy criteria, style and readability criteria, structural completeness criteria, and accessibility criteria. Format as numbered sections with checkboxes (use [ ])."</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">document_type = "REST API Reference"</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Four numbered sections with checkbox items ([ ]) in each. 20–30 items total. Items are specific to the REST API Reference document type.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Is the checklist specific to the document type or generic? Are criteria actionable rather than vague? Does it cover all four required categories?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">Output is a generic starting point. A real organizational checklist should be reviewed by a senior technical writer and customized to the organization's specific style guide and product requirements.</p>
+              </div>
+            </div>
+
+            <!-- Experiment 08 -->
+            <div class="experiment-card">
+              <div class="experiment-card-header">
+                <div class="experiment-num">Experiment 08</div>
+                <div class="experiment-title">Detect Unsupported Technical Claims</div>
+              </div>
+              <div class="experiment-body">
+                <div class="experiment-label">Objective</div>
+                <p class="experiment-text">Identify statements in documentation that make unverified performance, compatibility, or security claims.</p>
+                <div class="experiment-label">Input Prompt</div>
+                <p class="experiment-text" style="font-family:monospace;font-size:0.8rem;background:var(--muted);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border)">"Review the following technical documentation and identify any claims that: (1) assert performance numbers without citing a source, (2) claim compatibility without specifying versions, (3) state that something 'always' or 'never' works, (4) describe security properties without evidence. Documentation: [DOC_TEXT]"</p>
+                <div class="experiment-label">Example Input</div>
+                <p class="experiment-text">A paragraph that states: "DataVault is 3× faster than competitors and supports all cloud providers with enterprise-grade security."</p>
+                <div class="experiment-label">Expected Output Structure</div>
+                <p class="experiment-text">Numbered list of flagged claims. Each entry includes the original claim text, the category of the issue (performance/compatibility/security/absolutism), and an explanation of why it is unsupported.</p>
+                <div class="experiment-label">Evaluation Criteria</div>
+                <p class="experiment-text">Are identified claims genuinely unsupported? Are any important unsupported claims missed? Are explanations clear and actionable?</p>
+                <div class="experiment-label">Limitations</div>
+                <p class="experiment-text" style="color:#f59e0b">LLM may flag technically accurate claims as unsupported if they lack citations. Use this as a starting point for human review, not as a final authority on what claims are permissible.</p>
+              </div>
+            </div>
+
+          </div><!-- end experiment-grid -->
+
+          <h2 id="limitations">Understanding LLM Limitations for Documentation Work</h2>
+          <p>Every experiment in this lab is designed around one core assumption: LLM outputs are a starting point, not a finished product. Understanding why is as important as knowing how to write effective prompts.</p>
+
+          <h3>Hallucinations</h3>
+          <p>LLMs generate text by predicting the most statistically likely continuation of a sequence. They do not retrieve facts from a database — they generate plausible-sounding text. This means that when a model writes a procedure, it may include steps that sound correct but have never been tested against a real system. A well-written hallucination is more dangerous than an obvious error because it passes casual review.</p>
+
+          <h3>Stale context</h3>
+          <p>LLM training data has a cutoff date. The model does not know about your product's v3.2 release, the parameter that was renamed in the last sprint, or the feature that was deprecated last quarter. Any product-specific information must be provided explicitly in the prompt — the model cannot look it up.</p>
+
+          <h3>Ambiguity</h3>
+          <p>LLMs interpret ambiguous instructions by filling in gaps with the most statistically common patterns in their training data. A prompt that says "write an installation guide" will produce a generic installation guide template. A prompt that says "write a step-by-step installation guide for Ubuntu 22.04 that installs MyApp v2.1, requires Python 3.10+, and creates a systemd service" will produce something much more useful. Precision in the prompt translates directly to precision in the output.</p>
+
+          <h3>The importance of human review</h3>
+          <p>Treat every LLM output as a first draft from a talented junior writer who has never used your product and is working entirely from the notes you provided. They will produce well-structured, readable text. They may also invent plausible-sounding details, miss critical prerequisites, or describe behavior that the product does not actually exhibit.</p>
+          <p>The value of the LLM is in speed and structure — producing a first draft in seconds that would take a human writer hours to outline and draft. The value of the human reviewer is in accuracy and judgment — the things the LLM cannot provide.</p>
+
+        </div><!-- end prose -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted-foreground);margin-bottom:1rem">Related Pages</h3>
+          <div class="related-articles">
+            <a href="ai-assistant.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">AI Documentation Assistant</span>
+            </a>
+            <a href="rag-lab.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">RAG &amp; Semantic Search Lab</span>
+            </a>
+            <a href="articles/ai-improves-docs.html" class="related-article-card">
+              <span class="related-article-label">Article</span>
+              <span class="related-article-title">How AI Can Improve Technical Documentation</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div><!-- end article-layout -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../index.html" class="footer-nav-link">Home</a>
+            <a href="../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../experience.html" class="footer-nav-link">Experience</a>
+            <a href="articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="genai-lab.js"></script>
+
+</body>
+</html>

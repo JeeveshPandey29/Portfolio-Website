@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Backup & Recovery Documentation | AI &amp; Security Lab</title>
+  <meta name="description" content="CloudStore backup concepts, strategies, recovery procedures, data retention, disaster recovery, and security considerations.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="../index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="index.html">Documentation</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Cloud Backup &amp; Recovery</span>
+        </div>
+
+        <div class="article-header">
+          <span class="doc-type-badge doc-type-cloud">Cloud</span>
+          <h1 class="article-title">Cloud Backup &amp; Recovery Documentation</h1>
+          <p class="article-subtitle">Concepts, strategies, and recovery procedures for CloudStore — backup policies, RPO/RTO targets, data retention, disaster recovery planning, and security considerations.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> Last updated: November 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 14 min read</span>
+          </div>
+          <div class="article-tags">
+            <span class="tag">Cloud</span><span class="tag">Backup</span><span class="tag">Disaster Recovery</span><span class="tag">CloudStore</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div><strong>Fictional product notice:</strong> CloudStore is a fictional cloud backup product used as a documentation writing sample. Concepts described are technically accurate generics.</div>
+          </div>
+
+          <h2 id="backup-concepts">Backup Concepts</h2>
+          <p>A backup is a copy of data taken at a specific point in time, stored separately from the primary data source. Backups serve two purposes: <strong>recovery</strong> from accidental deletion or corruption, and <strong>data retention</strong> for compliance requirements.</p>
+
+          <h3 id="backup-types">Backup Types</h3>
+          <table>
+            <thead><tr><th>Type</th><th>What is Copied</th><th>Storage Efficiency</th><th>Restore Speed</th></tr></thead>
+            <tbody>
+              <tr><td>Full</td><td>All data regardless of change state</td><td>Low (largest size)</td><td>Fastest</td></tr>
+              <tr><td>Incremental</td><td>Data changed since the last backup of any type</td><td>High (smallest size)</td><td>Slowest (requires chain)</td></tr>
+              <tr><td>Differential</td><td>Data changed since the last full backup</td><td>Medium</td><td>Medium</td></tr>
+              <tr><td>Snapshot</td><td>Point-in-time volume copy (block level)</td><td>High (CoW-based)</td><td>Very fast</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="rpo-rto">RPO and RTO</h3>
+          <p>Two metrics define the business requirements for recovery:</p>
+          <ul>
+            <li><strong>Recovery Point Objective (RPO):</strong> The maximum acceptable data loss, measured in time. An RPO of 1 hour means you can afford to lose up to 1 hour of data. Backups must run at least as frequently as the RPO.</li>
+            <li><strong>Recovery Time Objective (RTO):</strong> The maximum acceptable downtime. An RTO of 4 hours means systems must be restored within 4 hours of a failure.</li>
+          </ul>
+
+          <div class="callout callout-tip">
+            <i data-feather="check-circle" class="callout-icon"></i>
+            <div><strong>Planning tip:</strong> Define RPO and RTO for each data tier (critical, important, archival) independently. Applying production-level RTO to all data is expensive and often unnecessary.</div>
+          </div>
+
+          <h2 id="backup-strategies">Backup Strategies</h2>
+
+          <h3 id="3-2-1-rule">The 3-2-1 Rule</h3>
+          <p>The 3-2-1 rule is a widely adopted baseline for backup architecture:</p>
+          <ul>
+            <li><strong>3</strong> copies of data</li>
+            <li><strong>2</strong> different storage media types</li>
+            <li><strong>1</strong> copy offsite (or in a separate cloud region)</li>
+          </ul>
+          <p>CloudStore implements 3-2-1 by default: primary storage, local backup, and a replicated copy in a secondary cloud region.</p>
+
+          <h3 id="tiered-backup">Tiered Backup Policy</h3>
+          <p>A common tiered approach for CloudStore deployments:</p>
+          <table>
+            <thead><tr><th>Tier</th><th>Frequency</th><th>Retention</th><th>Storage Class</th></tr></thead>
+            <tbody>
+              <tr><td>Daily incremental</td><td>Daily at 02:00 UTC</td><td>30 days</td><td>Standard</td></tr>
+              <tr><td>Weekly full</td><td>Sunday at 01:00 UTC</td><td>12 weeks</td><td>Standard</td></tr>
+              <tr><td>Monthly full</td><td>1st of month, 00:00 UTC</td><td>12 months</td><td>Infrequent Access</td></tr>
+              <tr><td>Annual archive</td><td>January 1, 00:00 UTC</td><td>7 years</td><td>Glacier / Cold</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="recovery-procedures">Recovery Procedures</h2>
+
+          <h3 id="file-level-recovery">File-Level Recovery</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Identify the recovery point</strong>In the CloudStore dashboard, navigate to <strong>Backups → [Dataset] → Snapshots</strong>. Select the snapshot taken before the data loss event.</div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Browse the snapshot</strong>Click <strong>Browse Files</strong> to open the virtual filesystem view. Locate the specific files or directories to restore.</div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Initiate restore</strong>Select files and click <strong>Restore to Original Location</strong> or <strong>Restore to Alternate Path</strong> to avoid overwriting current data.</div>
+            </li>
+            <li>
+              <div class="step-num">4</div>
+              <div class="step-body"><strong>Verify restored files</strong>Confirm that file sizes, modification dates, and content match the expected values at the recovery point.</div>
+            </li>
+          </ol>
+
+          <h2 id="data-retention">Data Retention</h2>
+          <p>Data retention policies govern how long backups are kept and when they are automatically deleted. In CloudStore, policies are set at the backup job level.</p>
+
+          <h3 id="compliance-retention">Compliance Retention</h3>
+          <p>Many industries require minimum data retention periods:</p>
+          <table>
+            <thead><tr><th>Regulation</th><th>Data Type</th><th>Minimum Retention</th></tr></thead>
+            <tbody>
+              <tr><td>HIPAA</td><td>Medical records</td><td>6 years</td></tr>
+              <tr><td>PCI DSS</td><td>Payment card transaction logs</td><td>1 year (online), 1 year (offline)</td></tr>
+              <tr><td>GDPR</td><td>Personal data</td><td>Only as long as necessary</td></tr>
+              <tr><td>SOC 2</td><td>Audit logs</td><td>1 year</td></tr>
+            </tbody>
+          </table>
+          <div class="callout callout-warning">
+            <i data-feather="alert-triangle" class="callout-icon"></i>
+            <div><strong>Legal advice disclaimer:</strong> This table is provided for general reference only. Consult a legal or compliance professional to determine retention requirements for your specific regulatory context.</div>
+          </div>
+
+          <h2 id="disaster-recovery">Disaster Recovery</h2>
+          <p>Disaster recovery (DR) extends backup by preparing for scenarios where the entire primary infrastructure is unavailable — regional outages, ransomware, or physical disaster.</p>
+
+          <h3 id="dr-plan">DR Planning Checklist</h3>
+          <ul>
+            <li>Define RTO and RPO for all critical systems</li>
+            <li>Ensure backups are stored in a geographically separate region</li>
+            <li>Test recovery procedures at least quarterly (and document the test results)</li>
+            <li>Maintain a runbook with step-by-step recovery instructions for each critical system</li>
+            <li>Identify personnel responsible for executing the DR plan and train them</li>
+            <li>Verify that restored systems pass application-level functional testing, not just data presence</li>
+          </ul>
+
+          <h2 id="security-considerations">Security Considerations</h2>
+          <ul>
+            <li><strong>Encryption at rest:</strong> CloudStore encrypts all backup data using AES-256 before writing to storage. Customer-managed keys (BYOK) are supported.</li>
+            <li><strong>Encryption in transit:</strong> All data transfer between the CloudStore agent and the backup target uses TLS 1.2 or later.</li>
+            <li><strong>Access control:</strong> Apply the principle of least privilege — backup operators should not have the ability to delete backups or modify retention policies.</li>
+            <li><strong>Immutable backups:</strong> Enable the immutability flag on critical backup sets to prevent deletion by administrators or ransomware that has compromised admin credentials.</li>
+            <li><strong>Audit logging:</strong> All backup creation, deletion, and restore events are recorded in the CloudStore audit log with the initiating user, timestamp, and source IP.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Documentation</h3>
+          <div class="related-articles">
+            <a href="troubleshooting.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Troubleshooting Guide</span>
+            </a>
+            <a href="../articles/backup-vs-dr.html" class="related-article-card">
+              <span class="related-article-label">Blog Article</span>
+              <span class="related-article-title">Backup vs Disaster Recovery</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="../articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

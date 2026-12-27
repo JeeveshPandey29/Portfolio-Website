@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="images/circlefavicon.png" type="image/x-icon">
+  <link rel="icon" href="images/favicon-128.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeevesh Pandey | Portfolio</title>
-  <meta name="description" content="Personal portfolio of Jeevesh Pandey, Cybersecurity & Full-Stack Developer">
+  <title>Jeevesh Pandey | Cybersecurity &amp; AI Student</title>
+  <meta name="description" content="Jeevesh Pandey is a final-year B.Tech CSE (Cyber Security) student at MIT ADT University exploring AI &amp; GenAI. Portfolio covering application security, virtual security internships, and a GenAI lab.">
+  <meta property="og:title" content="Jeevesh Pandey | Cybersecurity &amp; AI Student">
+  <meta property="og:description" content="Final-year CSE Cyber Security student building in Cybersecurity and AI. Application security projects, Palo Alto, Fortinet and Cisco virtual internships, a public AI &amp; Security Lab, and technical articles.">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/feather-icons"></script>
@@ -34,6 +37,8 @@
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="certificates.html" class="nav-link">Certificates</a>
         <a href="experience.html" class="nav-link">Experience</a>
+        <a href="genai-lab/articles/index.html" class="nav-link">Articles</a>
+        <a href="genai-lab/index.html" class="nav-link">AI Lab</a>
         <a href="about.html" class="nav-link">About</a>
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
           <i data-feather="sun" class="icon sun-icon"></i>
@@ -60,7 +65,9 @@
         <a href="index.html" class="nav-link active">Home</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="certificates.html" class="nav-link">Certificates</a>
-        <a href="experience.html" class="nav-link">Home</a>
+        <a href="experience.html" class="nav-link">Experience</a>
+        <a href="genai-lab/articles/index.html" class="nav-link">Articles</a>
+        <a href="genai-lab/index.html" class="nav-link">AI Lab</a>
         <a href="about.html" class="nav-link">About</a>
       </nav>
     </div>
@@ -70,22 +77,22 @@
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="hero-content">
+        <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span>Final year · B.Tech CSE (Cyber Security) · AI &amp; GenAI · Open to 2027 roles &amp; internships</span></p>
         <h1 class="hero-title">
           Hi, I'm <span class="text-primary">Jeevesh Pandey</span>
         </h1>
         <h2 class="hero-subtitle">
-          <span id="typed-text"></span>
+          <span id="typed-text">Cybersecurity &amp; AI Student</span>
         </h2>
         <p class="hero-description">
-          Passionate about creating secure, scalable web applications and solving complex problems. With expertise in
-          both frontend and learning backend technologies, I build comprehensive solutions that prioritize security and user
-          experience.
+          I study how systems break, then build and explain the fix. Final-year cybersecurity student actively working with AI &amp; GenAI — with virtual internships at Palo Alto Networks, Fortinet, and Cisco, a password-strength analyzer, and a public AI &amp; Security Lab.
         </p>
         <div class="hero-buttons">
           <a href="projects.html" class="btn btn-primary">
             View Projects <i data-feather="arrow-right" class="icon-sm"></i>
           </a>
-          <a href="about.html" class="btn btn-outline">About Me</a>
+          <a href="Jeevesh_Pandey_resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="genai-lab/index.html" class="btn btn-outline">AI Lab</a>
         </div>
       </div>
       <div class="hero-image">
@@ -95,47 +102,93 @@
       </div>
     </section>
 
-    <!-- Languages Section -->
+    <section class="section proof-section">
+      <div class="proof-grid">
+        <div class="proof-item">
+          <span class="proof-value">8.81</span>
+          <span class="proof-label">CGPA</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value">2027</span>
+          <span class="proof-label">Graduating</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value">3</span>
+          <span class="proof-label">Security internships</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value">NPTEL</span>
+          <span class="proof-label">Cyber Security &amp; Privacy</span>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
-      <h2 class="section-title">Languages & Technologies</h2>
-      <div class="language-grid">
-        <div class="language-badge">
-          <svg class="icon-primary" width="24" height="24" viewBox="0 0 24 24" fill="#3776AB" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 0c-2.2 0-4 1.8-4 4v1h4v1H6C3.8 6 2 7.8 2 10v4c0 2.2 1.8 4 4 4h1v-4H6v-1h6c2.2 0 4-1.8 4-4V4c0-2.2-1.8-4-4-4zM10 2c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm2 20c2.2 0 4-1.8 4-4v-1h-4v-1h6c2.2 0 4-1.8 4-4v-4c0-2.2-1.8-4-4-4h-1v4h1v1h-6c-2.2 0-4 1.8-4 4v6c0 2.2 1.8 4 4 4zm2-2c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/>
-          </svg>
-          <span>Python</span>
-        </div>
-        <div class="language-badge">
-          <svg class="icon-primary" width="24" height="24" viewBox="0 0 128 128" fill="#00599C" xmlns="http://www.w3.org/2000/svg">
-            <path d="M64 5.8L5.8 37v54l58.2 31.2L122.2 91V37L64 5.8zM64 11.3l52.2 27.8v50.2L64 117.3 11.8 89.3V39.1L64 11.3zm14.5 61.3h4.7v4.8h4.8v-4.8h4.7v-4.8h-4.7v-4.8h-4.8v4.8h-4.7v4.8zm17.4 0h4.7v4.8h4.8v-4.8h4.7v-4.8h-4.7v-4.8h-4.8v4.8h-4.7v4.8zM86 82.6c-1.9 1.1-4 1.9-6.2 2.5-2.2.6-4.5.9-6.8.9-4.6 0-8.7-1-12.2-3.1-3.5-2-6.3-4.9-8.3-8.5-2-3.6-3-7.7-3-12.1 0-4.4 1-8.5 3-12.1 2-3.6 4.8-6.4 8.3-8.5 3.5-2 7.6-3.1 12.2-3.1 4.7 0 9 1.2 12.9 3.5l-4.6 7.6c-2.6-1.7-5.5-2.6-8.5-2.6-3.3 0-6.2.8-8.6 2.3-2.4 1.6-4.3 3.7-5.6 6.3-1.3 2.7-2 5.6-2 8.8 0 3.2.7 6.2 2 8.8 1.3 2.6 3.2 4.7 5.6 6.3 2.4 1.6 5.3 2.3 8.6 2.3 1.7 0 3.3-.2 4.9-.6 1.6-.4 3.2-1 4.6-1.8l4.7 7.5z"/>
-          </svg>
-          <span>C++</span>
-        </div>
-        <div class="language-badge">
-          <svg class="icon-primary" width="24" height="24" viewBox="0 0 128 128" fill="#A8B9CC" xmlns="http://www.w3.org/2000/svg">
-            <path d="M64 5.8L5.8 37v54l58.2 31.2L122.2 91V37L64 5.8zM64 11.3l52.2 27.8v50.2L64 117.3 11.8 89.3V39.1L64 11.3zM86 82.6c-1.9 1.1-4 1.9-6.2 2.5-2.2.6-4.5.9-6.8.9-4.6 0-8.7-1-12.2-3.1-3.5-2-6.3-4.9-8.3-8.5-2-3.6-3-7.7-3-12.1 0-4.4 1-8.5 3-12.1 2-3.6 4.8-6.4 8.3-8.5 3.5-2 7.6-3.1 12.2-3.1 4.7 0 9 1.2 12.9 3.5l-4.6 7.6c-2.6-1.7-5.5-2.6-8.5-2.6-3.3 0-6.2.8-8.6 2.3-2.4 1.6-4.3 3.7-5.6 6.3-1.3 2.7-2 5.6-2 8.8 0 3.2.7 6.2 2 8.8 1.3 2.6 3.2 4.7 5.6 6.3 2.4 1.6 5.3 2.3 8.6 2.3 1.7 0 3.3-.2 4.9-.6 1.6-.4 3.2-1 4.6-1.8l4.7 7.5z"/>
-          </svg>
-          <span>C</span>
-        </div>
-        <div class="language-badge">
-          <i data-feather="file-text" class="icon-primary"></i>
-          <span>CSS</span>
-        </div>
-        <div class="language-badge">
-          <i data-feather="code" class="icon-primary"></i>
-          <span>JavaScript</span>
-        </div>
-        <div class="language-badge">
-          <i data-feather="terminal" class="icon-primary"></i>
-          <span>Git</span>
-        </div>
-        <div class="language-badge">
-          <i data-feather="database" class="icon-primary"></i>
-          <span>SQL</span>
-        </div>
-        <div class="language-badge">
+      <h2 class="section-title">Where I focus</h2>
+      <p class="section-lead">Grounded in coursework, internships, and projects already on this site.</p>
+      <div class="focus-grid">
+        <a class="card focus-card" href="projects.html">
+          <i data-feather="shield" class="icon-primary"></i>
+          <h3>Application security</h3>
+          <p>Vaultifyr checks length, character mix, common words, keyboard walks, and personal-info leaks before a password is reused.</p>
+        </a>
+        <a class="card focus-card" href="experience.html">
+          <i data-feather="activity" class="icon-primary"></i>
+          <h3>Network defense</h3>
+          <p>Palo Alto Networks, Fortinet, and Cisco virtual internships, plus Fortinet FCF and EC-Council Network Defense Essentials.</p>
+        </a>
+        <a class="card focus-card" href="certificates.html">
+          <i data-feather="cloud" class="icon-primary"></i>
+          <h3>Cloud &amp; infrastructure</h3>
+          <p>AWS Academy Cloud Foundations, and a site visit to CtrlS, a Tier IV data center, covering uptime, backup, and physical security.</p>
+        </a>
+        <a class="card focus-card" href="genai-lab/index.html">
           <i data-feather="cpu" class="icon-primary"></i>
-          <span>React</span>
+          <h3>AI &amp; Security Lab</h3>
+          <p>Interactive Prompt Injection &amp; Guardrail simulator, RAG &amp; embeddings deep dive, prompt experiments, and a Markdown quality linter.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section">
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <div class="skills-groups">
+        <div class="card skill-group">
+          <h3 class="skill-group-title"><i data-feather="shield" class="icon-sm"></i> Security &amp; Networking</h3>
+          <div class="skill-pill-list">
+            <span class="skill-pill">Network Defense</span>
+            <span class="skill-pill">Application Security</span>
+            <span class="skill-pill">Threat Analysis</span>
+            <span class="skill-pill">Incident Response</span>
+            <span class="skill-pill">TLS / HTTPS</span>
+            <span class="skill-pill">Phishing Detection</span>
+            <span class="skill-pill">AWS Cloud Foundations</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3 class="skill-group-title"><i data-feather="cpu" class="icon-sm"></i> AI &amp; GenAI</h3>
+          <div class="skill-pill-list">
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">RAG &amp; Semantic Search</span>
+            <span class="skill-pill">Embeddings &amp; Vector DBs</span>
+            <span class="skill-pill">LLM Documentation</span>
+            <span class="skill-pill">AI Security Concepts</span>
+            <span class="skill-pill">Technical Writing</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3 class="skill-group-title"><i data-feather="code" class="icon-sm"></i> Languages &amp; Development</h3>
+          <div class="skill-pill-list">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">JavaScript / TypeScript</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">HTML / CSS</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Git &amp; GitHub</span>
+          </div>
         </div>
       </div>
     </section>
@@ -156,32 +209,43 @@
               October 2023 - December 2023
             </p>
             <p class="experience-description">
-              Developed responsive web applications using HTML CSS and Javascript implemented UI/UX designs. Collaborated with the design team to create intuitive user interfaces.
+              Developed responsive web applications using HTML, CSS, and JavaScript, implementing UI/UX designs and collaborating with the design team to create intuitive user interfaces.
             </p>
           </div>
 
           <div class="card experience-card">
             <h4 class="experience-role">Virtual Cybersecurity Intern</h4>
-            <p class="experience-company">Palo Alto Networks </p>
+            <p class="experience-company">Palo Alto Networks</p>
             <p class="experience-duration">
               <i data-feather="calendar" class="icon-sm"></i>
               April 2025 - June 2025
             </p>
             <p class="experience-description">
-              Virtual Internship through aicte portal focused on cybersecurity fundamentals, including network security, threat analysis, and incident response. Gained hands-on experience with security tools and practices.
+              Virtual internship through the AICTE portal focused on cybersecurity fundamentals, including network security, threat analysis, and incident response.
             </p>
           </div>
-        
 
-        <div class="card experience-card">
+          <div class="card experience-card">
             <h4 class="experience-role">Virtual Cybersecurity Intern</h4>
-            <p class="experience-company">Fortinet </p>
+            <p class="experience-company">Fortinet</p>
             <p class="experience-duration">
               <i data-feather="calendar" class="icon-sm"></i>
               July 2025 - September 2025
             </p>
             <p class="experience-description">
-              Virtual Internship through aicte portal focused on network security, incident response and cybersecurity. Gained hands-on experience with security tools and practices.
+              Virtual internship through the AICTE portal focused on network security, incident response, and Fortinet cybersecurity fundamentals (FCF).
+            </p>
+          </div>
+
+          <div class="card experience-card">
+            <h4 class="experience-role">AICTE Virtual Intern — Cybersecurity</h4>
+            <p class="experience-company">Cisco Networking Academy</p>
+            <p class="experience-duration">
+              <i data-feather="calendar" class="icon-sm"></i>
+              2025 (Issued Aug 2025)
+            </p>
+            <p class="experience-description">
+              Completed the Cisco AICTE Virtual Internship Program covering networking fundamentals, operating system basics, and core cybersecurity practices.
             </p>
           </div>
         </div>
@@ -194,7 +258,7 @@
         <div class="experience-grid">
           <div class="card experience-card">
             <h4 class="experience-role">Social Media Member</h4>
-            <p class="experience-company">Swift Coding CLub</p>
+            <p class="experience-company">Swift Coding Club</p>
             <p class="experience-duration">
               <i data-feather="calendar" class="icon-sm"></i>
               July 2024 - June 2025
@@ -218,6 +282,43 @@
       </div>
     </section>
 
+    <!-- Articles Section -->
+    <section class="section">
+      <h2 class="section-title">Featured Articles</h2>
+      <p class="section-lead">Short, practical write-ups across AI and cybersecurity.</p>
+      <div class="home-articles-grid">
+        <a href="genai-lab/articles/understanding-rag.html" class="card home-article-card">
+          <div class="home-article-tags">
+            <span class="tag">GenAI</span>
+            <span class="tag">RAG</span>
+          </div>
+          <h3 class="home-article-title">Understanding Retrieval-Augmented Generation (RAG)</h3>
+          <p class="home-article-excerpt">How grounding LLM responses in retrieved documents reduces hallucinations, improves factual accuracy, and enables citable AI assistants.</p>
+          <div class="home-article-meta">
+            <span><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+            <span class="home-article-read">Read article <i data-feather="arrow-right" class="icon-sm"></i></span>
+          </div>
+        </a>
+        <a href="genai-lab/articles/phishing-detection.html" class="card home-article-card">
+          <div class="home-article-tags">
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">Email Security</span>
+          </div>
+          <h3 class="home-article-title">Understanding Phishing Detection Systems</h3>
+          <p class="home-article-excerpt">How modern defenses catch phishing — from header analysis and URL scanning to ML classification — and why layered security still matters.</p>
+          <div class="home-article-meta">
+            <span><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="home-article-read">Read article <i data-feather="arrow-right" class="icon-sm"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="home-articles-more">
+        <a href="genai-lab/articles/index.html" class="btn btn-outline">
+          Read more articles <i data-feather="arrow-right" class="icon-sm"></i>
+        </a>
+      </div>
+    </section>
+
     <!-- Testimonials Section -->
     <section class="section">
       <h2 class="section-title">Testimonials</h2>
@@ -233,7 +334,7 @@
           </p>
           <div class="testimonial-author">
             <div class="testimonial-image">
-              <img src="images/jai.png" alt="Jai" width="40" height="40">
+              <img src="images/jai-thumb.webp" alt="Anil K.P." width="40" height="40" loading="lazy">
             </div>
             <div>
               <p class="testimonial-name">Anil K.P.</p>
@@ -250,11 +351,11 @@
           </p>
           <div class="testimonial-author">
             <div class="testimonial-image">
-              <img src="images/jm.png" alt="jm" width="40" height="40">
+              <img src="images/jm-thumb.webp" alt="Jaivardhan Mishra" width="40" height="40" loading="lazy">
             </div>
             <div>
               <p class="testimonial-name">Jaivardhan Mishra</p>
-              <p class="testimonial-title">Senior Developer, Ghazibad</p>
+              <p class="testimonial-title">Senior Developer, Ghaziabad</p>
             </div>
           </div>
         </div>
@@ -267,7 +368,7 @@
           </p>
           <div class="testimonial-author">
             <div class="testimonial-image">
-              <img src="images/waris.jpg" alt="waris" width="40" height="40">
+              <img src="images/waris.jpg" alt="Mohd. Waris" width="40" height="40" loading="lazy">
             </div>
             <div>
               <p class="testimonial-name">Mohd. Waris</p>
@@ -282,7 +383,7 @@
     <section class="section">
       <h2 class="section-title">Get In Touch</h2>
       <div class="contact-links">
-        <a href="mailto:alex@example.com" class="contact-link">
+        <a href="mailto:jeeveshpandeyofficial@gmail.com" class="contact-link">
           <i data-feather="mail" class="icon"></i> jeeveshpandeyofficial@gmail.com
         </a>
         <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" class="contact-link">
@@ -291,7 +392,7 @@
         <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" class="contact-link">
           <i data-feather="linkedin" class="icon"></i> LinkedIn
         </a>
-        <a href="tel:+9170102069" class="contact-link">
+        <a href="tel:+919170102069" class="contact-link">
           <i data-feather="phone" class="icon"></i> +91 9170102069
         </a>
       </div>
@@ -330,6 +431,9 @@
             <a href="index.html" class="footer-nav-link">Home</a>
             <a href="projects.html" class="footer-nav-link">Projects</a>
             <a href="certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="experience.html" class="footer-nav-link">Experience</a>
+            <a href="genai-lab/articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="genai-lab/index.html" class="footer-nav-link">AI Lab</a>
             <a href="about.html" class="footer-nav-link">About</a>
           </nav>
 
@@ -365,7 +469,7 @@
 <div id="success-popup" style="
 position: fixed;
 top: 20px;
-left: -300px;
+left: -360px;
 background-color: #4CAF50;
 color: white;
 padding: 15px 20px;
@@ -393,8 +497,10 @@ Message sent successfully!
 
 <script>
   const textArray = [
-    "Cybersecurity Enthusiast ",
-    "Front-End Developer ",
+    "Cybersecurity & AI Student",
+    "Application Security",
+    "GenAI & Technical Writing",
+    "Front-End Developer"
   ];
   const displayDelay = 2000; // how long text stays
   let textIndex = 0;
@@ -418,5 +524,8 @@ Message sent successfully!
 
 
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/cms-sync.js"></script>
 </body>
 </html>

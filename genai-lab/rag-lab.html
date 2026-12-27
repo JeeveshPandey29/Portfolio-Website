@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG &amp; Semantic Search Lab | AI &amp; Security Lab</title>
+  <meta name="description" content="A deep technical explanation of Retrieval-Augmented Generation — embeddings, vector databases, chunking strategies, context injection, and RAG evaluation.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0L6M7MFY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-L0L6M7MFY9');
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</head>
+<body>
+
+  <div id="reading-progress"></div>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">Projects</a>
+        <a href="../certificates.html" class="nav-link">Certificates</a>
+        <a href="../experience.html" class="nav-link">Experience</a>
+        <a href="articles/index.html" class="nav-link">Articles</a>
+        <a href="index.html" class="nav-link active">AI Lab</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Main Content -->
+      <article class="article-content">
+
+        <div class="breadcrumb">
+          <a href="index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>RAG &amp; Semantic Search Lab</span>
+        </div>
+
+        <!-- Disclaimer Banner -->
+        <div class="disclaimer-banner">
+          <i data-feather="info" class="icon" style="color:#f59e0b;flex-shrink:0;margin-top:0.1rem"></i>
+          <div>
+            <strong>Conceptual reference — no functional RAG system is implemented here.</strong> This page explains RAG concepts and architecture for technical writers and engineers. The pipeline diagram is illustrative.
+          </div>
+        </div>
+
+        <div class="article-header">
+          <div class="doc-type-badge doc-type-cloud" style="margin-bottom:0.75rem">
+            <i data-feather="database" class="icon-sm"></i> RAG Deep Dive
+          </div>
+          <h1 class="article-title">RAG &amp; Semantic Search Lab</h1>
+          <p class="article-subtitle">A technical deep-dive into Retrieval-Augmented Generation — how embeddings work, what vector databases store, how chunking strategy affects retrieval quality, and why well-structured documentation is essential for RAG systems.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 12 min read</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="what-is-rag">What Is Retrieval-Augmented Generation?</h2>
+          <p>Retrieval-Augmented Generation (RAG) is an architecture that connects a large language model to an external document store. Instead of relying on the model's training data — which is fixed at a cutoff date and does not include your private documents — a RAG system retrieves relevant passages from a document corpus at query time and injects them into the LLM's context window before generating a response.</p>
+          <p>The result is a system that can answer questions about your specific documents, products, and internal knowledge with citations pointing to the source material. This addresses two of the most significant limitations of vanilla LLMs: hallucinations caused by generating plausible-but-false text, and stale context caused by the training cutoff.</p>
+          <p>RAG is particularly relevant to technical writing because documentation corpora — installation guides, API references, troubleshooting guides, release notes — are exactly the kind of structured, factual content that benefits from grounded retrieval. A RAG-powered documentation assistant that cites specific sections of specific documents is far more trustworthy than a chatbot that generates answers from general training data.</p>
+          <p>For a broader introduction to RAG concepts, see the <a href="articles/understanding-rag.html">Understanding RAG article</a> in the blog section.</p>
+
+          <h2 id="how-embeddings-work">How Embeddings Work</h2>
+          <p>An embedding is a numerical representation of text — a vector of floating-point numbers, typically 768 to 3072 dimensions depending on the model. The embedding model is trained to place semantically similar texts close together in this high-dimensional space and dissimilar texts far apart.</p>
+          <p>When you embed the phrase "how do I reset my password", the resulting vector will be close to vectors for "password recovery procedure", "forgot password steps", and "account access restoration" — even though none of these phrases share the same words. This is the key difference from keyword search: embeddings capture semantic meaning, not lexical overlap.</p>
+          <p>Embedding models are separate from the LLM used to generate answers. Common open-source options include <code>sentence-transformers/all-MiniLM-L6-v2</code> (fast, compact), <code>BAAI/bge-large-en-v1.5</code> (high accuracy), and OpenAI's <code>text-embedding-3-small</code> and <code>text-embedding-3-large</code> (API-based). The choice depends on latency requirements, accuracy needs, and whether the system can make external API calls.</p>
+
+          <h2 id="vector-databases">Vector Databases</h2>
+          <p>A vector database stores embeddings alongside their source text and metadata, and provides efficient similarity search across millions of vectors. Traditional relational databases are designed for exact-match or range queries — they cannot efficiently answer "find the 10 vectors nearest to this query vector" across a corpus of a million documents.</p>
+          <p>Vector databases solve this with Approximate Nearest Neighbor (ANN) algorithms. The most widely used are HNSW (Hierarchical Navigable Small World graphs) and IVF (Inverted File Index). These algorithms trade a small amount of recall accuracy for massive improvements in query speed — instead of comparing a query vector against every stored vector (exact search, O(n)), they search a much smaller subset of relevant clusters (approximate search, sub-linear).</p>
+          <p>Popular vector databases include:</p>
+          <ul>
+            <li><strong>Pinecone</strong> — fully managed, serverless, strong developer experience</li>
+            <li><strong>Weaviate</strong> — open-source, supports hybrid search (vector + keyword), GraphQL API</li>
+            <li><strong>Qdrant</strong> — open-source, written in Rust, high throughput, good filtering support</li>
+            <li><strong>Chroma</strong> — lightweight, designed for local development and prototyping</li>
+            <li><strong>pgvector</strong> — PostgreSQL extension that adds vector types and ANN search to a standard Postgres database</li>
+            <li><strong>FAISS</strong> — Facebook's in-memory library, not a full database but widely used for research and offline indexing</li>
+          </ul>
+
+          <h2 id="chunking-strategies">Chunking Strategies</h2>
+          <p>Before documents can be embedded and stored, they must be split into chunks — smaller text segments that become the unit of retrieval. Chunking strategy is one of the most impactful decisions in RAG system design. If chunks are too small, retrieved context may lack the information needed to answer the question. If chunks are too large, retrieved context dilutes relevance with irrelevant content and consumes token budget.</p>
+
+          <h3 id="fixed-size-chunking">Fixed-size chunking</h3>
+          <p>The simplest approach: split text every N characters or tokens regardless of content boundaries. Easy to implement and produces predictable chunk sizes, but frequently splits sentences and paragraphs mid-thought. Best suited for homogeneous, densely structured documents where semantic coherence within a chunk matters less than uniform retrieval behavior.</p>
+
+          <h3 id="sentence-level-chunking">Sentence-level chunking</h3>
+          <p>Split text at sentence boundaries detected by a sentence tokenizer (e.g., spaCy or NLTK). Each chunk is one or more complete sentences. This preserves semantic coherence better than fixed-size splitting and avoids the problem of splitting a sentence across two chunks — which would cause neither chunk to contain the full semantic unit. A common configuration is 3–5 sentences per chunk.</p>
+
+          <h3 id="paragraph-level-chunking">Paragraph-level chunking</h3>
+          <p>Split on double newlines or other paragraph boundary markers. Paragraphs are natural semantic units — a writer deliberately grouped those sentences together because they address a single point. Paragraph-level chunking preserves this intentional grouping. The main risk is high variance in chunk size: some paragraphs are 2 sentences, others are 15.</p>
+
+          <h3 id="recursive-character-splitting">Recursive character splitting</h3>
+          <p>The approach used in LangChain's <code>RecursiveCharacterTextSplitter</code>. Attempts to split on a priority list of separators (double newline → single newline → space → character) until chunks are smaller than the target size. This is a practical compromise: it respects document structure when possible and falls back to character-level splitting when necessary. A good default for mixed-format documentation.</p>
+
+          <h3 id="semantic-chunking">Semantic chunking</h3>
+          <p>A more sophisticated approach: compute embeddings for each sentence, then detect semantic shifts by measuring cosine distance between adjacent sentence embeddings. When the distance exceeds a threshold, it indicates a topic boundary — and that is where the chunk split occurs. This produces chunks that are semantically coherent but computationally expensive, as it requires embedding every sentence twice during the indexing phase.</p>
+
+          <h3 id="chunk-size-overlap">Chunk size and overlap</h3>
+          <p>Chunk size is typically measured in tokens (a token is roughly 0.75 words in English). Common chunk sizes range from 256 to 1024 tokens. The optimal size depends on the document type: dense API reference content may benefit from smaller chunks that isolate individual endpoints; longer narrative procedures may benefit from larger chunks that preserve step context.</p>
+          <p>The <strong>overlap parameter</strong> is critically important. When consecutive chunks share N tokens of overlap (e.g., 20% overlap = the last 50 tokens of chunk K appear as the first 50 tokens of chunk K+1), a query whose relevant content spans a chunk boundary will still retrieve a chunk that contains both the boundary sentence and sufficient context from the adjacent chunk. Without overlap, boundary queries frequently retrieve incomplete answers.</p>
+
+          <div class="callout callout-tip">
+            <i data-feather="check-circle" class="callout-icon"></i>
+            <div>
+              <strong>Practical starting point:</strong> For technical documentation, a chunk size of 512 tokens with 10–20% overlap and paragraph-level splitting is a reasonable default. Measure retrieval quality with your specific documents and query distribution before tuning further.
+            </div>
+          </div>
+
+          <h2 id="semantic-retrieval">Semantic Retrieval</h2>
+          <p>At query time, the user's question is embedded using the same model used to embed the document chunks. The resulting query vector is then compared against all stored chunk vectors using ANN search. The database returns the top-k most similar chunks — typically k=3 to k=10 — ranked by cosine similarity or dot product distance.</p>
+          <p>The quality of retrieval is determined by the quality of the embedding model, the chunking strategy, and the query itself. Sparse queries ("installation error") retrieve broadly; specific queries ("error code 503 during myapp installation on Ubuntu 22.04 with Python 3.11") retrieve narrowly and precisely. Some systems implement <em>query expansion</em> — generating multiple reformulations of the user query and taking the union of retrieved results — to improve recall for ambiguous or underspecified queries.</p>
+
+          <h2 id="context-injection">Context Injection</h2>
+          <p>Retrieved chunks are assembled into the LLM's prompt as a context block before the user's question. A typical prompt structure looks like:</p>
+          <ul>
+            <li>System instruction: "Answer the user's question using only the provided context. If the context does not contain sufficient information, say so."</li>
+            <li>Context block: the concatenated retrieved chunks, each labeled with its source document and section</li>
+            <li>User question: the original query</li>
+          </ul>
+          <p>Token budget is a real constraint. If k=5 chunks of 512 tokens each are retrieved, that's 2,560 tokens of context — which may consume a significant fraction of a model's context window before the question is even added. Re-ranking addresses this by applying a more expensive cross-encoder model to re-score retrieved chunks and selecting only the most relevant subset for inclusion in the final prompt. Common re-rankers include Cohere Rerank and open-source cross-encoders from the sentence-transformers library.</p>
+
+          <h2 id="answer-generation">Answer Generation</h2>
+          <p>The LLM reads the injected context and generates an answer grounded in that content. Because the context explicitly contains the relevant passages, the model is significantly less likely to hallucinate — it can refer directly to the provided text rather than generating from general training patterns. The instruction to cite sources further constrains the model to reference provided material rather than inventing its own.</p>
+          <p>The quality of answer generation depends on the prompt design, the model's instruction-following capability, and whether the retrieved context actually contains the answer. If the relevant document is not in the corpus, or the chunking strategy split the relevant information across chunk boundaries, even the best LLM cannot generate an accurate answer.</p>
+
+          <h2 id="citations">Citation and Source Grounding</h2>
+          <p>Grounded citations are one of the most valuable features of RAG for documentation use cases. Each chunk in the context block should be labeled with its source document, section heading, and page or URL. The LLM can then include inline citations in its answer — "according to the DataVault Installation Guide, section 3.2..." — which allows the user to verify the answer against the original document.</p>
+          <p>Best practices for citation include: including document title and section in each chunk's metadata, instructing the model to cite the most specific source available (section over document over collection), and displaying the source references in the UI so users can click through to the original document. This transparency builds trust and makes errors easy to catch.</p>
+
+          <h2 id="retrieval-evaluation">Retrieval Evaluation</h2>
+          <p>Measuring retrieval quality is essential before deploying a RAG system. Key metrics include:</p>
+          <ul>
+            <li><strong>Recall@k</strong> — of all relevant chunks that exist in the corpus for a given query, what fraction appear in the top-k retrieved results? High recall means the retrieval system finds the answer; low recall means it misses it regardless of how good the LLM is.</li>
+            <li><strong>MRR (Mean Reciprocal Rank)</strong> — the average of 1/rank of the first relevant result across all test queries. MRR rewards systems that place the most relevant chunk at the top of the result list.</li>
+            <li><strong>NDCG (Normalized Discounted Cumulative Gain)</strong> — a ranked precision metric that rewards placing highly relevant chunks higher in the result list and applies a logarithmic discount to lower-ranked positions.</li>
+          </ul>
+          <p>Evaluation requires a labeled dataset of queries with known relevant chunks (ground truth). Building this dataset is time-consuming but essential — without it, you cannot tell whether a change to your chunking strategy or embedding model improved or degraded retrieval quality.</p>
+
+          <h2 id="content-gaps">Content Gaps</h2>
+          <p>A RAG system can only answer questions that are covered by its document corpus. When users ask questions that the corpus cannot answer, the system should say so clearly rather than hallucinating a response. Identifying and addressing content gaps is an ongoing maintenance task.</p>
+          <p>Practical approaches to gap identification include: logging unanswered queries and reviewing them regularly, monitoring low-confidence responses (cases where the LLM says "I don't have information about this"), and comparing user query logs against the document corpus coverage. Gaps in the corpus become direct inputs to the documentation team's backlog.</p>
+
+          <h2 id="rag-architecture-diagram">RAG Architecture Diagram</h2>
+          <p>The diagram below illustrates the full RAG pipeline — the offline indexing phase (left) and the online query phase (right).</p>
+
+          <div class="rag-diagram-wrapper">
+            <div class="mermaid">
+flowchart TD
+    subgraph Indexing["🗂 Offline Indexing Phase"]
+        A["📄 Source Documents\n(Markdown, PDF, HTML)"] --> B["🔍 Parsing\n(extract text & metadata)"]
+        B --> C["✂ Chunking\n(split into segments)"]
+        C --> D["🔢 Embedding Model\n(text → vector)"]
+        D --> E["🗄 Vector Database\n(store chunks + embeddings)"]
+    end
+
+    subgraph Query["🔎 Online Query Phase"]
+        F["👤 User Query"] --> G["🔢 Query Embedding\n(same model)"]
+        G --> H["📐 ANN Similarity Search\n(top-k nearest chunks)"]
+        E --> H
+        H --> I["📋 Retrieved Chunks\n(with source metadata)"]
+        I --> J["🧩 Context Injection\n(build LLM prompt)"]
+        F --> J
+        J --> K["🤖 LLM\n(generate grounded answer)"]
+        K --> L["✅ Answer + Citations"]
+    end
+
+    style Indexing fill:#f0f9ff,stroke:#0ea5e9
+    style Query fill:#f0fdf4,stroke:#22c55e
+            </div>
+          </div>
+
+          <h2 id="docs-quality-for-rag">Documentation Quality and RAG Retrieval</h2>
+          <p>The quality of a RAG system is bounded by the quality of its document corpus. Poorly structured documentation produces poor retrieval results, and no amount of prompt engineering can compensate for a corpus that does not contain the answer to a user's question — or that buries it in ambiguous, inconsistent text.</p>
+          <p>Specific documentation practices that directly improve RAG retrieval quality:</p>
+          <ul>
+            <li><strong>Clear, descriptive headings.</strong> Heading text is often included in chunk metadata and used in retrieval scoring. Headings like "Configuration" retrieve poorly compared to "Configure the backup schedule in DataVault".</li>
+            <li><strong>Consistent terminology.</strong> If an installation guide calls the configuration file "config.yaml" and a troubleshooting guide calls it "the YAML config", queries about one may not retrieve the other. Consistent terminology creates a consistent semantic space.</li>
+            <li><strong>Complete procedures.</strong> A procedure that skips steps — assuming the reader knows something that is not documented — creates a chunk that does not contain the complete answer. RAG retrieves the chunk but the LLM cannot generate a complete answer from it.</li>
+            <li><strong>Explicit section boundaries.</strong> Clear H2/H3 hierarchy and blank lines between sections give chunking algorithms natural split points. Documents without structure force chunking at arbitrary positions that frequently break semantic coherence.</li>
+            <li><strong>Avoiding pronoun ambiguity.</strong> A sentence like "Run it after you configure this" is semantically ambiguous in isolation — "it" and "this" require context from surrounding sentences to resolve. When that sentence appears in a chunk without its context, the LLM cannot interpret it correctly.</li>
+          </ul>
+
+        </div><!-- end prose -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted-foreground);margin-bottom:1rem">Related Content</h3>
+          <div class="related-articles">
+            <a href="articles/understanding-rag.html" class="related-article-card">
+              <span class="related-article-label">Article</span>
+              <span class="related-article-title">Understanding Retrieval-Augmented Generation</span>
+            </a>
+            <a href="articles/embeddings-vector-db.html" class="related-article-card">
+              <span class="related-article-label">Article</span>
+              <span class="related-article-title">Embeddings and Vector Databases Explained</span>
+            </a>
+            <a href="prompt-lab.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Prompt Engineering Lab</span>
+            </a>
+            <a href="style-guide.html" class="related-article-card">
+              <span class="related-article-label">Lab Section</span>
+              <span class="related-article-title">Documentation Style Guide</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div><!-- end article-layout -->
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../index.html" class="footer-nav-link">Home</a>
+            <a href="../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../experience.html" class="footer-nav-link">Experience</a>
+            <a href="articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="genai-lab.js"></script>
+
+</body>
+</html>

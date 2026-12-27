@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Installation & Configuration Guide | AI &amp; Security Lab</title>
+  <meta name="description" content="DataVault 3.2 — Installation and Configuration Guide. Step-by-step instructions for installation, configuration, and verification.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+
+      <!-- TOC Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <!-- Article Body -->
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="../index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="index.html">Documentation</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Installation Guide</span>
+        </div>
+
+        <div class="article-header">
+          <span class="doc-type-badge doc-type-guide">Guide</span>
+          <h1 class="article-title">DataVault 3.2 — Installation &amp; Configuration Guide</h1>
+          <p class="article-subtitle">Step-by-step instructions for deploying and configuring DataVault 3.2 on Linux and Windows Server environments.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> Last updated: November 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 12 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+          <div class="article-tags">
+            <span class="tag">Installation</span>
+            <span class="tag">Configuration</span>
+            <span class="tag">DataVault</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Windows Server</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div><strong>Fictional product notice:</strong> DataVault is a fictional product used for documentation demonstration purposes. This guide illustrates professional technical writing structure and does not describe any real commercial software.</div>
+          </div>
+
+          <h2 id="overview">Overview</h2>
+          <p>DataVault 3.2 is a data management and backup solution designed for enterprise environments. It provides scheduled backups, incremental snapshot support, role-based access control (RBAC), and centralized monitoring through a web-based dashboard.</p>
+          <p>This guide covers the complete installation and initial configuration process for DataVault 3.2 on supported operating systems.</p>
+
+          <h2 id="prerequisites">Prerequisites</h2>
+          <p>Before you begin the installation, verify that the following requirements are met:</p>
+          <ul>
+            <li>Administrator or <code>sudo</code> access to the target system</li>
+            <li>Network connectivity to the DataVault license server at <code>license.datavault.example</code></li>
+            <li>A valid DataVault 3.2 license key (provided in your purchase confirmation email)</li>
+            <li>The DataVault installer package downloaded from the customer portal</li>
+            <li>All dependent services (database, identity provider) deployed and reachable</li>
+          </ul>
+
+          <div class="callout callout-warning">
+            <i data-feather="alert-triangle" class="callout-icon"></i>
+            <div><strong>Warning:</strong> Do not install DataVault on a system that is currently running a DataVault 2.x instance. Complete a full backup and uninstall DataVault 2.x before proceeding. Installing 3.2 over an older version may result in data corruption.</div>
+          </div>
+
+          <h2 id="system-requirements">System Requirements</h2>
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Minimum</th><th>Recommended</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CPU</td><td>4 cores, 2.0 GHz</td><td>8 cores, 3.0 GHz</td></tr>
+              <tr><td>RAM</td><td>8 GB</td><td>32 GB</td></tr>
+              <tr><td>Storage</td><td>50 GB (system) + backup target</td><td>200 GB SSD (system)</td></tr>
+              <tr><td>OS (Linux)</td><td>Ubuntu 20.04 LTS</td><td>Ubuntu 22.04 LTS</td></tr>
+              <tr><td>OS (Windows)</td><td>Windows Server 2019</td><td>Windows Server 2022</td></tr>
+              <tr><td>Database</td><td>PostgreSQL 13</td><td>PostgreSQL 15</td></tr>
+              <tr><td>Network</td><td>1 Gbps</td><td>10 Gbps</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="installation-steps">Installation Steps</h2>
+
+          <h3 id="linux-installation">Linux Installation</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Verify system requirements</strong>Run the pre-installation check script to confirm that all requirements are met before starting the installation.</div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Set execute permissions on the installer</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header">
+                    <span class="code-block-lang">bash</span>
+                    <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+                  </div>
+                  <pre><code>chmod +x datavault-3.2-installer.run
+sudo ./datavault-3.2-installer.run --check</code></pre>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Run the installer</strong>Launch the installer with elevated privileges. Accept the license agreement when prompted.
+                <div class="code-block-wrapper">
+                  <div class="code-block-header">
+                    <span class="code-block-lang">bash</span>
+                    <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+                  </div>
+                  <pre><code>sudo ./datavault-3.2-installer.run --install \
+  --license-key YOUR-LICENSE-KEY \
+  --install-dir /opt/datavault \
+  --data-dir /var/datavault/data</code></pre>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">4</div>
+              <div class="step-body"><strong>Start the DataVault service</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header">
+                    <span class="code-block-lang">bash</span>
+                    <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+                  </div>
+                  <pre><code>sudo systemctl enable datavault
+sudo systemctl start datavault
+sudo systemctl status datavault</code></pre>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">5</div>
+              <div class="step-body"><strong>Confirm successful installation</strong>The status command should show <code>active (running)</code>. If the service fails to start, see the <a href="#troubleshooting">Troubleshooting</a> section.</div>
+            </li>
+          </ol>
+
+          <h3 id="windows-installation">Windows Server Installation</h3>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Run the installer as Administrator</strong>Right-click <code>DataVault-3.2-Setup.exe</code> and select <strong>Run as administrator</strong>.</div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Follow the installation wizard</strong>Accept the license agreement, enter your license key, and choose the installation directory. The default is <code>C:\Program Files\DataVault\</code>.</div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Configure the Windows service</strong>The installer registers DataVault as a Windows Service with automatic startup. Verify in <strong>Services</strong> (services.msc) that <em>DataVault Agent</em> is running.</div>
+            </li>
+          </ol>
+
+          <h2 id="configuration">Configuration</h2>
+          <p>After installation, configure DataVault using the configuration file located at:</p>
+          <ul>
+            <li><strong>Linux:</strong> <code>/opt/datavault/conf/datavault.conf</code></li>
+            <li><strong>Windows:</strong> <code>C:\Program Files\DataVault\conf\datavault.conf</code></li>
+          </ul>
+
+          <h3 id="database-configuration">Database Configuration</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">conf</span>
+              <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+            </div>
+            <pre><code># DataVault 3.2 — Database Settings
+db.host=localhost
+db.port=5432
+db.name=datavault
+db.user=dvadmin
+db.password=CHANGE_ME_BEFORE_PRODUCTION
+
+# Connection pool
+db.pool.min=5
+db.pool.max=20
+db.pool.timeout=30000</code></pre>
+          </div>
+
+          <div class="callout callout-danger">
+            <i data-feather="alert-circle" class="callout-icon"></i>
+            <div><strong>Security requirement:</strong> Replace <code>CHANGE_ME_BEFORE_PRODUCTION</code> with a strong, randomly generated password before deploying to production. Never commit credentials to version control.</div>
+          </div>
+
+          <h3 id="network-configuration">Network Configuration</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">conf</span>
+              <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+            </div>
+            <pre><code># Web interface
+server.port=8443
+server.ssl.enabled=true
+server.ssl.cert=/opt/datavault/certs/server.crt
+server.ssl.key=/opt/datavault/certs/server.key
+
+# API endpoint
+api.port=9443
+api.rate.limit=1000
+api.rate.window=60</code></pre>
+          </div>
+
+          <h2 id="verification">Verification</h2>
+          <p>After configuration, verify that DataVault is running correctly.</p>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Access the web dashboard</strong>Open a browser and navigate to <code>https://&lt;server-ip&gt;:8443</code>. You should see the DataVault login screen.</div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Log in with default credentials</strong>Use the default administrator credentials provided in your installation welcome email. Change the password immediately after first login.</div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Run a health check</strong>
+                <div class="code-block-wrapper">
+                  <div class="code-block-header">
+                    <span class="code-block-lang">bash</span>
+                    <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+                  </div>
+                  <pre><code>sudo /opt/datavault/bin/dvctl health-check --verbose</code></pre>
+                </div>
+                Expected output: <code>All systems operational. DataVault 3.2.0 running.</code>
+              </div>
+            </li>
+          </ol>
+
+          <h2 id="troubleshooting">Troubleshooting</h2>
+          <h3>Service Fails to Start</h3>
+          <p>Check the service logs for errors:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">bash</span>
+              <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+            </div>
+            <pre><code>sudo journalctl -u datavault -n 50 --no-pager</code></pre>
+          </div>
+
+          <h3>Database Connection Refused</h3>
+          <p>Verify that PostgreSQL is running and that the credentials in <code>datavault.conf</code> are correct:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-block-lang">bash</span>
+              <button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button>
+            </div>
+            <pre><code>sudo systemctl status postgresql
+psql -h localhost -U dvadmin -d datavault -c "SELECT 1;"</code></pre>
+          </div>
+
+          <div class="callout callout-tip">
+            <i data-feather="check-circle" class="callout-icon"></i>
+            <div><strong>Tip:</strong> For persistent issues, contact DataVault support with the output of <code>dvctl diagnostics --bundle /tmp/dv-diag.zip</code>. The bundle includes logs, configuration (with secrets redacted), and system information.</div>
+          </div>
+
+        </div><!-- end prose -->
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Documentation</h3>
+          <div class="related-articles">
+            <a href="api-docs.html" class="related-article-card">
+              <span class="related-article-label">Next →</span>
+              <span class="related-article-title">REST API Documentation</span>
+            </a>
+            <a href="troubleshooting.html" class="related-article-card">
+              <span class="related-article-label">See Also</span>
+              <span class="related-article-title">Troubleshooting Guide</span>
+            </a>
+            <a href="cloud-backup.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Cloud Backup &amp; Recovery</span>
+            </a>
+            <a href="release-notes.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Release Notes — DataVault 3.2</span>
+            </a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="../articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

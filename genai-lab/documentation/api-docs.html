@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REST API Documentation — NexAPI v2 | AI &amp; Security Lab</title>
+  <meta name="description" content="NexAPI v2 REST API Documentation — Authentication, endpoints, request/response examples, status codes, and error handling.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="../articles/index.html" class="nav-link">Articles</a>
+        <a href="../index.html" class="nav-link active">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="../index.html">AI Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="index.html">Documentation</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>REST API Docs</span>
+        </div>
+
+        <div class="article-header">
+          <span class="doc-type-badge doc-type-api">API Reference</span>
+          <h1 class="article-title">NexAPI v2 — REST API Documentation</h1>
+          <p class="article-subtitle">Complete reference for the NexAPI v2 REST interface — authentication, endpoints, request/response schemas, status codes, and error handling.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> Last updated: November 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 15 min read</span>
+          </div>
+          <div class="article-tags">
+            <span class="tag">REST API</span><span class="tag">Authentication</span><span class="tag">JSON</span><span class="tag">HTTP</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <div class="callout callout-note">
+            <i data-feather="info" class="callout-icon"></i>
+            <div><strong>Fictional product notice:</strong> NexAPI is a fictional REST API used as a documentation writing sample. All endpoints, keys, and URLs are illustrative only.</div>
+          </div>
+
+          <h2 id="api-overview">API Overview</h2>
+          <p>NexAPI v2 is a RESTful HTTP API that provides programmatic access to data management, user administration, and reporting functions. All requests and responses use JSON. The base URL for all API calls is:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">text</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>https://api.nexapi.example/v2</code></pre>
+          </div>
+
+          <h2 id="authentication">Authentication</h2>
+          <p>NexAPI v2 uses Bearer token authentication. Include your API token in the <code>Authorization</code> header of every request.</p>
+
+          <h3 id="obtaining-a-token">Obtaining a Token</h3>
+          <p>Send a <code>POST</code> request to the <code>/auth/token</code> endpoint with your client credentials:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">http</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>POST /v2/auth/token
+Content-Type: application/json
+
+{
+  "client_id": "your_client_id",
+  "client_secret": "your_client_secret",
+  "grant_type": "client_credentials"
+}</code></pre>
+          </div>
+          <p><strong>Response:</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">json</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>{
+  "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "scope": "read write admin"
+}</code></pre>
+          </div>
+
+          <div class="callout callout-warning">
+            <i data-feather="alert-triangle" class="callout-icon"></i>
+            <div><strong>Security:</strong> Never store API tokens in client-side code or public repositories. Use environment variables or a secrets manager. Tokens expire after 3600 seconds (1 hour).</div>
+          </div>
+
+          <h3 id="using-the-token">Using the Token</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">http</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>GET /v2/datasets
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
+Accept: application/json</code></pre>
+          </div>
+
+          <h2 id="http-methods">HTTP Methods</h2>
+          <table>
+            <thead><tr><th>Method</th><th>Action</th><th>Idempotent</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td>Retrieve a resource or collection</td><td>Yes</td></tr>
+              <tr><td><code>POST</code></td><td>Create a new resource</td><td>No</td></tr>
+              <tr><td><code>PUT</code></td><td>Replace an entire resource</td><td>Yes</td></tr>
+              <tr><td><code>PATCH</code></td><td>Update specific fields of a resource</td><td>No</td></tr>
+              <tr><td><code>DELETE</code></td><td>Remove a resource</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="endpoints">Endpoints</h2>
+
+          <h3 id="datasets-endpoint">Datasets</h3>
+          <table>
+            <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td><code>/datasets</code></td><td>List all datasets</td></tr>
+              <tr><td><code>POST</code></td><td><code>/datasets</code></td><td>Create a new dataset</td></tr>
+              <tr><td><code>GET</code></td><td><code>/datasets/{id}</code></td><td>Get a dataset by ID</td></tr>
+              <tr><td><code>PATCH</code></td><td><code>/datasets/{id}</code></td><td>Update dataset metadata</td></tr>
+              <tr><td><code>DELETE</code></td><td><code>/datasets/{id}</code></td><td>Delete a dataset</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="list-datasets">GET /datasets</h3>
+          <p>Returns a paginated list of all datasets accessible to the authenticated user.</p>
+          <p><strong>Query Parameters:</strong></p>
+          <table>
+            <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>page</code></td><td>integer</td><td>No</td><td>Page number (default: 1)</td></tr>
+              <tr><td><code>per_page</code></td><td>integer</td><td>No</td><td>Results per page (default: 20, max: 100)</td></tr>
+              <tr><td><code>sort</code></td><td>string</td><td>No</td><td>Sort field: <code>name</code>, <code>created_at</code>, <code>size</code></td></tr>
+              <tr><td><code>order</code></td><td>string</td><td>No</td><td><code>asc</code> or <code>desc</code> (default: <code>desc</code>)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Example Request:</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">http</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>GET /v2/datasets?page=1&per_page=10&sort=created_at&order=desc
+Authorization: Bearer {token}
+Accept: application/json</code></pre>
+          </div>
+          <p><strong>Response (200 OK):</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">json</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>{
+  "data": [
+    {
+      "id": "ds_a1b2c3d4",
+      "name": "Production Logs Q3 2026",
+      "size_bytes": 1073741824,
+      "created_at": "2026-09-01T08:00:00Z",
+      "status": "active",
+      "owner": "user_x9y8z7"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 10,
+    "total": 47,
+    "total_pages": 5
+  }
+}</code></pre>
+          </div>
+
+          <h3 id="create-dataset">POST /datasets</h3>
+          <p><strong>Request Body:</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">json</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>{
+  "name": "Customer Records 2026",
+  "description": "Annual customer export",
+  "tags": ["customers", "annual", "pii"],
+  "retention_days": 365,
+  "encryption": true
+}</code></pre>
+          </div>
+          <p><strong>Response (201 Created):</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">json</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>{
+  "id": "ds_e5f6g7h8",
+  "name": "Customer Records 2026",
+  "created_at": "2026-11-07T10:30:00Z",
+  "status": "initializing"
+}</code></pre>
+          </div>
+
+          <h2 id="status-codes">Status Codes</h2>
+          <table>
+            <thead><tr><th>Code</th><th>Meaning</th><th>Typical Cause</th></tr></thead>
+            <tbody>
+              <tr><td><code>200 OK</code></td><td>Success</td><td>Request completed normally</td></tr>
+              <tr><td><code>201 Created</code></td><td>Resource created</td><td>POST request succeeded</td></tr>
+              <tr><td><code>204 No Content</code></td><td>Success, no body</td><td>DELETE completed</td></tr>
+              <tr><td><code>400 Bad Request</code></td><td>Invalid request</td><td>Malformed JSON, missing required field</td></tr>
+              <tr><td><code>401 Unauthorized</code></td><td>Authentication required</td><td>Missing or expired token</td></tr>
+              <tr><td><code>403 Forbidden</code></td><td>Access denied</td><td>Insufficient permissions</td></tr>
+              <tr><td><code>404 Not Found</code></td><td>Resource not found</td><td>Invalid ID</td></tr>
+              <tr><td><code>409 Conflict</code></td><td>State conflict</td><td>Duplicate name, resource locked</td></tr>
+              <tr><td><code>429 Too Many Requests</code></td><td>Rate limit exceeded</td><td>Exceeded 1000 req/min</td></tr>
+              <tr><td><code>500 Internal Server Error</code></td><td>Server error</td><td>Unexpected server-side failure</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="error-handling">Error Handling</h2>
+          <p>All error responses include a structured JSON body:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header"><span class="code-block-lang">json</span><button class="btn-copy-code"><i data-feather="copy" class="icon-sm"></i> Copy</button></div>
+            <pre><code>{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The 'name' field is required.",
+    "field": "name",
+    "request_id": "req_k1l2m3n4"
+  }
+}</code></pre>
+          </div>
+          <p>Use the <code>request_id</code> when contacting support to help identify the specific failed request in server logs.</p>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Documentation</h3>
+          <div class="related-articles">
+            <a href="install-guide.html" class="related-article-card">
+              <span class="related-article-label">← Previous</span>
+              <span class="related-article-title">Installation Guide</span>
+            </a>
+            <a href="troubleshooting.html" class="related-article-card">
+              <span class="related-article-label">Related</span>
+              <span class="related-article-title">Troubleshooting Guide</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="../articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

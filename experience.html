@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="images/circlefavicon.png" type="image/x-icon">
+  <link rel="icon" href="images/favicon-128.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Experience | Jeevesh Pandey Portfolio</title>
@@ -34,8 +34,9 @@
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="certificates.html" class="nav-link">Certificates</a>
         <a href="experience.html" class="nav-link active">Experience</a>
+        <a href="genai-lab/articles/index.html" class="nav-link">Articles</a>
+        <a href="genai-lab/index.html" class="nav-link">AI Lab</a>
         <a href="about.html" class="nav-link">About</a>
-
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
           <i data-feather="sun" class="icon sun-icon"></i>
           <i data-feather="moon" class="icon moon-icon"></i>
@@ -63,6 +64,8 @@
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="certificates.html" class="nav-link">Certificates</a>
         <a href="experience.html" class="nav-link active">Experience</a>
+        <a href="genai-lab/articles/index.html" class="nav-link">Articles</a>
+        <a href="genai-lab/index.html" class="nav-link">AI Lab</a>
         <a href="about.html" class="nav-link">About</a>
       </nav>
     </div>
@@ -101,7 +104,7 @@
 
             <div class="experience-actions">
             <a href="https://www.linkedin.com/posts/jeeveshpandey_cybersecurity-identitysecurity-miniorange-activity-7420490875383955457-fKS3?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEkTGb4BVf9JcepTbU-8xOwlrgyK64xqAuw"
-                class="btn btn-primary btn-sm" target="_blank">
+                class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
                 LinkedIn Post
             </a>
             </div>
@@ -145,7 +148,7 @@ I am truly grateful for this exposure and look forward to further expanding my k
 
             <div class="experience-actions">
             <a href="https://www.linkedin.com/posts/jeeveshpandey_datacenter-learning-technology-activity-7445312809661530112-3gs2?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEkTGb4BVf9JcepTbU-8xOwlrgyK64xqAuw"
-                class="btn btn-primary btn-sm" target="_blank">
+                class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
                 LinkedIn Post
             </a>
             </div>
@@ -153,7 +156,7 @@ I am truly grateful for this exposure and look forward to further expanding my k
 
         <div class="exp-right">
             <div class="exp-photo">
-                <img src="images/ctrls.jfif" alt="Identity Shield Summit 2026 - MiniOrange">
+                <img src="images/ctrls.jfif" alt="CtrlS Tier IV Data Center Visit - Navi Mumbai">
             </div>
         </div>
 
@@ -209,12 +212,38 @@ I am truly grateful for this exposure and look forward to further expanding my k
         </div>
     </div> -->
 
+    </div>
+
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright">
+          <p>&copy; <span id="current-year"></span> Jeevesh Pandey</p>
+        </div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="index.html" class="footer-nav-link">Home</a>
+            <a href="projects.html" class="footer-nav-link">Projects</a>
+            <a href="certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="experience.html" class="footer-nav-link">Experience</a>
+            <a href="genai-lab/articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="genai-lab/index.html" class="footer-nav-link">AI Lab</a>
+            <a href="about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script>
     feather.replace();
   </script>
   <script src="script.js"></script>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/cms-sync.js"></script>
 </body>
 </html>

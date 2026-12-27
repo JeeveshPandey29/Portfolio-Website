@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding RAG | Articles</title>
+  <meta name="description" content="How Retrieval-Augmented Generation reduces LLM hallucinations by grounding responses in retrieved documents.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+
+      <article class="article-content">
+        <div class="breadcrumb">
+          <a href="index.html">Articles</a><span class="breadcrumb-sep">/</span>
+          <span>Understanding RAG</span>
+        </div>
+
+        <div class="article-header">
+          <div class="article-tags" style="margin-bottom:0.75rem"><span class="tag">GenAI</span></div>
+          <h1 class="article-title">Understanding Retrieval-Augmented Generation (RAG)</h1>
+          <p class="article-subtitle">How grounding LLM responses in retrieved documents reduces hallucinations, improves factual accuracy, and enables production-ready AI assistants.</p>
+          <div class="article-meta">
+            <span class="article-meta-item"><i data-feather="calendar" class="icon-sm"></i> November 2026</span>
+            <span class="article-meta-item"><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+            <span class="article-meta-item"><i data-feather="user" class="icon-sm"></i> Jeevesh Pandey</span>
+          </div>
+        </div>
+
+        <div class="prose" id="article-body">
+
+          <h2 id="introduction">Introduction</h2>
+          <p>Large language models (LLMs) are trained on vast text datasets — but that training data has a cutoff date, and it does not include your organization's private documents, internal knowledge base, or proprietary technical documentation. When a user asks an LLM a question about your product, the model has two options: answer from general knowledge (risking a confident but incorrect response) or admit it does not know.</p>
+          <p>Retrieval-Augmented Generation (RAG) provides a third option: retrieve relevant information from a trusted document source and use that retrieved context to generate a grounded, citable answer.</p>
+
+          <h2 id="the-problem-rag-solves">The Problem RAG Solves</h2>
+          <p>Without retrieval, LLMs suffer from two structural limitations:</p>
+          <ul>
+            <li><strong>Hallucination:</strong> The model generates plausible-sounding but factually incorrect statements, particularly for domain-specific or recent information not well represented in training data.</li>
+            <li><strong>Knowledge cutoff:</strong> The model's knowledge is frozen at its training cutoff. It cannot answer questions about events, products, or documentation that post-dates training.</li>
+          </ul>
+          <p>RAG addresses both by dynamically supplying relevant document passages to the model at inference time, as part of the prompt context.</p>
+
+          <h2 id="rag-pipeline">The RAG Pipeline</h2>
+          <p>A RAG system has two distinct phases: an <strong>indexing phase</strong> (offline) and a <strong>retrieval-generation phase</strong> (at query time).</p>
+
+          <h3 id="indexing-phase">Indexing Phase</h3>
+          <ol>
+            <li><strong>Document ingestion:</strong> Source documents (PDFs, Markdown files, HTML pages, database records) are collected and parsed into plain text.</li>
+            <li><strong>Chunking:</strong> Documents are split into smaller units (chunks) — typically 200–500 tokens each. Chunk size is a tunable parameter that affects retrieval precision.</li>
+            <li><strong>Embedding:</strong> Each chunk is passed through an embedding model, which produces a dense numeric vector representing the semantic meaning of that chunk.</li>
+            <li><strong>Vector storage:</strong> The embeddings (and the original chunk text) are stored in a vector database such as Pinecone, Weaviate, Chroma, or pgvector.</li>
+          </ol>
+
+          <h3 id="retrieval-generation-phase">Retrieval and Generation Phase</h3>
+          <ol>
+            <li><strong>Query embedding:</strong> The user's question is passed through the same embedding model to produce a query vector.</li>
+            <li><strong>Similarity search:</strong> The vector database performs approximate nearest-neighbor (ANN) search to find the top-k chunks whose embeddings are most similar to the query vector.</li>
+            <li><strong>Context injection:</strong> The retrieved chunks are inserted into the LLM's prompt as context, alongside the user's question.</li>
+            <li><strong>Generation:</strong> The LLM generates an answer using both its parametric knowledge and the retrieved context.</li>
+            <li><strong>Citation:</strong> Well-designed RAG systems include source references in the response, allowing users to verify the answer.</li>
+          </ol>
+
+          <h2 id="embeddings">Embeddings in Brief</h2>
+          <p>An embedding is a dense vector — a list of floating-point numbers — that encodes the semantic meaning of a piece of text. Texts with similar meaning produce vectors that are close together in the high-dimensional vector space. This is what makes semantic search possible: "How do I reset my password?" and "password recovery steps" produce similar vectors even though they share no exact words.</p>
+          <p>Common embedding models include OpenAI <code>text-embedding-3-small</code>, Google's Gecko, and open-source alternatives such as <code>all-MiniLM-L6-v2</code> from the Sentence-Transformers library. The choice of embedding model affects retrieval quality significantly.</p>
+
+          <h2 id="documentation-quality">Why Documentation Quality Matters for RAG</h2>
+          <p>The quality of a RAG system's answers is constrained by the quality of its source documents. Poorly written documentation produces poor retrievals and poor answers. Specifically:</p>
+          <ul>
+            <li><strong>Ambiguous terminology:</strong> Inconsistent use of product names or technical terms confuses the embedding model and produces poor matches.</li>
+            <li><strong>Missing prerequisites:</strong> If a procedure document omits prerequisites, the retrieved context is incomplete and the generated answer will be incomplete.</li>
+            <li><strong>Chunking artifacts:</strong> If documents lack clear section boundaries (headings, logical paragraphs), chunks may split concepts mid-sentence, degrading retrieval precision.</li>
+            <li><strong>Outdated information:</strong> Stale documentation in the index produces outdated answers with false confidence.</li>
+          </ul>
+          <p>This is a direct argument for investing in documentation quality engineering — well-structured, consistently terminated, semantically rich documents improve RAG performance measurably.</p>
+
+          <h2 id="limitations">Limitations and Honest Caveats</h2>
+          <ul>
+            <li>RAG reduces hallucinations but does not eliminate them. The LLM may still generate incorrect inferences from retrieved context.</li>
+            <li>If the relevant information is not in the index (a content gap), the system cannot answer correctly — it may fabricate or say "I don't know".</li>
+            <li>Retrieval quality depends on embedding model choice, chunking strategy, and index freshness.</li>
+            <li>Production RAG systems require evaluation pipelines (measuring retrieval recall, answer relevance, and factual accuracy) to maintain quality over time.</li>
+          </ul>
+
+          <h2 id="key-takeaways">Key Takeaways</h2>
+          <ul>
+            <li>RAG augments LLM generation with retrieved document context to produce grounded, citable answers.</li>
+            <li>The pipeline has two phases: offline indexing (embed and store) and online retrieval-generation (query, retrieve, inject, generate).</li>
+            <li>Embedding quality, chunking strategy, and document quality all significantly affect RAG system performance.</li>
+            <li>Well-written, consistently structured documentation makes RAG systems meaningfully better.</li>
+          </ul>
+
+        </div>
+
+        <div class="article-footer">
+          <h3 style="margin-bottom:1rem">Related Content</h3>
+          <div class="related-articles">
+            <a href="embeddings-vector-db.html" class="related-article-card"><span class="related-article-label">Related</span><span class="related-article-title">Embeddings and Vector Databases Explained</span></a>
+            <a href="../rag-lab.html" class="related-article-card"><span class="related-article-label">Lab Section</span><span class="related-article-title">RAG &amp; Semantic Search Lab</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+</body>
+</html>

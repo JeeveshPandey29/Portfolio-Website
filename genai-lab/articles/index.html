@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="../../images/favicon-128.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles | Jeevesh Pandey</title>
+  <meta name="description" content="Technical articles on TLS, REST APIs, RAG, embeddings, storage types, backup, phishing detection, and AI-assisted documentation.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../genai-lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header class="header">
+    <div class="container header-container">
+      <a href="../../index.html" class="logo">Jeevesh<span class="text-primary">Pandey</span></a>
+      <nav class="desktop-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+      </nav>
+      <div class="mobile-nav-toggle">
+        <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle theme">
+          <i data-feather="sun" class="icon sun-icon"></i>
+          <i data-feather="moon" class="icon moon-icon"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+          <i data-feather="menu" class="icon menu-icon"></i>
+          <i data-feather="x" class="icon close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <nav class="mobile-nav">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../../projects.html" class="nav-link">Projects</a>
+        <a href="../../certificates.html" class="nav-link">Certificates</a>
+        <a href="../../experience.html" class="nav-link">Experience</a>
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="../index.html" class="nav-link">AI Lab</a>
+        <a href="../../about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Articles</span>
+      </div>
+
+      <h1 class="page-title">Articles</h1>
+      <p style="text-align:center;color:var(--muted-foreground);margin-top:-1rem;margin-bottom:2rem;max-width:580px;margin-left:auto;margin-right:auto">
+        Original articles on networking, cloud infrastructure, AI, and documentation. Fact-based writing aimed at building genuine understanding.
+      </p>
+
+      <!-- Search -->
+      <div class="blog-search-wrapper">
+        <i data-feather="search" class="blog-search-icon icon-sm"></i>
+        <input type="search" id="search-input" class="blog-search-input" placeholder="Search articles…" aria-label="Search articles">
+      </div>
+
+      <!-- Filters -->
+      <div class="blog-filters">
+        <button class="btn btn-filter btn-tag-filter active" data-tag="all">All</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Networking">Networking</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="GenAI">GenAI</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Cloud">Cloud</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Security">Security</button>
+        <button class="btn btn-filter btn-tag-filter" data-tag="Writing">Writing</button>
+      </div>
+
+      <div class="blog-grid" id="articles-grid">
+
+        <a href="tls-handshake.html" class="blog-card" data-tags="Networking,Security" data-searchable="TLS Handshake Transport Layer Security HTTPS SSL Certificates Encryption Networking Security">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Networking</span><span class="tag">Security</span>
+          </div>
+          <div class="blog-card-title">Understanding the TLS Handshake</div>
+          <div class="blog-card-excerpt">A clear walkthrough of the TLS 1.3 handshake — what happens between a client and server before any application data is exchanged, and why each step matters for security.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Sep 2026</span>
+          </div>
+        </a>
+
+        <a href="rest-apis.html" class="blog-card" data-tags="Networking,API" data-searchable="REST API HTTP Methods Resources Stateless JSON GET POST PUT DELETE Authentication">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Networking</span><span class="tag">API</span>
+          </div>
+          <div class="blog-card-title">How REST APIs Work</div>
+          <div class="blog-card-excerpt">REST explained from first principles — resources, representations, HTTP methods, statelessness, and why this architectural style became the dominant pattern for web APIs.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Oct 2026</span>
+          </div>
+        </a>
+
+        <a href="understanding-rag.html" class="blog-card" data-tags="GenAI" data-searchable="RAG Retrieval Augmented Generation LLM Hallucinations Context Grounding Vector Search Documents">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">GenAI</span>
+          </div>
+          <div class="blog-card-title">Understanding Retrieval-Augmented Generation (RAG)</div>
+          <div class="blog-card-excerpt">How grounding LLM responses in retrieved documents reduces hallucinations, improves factual accuracy, and enables production-ready AI assistants.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Nov 2026</span>
+          </div>
+        </a>
+
+        <a href="embeddings-vector-db.html" class="blog-card" data-tags="GenAI,Cloud" data-searchable="Embeddings Vector Database Semantic Search Similarity FAISS Pinecone Cosine Distance Neural">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">GenAI</span><span class="tag">Cloud</span>
+          </div>
+          <div class="blog-card-title">Embeddings and Vector Databases Explained</div>
+          <div class="blog-card-excerpt">What embeddings are, how models convert text into numeric vectors, and how vector databases enable fast similarity search across millions of documents.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 8 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Oct 2026</span>
+          </div>
+        </a>
+
+        <a href="storage-types.html" class="blog-card" data-tags="Cloud" data-searchable="Object Storage Block Storage File Storage S3 EBS NFS Comparison Cloud Infrastructure">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Cloud</span>
+          </div>
+          <div class="blog-card-title">Object Storage vs Block Storage vs File Storage</div>
+          <div class="blog-card-excerpt">The three storage paradigms explained — how they differ in architecture, use cases, performance characteristics, and when to choose each in cloud infrastructure design.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 6 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Sep 2026</span>
+          </div>
+        </a>
+
+        <a href="backup-vs-dr.html" class="blog-card" data-tags="Cloud,Security" data-searchable="Backup Disaster Recovery RPO RTO Data Protection Business Continuity Failover">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Cloud</span><span class="tag">Security</span>
+          </div>
+          <div class="blog-card-title">Backup vs Disaster Recovery</div>
+          <div class="blog-card-excerpt">Backup and disaster recovery are related but distinct practices. This article clarifies the difference, explains RPO and RTO, and describes when each applies.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 6 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Sep 2026</span>
+          </div>
+        </a>
+
+        <a href="phishing-detection.html" class="blog-card" data-tags="Security" data-searchable="Phishing Detection Machine Learning Email Security Social Engineering URL Analysis Headers DMARC">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">Security</span>
+          </div>
+          <div class="blog-card-title">Understanding Phishing Detection Systems</div>
+          <div class="blog-card-excerpt">How modern email security systems detect phishing — from header analysis and URL scanning to ML-based classification, and why no automated system catches everything.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 7 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Oct 2026</span>
+          </div>
+        </a>
+
+        <a href="ai-improves-docs.html" class="blog-card" data-tags="GenAI,Writing" data-searchable="AI GenAI LLM Technical Writing Documentation Productivity Hallucinations Human Review Quality">
+          <div class="article-tags" style="margin-bottom:0.75rem">
+            <span class="tag">GenAI</span><span class="tag">Writing</span>
+          </div>
+          <div class="blog-card-title">How AI Can Improve Technical Documentation</div>
+          <div class="blog-card-excerpt">Where LLMs genuinely add value in documentation workflows — first drafts, terminology checks, readability scoring — and where human judgment remains irreplaceable.</div>
+          <div class="blog-card-meta">
+            <span class="blog-card-meta-item"><i data-feather="clock" class="icon-sm"></i> 9 min read</span>
+            <span class="blog-card-meta-item"><i data-feather="calendar" class="icon-sm"></i> Nov 2026</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div id="no-results" class="no-results">
+        <i data-feather="search" style="width:2rem;height:2rem;color:var(--muted-foreground);margin-bottom:0.75rem"></i>
+        <p>No articles match your search. Try a different term or clear the filter.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-copyright"><p>&copy; <span id="current-year"></span> Jeevesh Pandey</p></div>
+        <div class="footer-links">
+          <nav class="footer-nav">
+            <a href="../../index.html" class="footer-nav-link">Home</a>
+            <a href="../../projects.html" class="footer-nav-link">Projects</a>
+            <a href="../../certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="../../experience.html" class="footer-nav-link">Experience</a>
+            <a href="index.html" class="footer-nav-link">Articles</a>
+            <a href="../index.html" class="footer-nav-link">AI Lab</a>
+            <a href="../../about.html" class="footer-nav-link">About</a>
+          </nav>
+          <div class="footer-social">
+            <a href="https://github.com/JeeveshPandey29" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-feather="github" class="icon"></i></a>
+            <a href="https://linkedin.com/in/jeeveshpandey" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-feather="linkedin" class="icon"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i data-feather="chevron-up" class="icon"></i></button>
+  <script src="../genai-lab.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/supabase-config.js"></script>
+  <script src="../../js/cms-sync.js"></script>
+</body>
+</html>

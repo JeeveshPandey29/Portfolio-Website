@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="images/circlefavicon.png" type="image/x-icon">
+  <link rel="icon" href="images/favicon-128.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certificates | Jeevesh Pandey Portfolio</title>
@@ -32,6 +32,8 @@
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="certificates.html" class="nav-link active">Certificates</a>
         <a href="experience.html" class="nav-link">Experience</a>
+        <a href="genai-lab/articles/index.html" class="nav-link">Articles</a>
+        <a href="genai-lab/index.html" class="nav-link">AI Lab</a>
         <a href="about.html" class="nav-link">About</a>
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
           <i data-feather="sun" class="icon sun-icon"></i>
@@ -59,372 +61,459 @@
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="certificates.html" class="nav-link active">Certificates</a>
         <a href="experience.html" class="nav-link">Experience</a>
+        <a href="genai-lab/articles/index.html" class="nav-link">Articles</a>
+        <a href="genai-lab/index.html" class="nav-link">AI Lab</a>
         <a href="about.html" class="nav-link">About</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="section">
+        <section class="section">
       <h1 class="page-title">My Certificates</h1>
+      <p class="section-lead">Sorted by priority &amp; relevance — internships and core security/cloud/AI credentials appear first. Filter by track, search, or re-sort below.</p>
+
+      <!-- Summary Stats -->
+      <div class="cert-stats">
+        <div class="cert-stat"><span class="cert-stat-num">21</span><span class="cert-stat-label">Total</span></div>
+        <div class="cert-stat"><span class="cert-stat-num">12</span><span class="cert-stat-label">Cybersecurity</span></div>
+        <div class="cert-stat"><span class="cert-stat-num">4</span><span class="cert-stat-label">Cloud &amp; Net</span></div>
+        <div class="cert-stat"><span class="cert-stat-num">1</span><span class="cert-stat-label">AI / GenAI</span></div>
+        <div class="cert-stat"><span class="cert-stat-num">5</span><span class="cert-stat-label">Dev &amp; IT</span></div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-buttons cert-filter-bar">
+        <button class="btn btn-filter btn-cert-filter active" data-filter="all">All (21)</button>
+        <button class="btn btn-filter btn-cert-filter" data-filter="Cybersecurity">Cybersecurity (12)</button>
+        <button class="btn btn-filter btn-cert-filter" data-filter="AI">AI / GenAI (1)</button>
+        <button class="btn btn-filter btn-cert-filter" data-filter="Cloud">Cloud &amp; Networking (4)</button>
+        <button class="btn btn-filter btn-cert-filter" data-filter="Development">Development (5)</button>
+      </div>
+
+      <!-- Search & Sort Toolbar -->
+      <div class="cert-toolbar">
+        <div class="cert-search-box">
+          <i data-feather="search" class="icon-sm cert-search-icon"></i>
+          <input type="search" id="cert-search" class="cert-search-input" placeholder="Search by title, issuer, or year..." aria-label="Search certificates">
+        </div>
+        <div class="cert-sort-box">
+          <label for="cert-sort" class="cert-sort-label">Sort:</label>
+          <select id="cert-sort" class="cert-sort-select" aria-label="Sort certificates">
+            <option value="featured">Featured First</option>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="org">Organization (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="cert-count-status" class="cert-count-status">Showing 21 of 21 certificates</p>
 
       <!-- Certificates Grid -->
-      <div class="certificates-grid">
-        <!-- Certificate 1 -->
-
-        <div class="card certificate-card">
+      <div class="certificates-grid" id="certificates-grid">
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="1" data-date="2025-12" data-org="nptel" data-title="cyber security and privacy">
           <div class="certificate-image">
-            <img src="images/cisco.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="14">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Cisco AICTE Virtual Internship Program 2025</h3>
-            <p class="certificate-organization">CISCO Networking Academy</p>
-            <p class="certificate-date">Issued: Aug 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="14">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
-          </div>
-        </div>
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/nptel1.png" alt="CERTIFICATE" class="certificate-thumbnail">
+            <img src="images/nptel1.png" alt="Cyber Security and Privacy — NPTEL" class="certificate-thumbnail" loading="lazy">
             <button class="btn btn-view-certificate" data-certificate-id="15">View Certificate</button>
           </div>
           <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
             <h3 class="certificate-title">Cyber Security and Privacy</h3>
             <p class="certificate-organization">NPTEL</p>
             <p class="certificate-date">Issued: Dec 2025</p>
           </div>
           <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="15">View Certificate</button>
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="15">View Certificate</button>
+          </div>
         </div>
-        </div>
-
-        <div class="card certificate-card">
+        <div class="card certificate-card" data-category="Cloud" data-rank="2" data-date="2025-10" data-org="aws academy" data-title="aws academy graduate — cloud foundations">
           <div class="certificate-image">
-            <img src="images/cisco1.png" alt="CERTIFICATE" class="certificate-thumbnail">
+            <img src="images/aws1.png" alt="AWS Academy Graduate — Cloud Foundations — AWS Academy" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="18">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cloud &amp; Networking</span>
+              
+            </div>
+            <h3 class="certificate-title">AWS Academy Graduate — Cloud Foundations</h3>
+            <p class="certificate-organization">AWS Academy</p>
+            <p class="certificate-date">Issued: Oct 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="18">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="3" data-date="2025-09" data-org="fortinet (aicte / eduskills)" data-title="network security associate virtual internship">
+          <div class="certificate-image">
+            <img src="images/eduskill1.png" alt="Network Security Associate Virtual Internship — Fortinet (AICTE / EduSkills)" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="20">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">Network Security Associate Virtual Internship</h3>
+            <p class="certificate-organization">Fortinet (AICTE / EduSkills)</p>
+            <p class="certificate-date">Issued: Sep 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="20">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="4" data-date="2025-09" data-org="fortinet training institute" data-title="fcf — getting started in cybersecurity 3.0">
+          <div class="certificate-image">
+            <img src="images/fortinet1.png" alt="FCF — Getting Started in Cybersecurity 3.0 — Fortinet Training Institute" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="19">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">FCF — Getting Started in Cybersecurity 3.0</h3>
+            <p class="certificate-organization">Fortinet Training Institute</p>
+            <p class="certificate-date">Issued: Sep 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="19">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity,Cloud" data-rank="5" data-date="2025-08" data-org="cisco networking academy" data-title="cisco aicte virtual internship program 2025">
+          <div class="certificate-image">
+            <img src="images/cisco.png" alt="Cisco AICTE Virtual Internship Program 2025 — Cisco Networking Academy" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="14">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cybersecurity</span>
+              <span class="cert-pill">Cloud &amp; Net</span>
+            </div>
+            <h3 class="certificate-title">Cisco AICTE Virtual Internship Program 2025</h3>
+            <p class="certificate-organization">Cisco Networking Academy</p>
+            <p class="certificate-date">Issued: Aug 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="14">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="6" data-date="2025-06" data-org="palo alto networks (aicte / eduskills)" data-title="cybersecurity virtual internship">
+          <div class="certificate-image">
+            <img src="images/eduskill2.png" alt="CyberSecurity Virtual Internship — Palo Alto Networks (AICTE / EduSkills)" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="21">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">CyberSecurity Virtual Internship</h3>
+            <p class="certificate-organization">Palo Alto Networks (AICTE / EduSkills)</p>
+            <p class="certificate-date">Issued: Jun 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="21">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="7" data-date="2025-01" data-org="ec-council" data-title="network defense essentials (nde)">
+          <div class="certificate-image">
+            <img src="images/C7.png" alt="Network Defense Essentials (NDE) — EC-Council" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="1">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">Network Defense Essentials (NDE)</h3>
+            <p class="certificate-organization">EC-Council</p>
+            <p class="certificate-date">Issued: Jan 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="1">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="AI" data-rank="8" data-date="2024-08" data-org="microsoft &amp; linkedin" data-title="career essentials in generative ai">
+          <div class="certificate-image">
+            <img src="images/C1.png" alt="Career Essentials in Generative AI — Microsoft &amp; LinkedIn" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="8">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              <span class="cert-pill cert-pill-featured">Featured</span>
+              <span class="cert-pill">AI / GenAI</span>
+              
+            </div>
+            <h3 class="certificate-title">Career Essentials in Generative AI</h3>
+            <p class="certificate-organization">Microsoft &amp; LinkedIn</p>
+            <p class="certificate-date">Issued: Aug 2024</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="8">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="9" data-date="2025-08" data-org="cisco networking academy" data-title="introduction to cybersecurity">
+          <div class="certificate-image">
+            <img src="images/cisco1.png" alt="Introduction to CyberSecurity — Cisco Networking Academy" class="certificate-thumbnail" loading="lazy">
             <button class="btn btn-view-certificate" data-certificate-id="16">View Certificate</button>
           </div>
           <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
             <h3 class="certificate-title">Introduction to CyberSecurity</h3>
             <p class="certificate-organization">Cisco Networking Academy</p>
             <p class="certificate-date">Issued: Aug 2025</p>
           </div>
           <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="16">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="16">View Certificate</button>
           </div>
         </div>
-
-        <div class="card certificate-card">
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="10" data-date="2025-06" data-org="palo alto networks" data-title="cybersecurity fundamentals: apprentice">
           <div class="certificate-image">
-            <img src="images/palo1.png" alt="CERTIFICATE" class="certificate-thumbnail">
+            <img src="images/palo1.png" alt="CyberSecurity Fundamentals: Apprentice — Palo Alto Networks" class="certificate-thumbnail" loading="lazy">
             <button class="btn btn-view-certificate" data-certificate-id="17">View Certificate</button>
           </div>
           <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
             <h3 class="certificate-title">CyberSecurity Fundamentals: Apprentice</h3>
             <p class="certificate-organization">Palo Alto Networks</p>
-            <p class="certificate-date">Issued: June 2025</p>
+            <p class="certificate-date">Issued: Jun 2025</p>
           </div>
           <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="17">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="17">View Certificate</button>
           </div>
         </div>
-
-        <div class="card certificate-card">
+        <div class="card certificate-card" data-category="Cloud" data-rank="11" data-date="2025-04" data-org="cisco networking academy" data-title="networking basics">
           <div class="certificate-image">
-            <img src="images/aws1.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="18">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">AWS Academy Graduate - Cloud Foundations - Training Badge</h3>
-            <p class="certificate-organization">AWS Academy</p>
-            <p class="certificate-date">Issued: Oct 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="18">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
-          </div>
-        </div>
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/fortinet1.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="19">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">FCF- Getting Started in Cybersecurity 3.0 </h3>
-            <p class="certificate-organization">FORTINET Training Institute</p>
-            <p class="certificate-date">Issued: Sep 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="19">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
-          </div>
-        </div>
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/eduskill1.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="20">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Network Security Associate Virtual Internship</h3>
-            <p class="certificate-organization">AICTE via Eduskills by FORTINET</p>
-            <p class="certificate-date">Issued: Sep 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="20">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
-          </div>
-        </div>
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/eduskill2.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="21">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">CyberSecurity Virtual Internship</h3>
-            <p class="certificate-organization">AICTE via Eduskills by Palo Alto Networks</p>
-            <p class="certificate-date">Issued: June 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="21">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
-          </div>
-        </div>
-
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C7.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="1">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Network Defense Essentials</h3>
-            <p class="certificate-organization">EC-Council</p>
-            <p class="certificate-date">Issued: Jan 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="1">View Certificate</button>
-            <!-- <a href="https://linkedin.com/in/alextaylor/detail/certificate/1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a> -->
-          </div>
-        </div>
-
-        <!-- Certificate 2 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C11.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="2">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">CyberSecurity Fundamentals </h3>
-            <p class="certificate-organization">IBM</p>
-            <p class="certificate-date">Issued: Feb 16, 2025 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="2">View Certificate</button>
-          </div> 
-        </div>
-
-        <!-- Certificate 3 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C2.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="3">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Program Management for IT
-              Professionals
-               </h3>
-            <p class="certificate-organization">Linkedin Learning</p>
-            <p class="certificate-date">Issued: Aug 2024 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="3">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <!-- Certificate 4 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C3.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="4">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Swift 5 Essential Training </h3>
-            <p class="certificate-organization">Linkedin Learning</p>
-            <p class="certificate-date">Issued: Aug 21, 2024 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="4">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <!-- Certificate 5 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C4.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="5">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Learning the JavaScript Language </h3>
-            <p class="certificate-organization">Linkedin Learning</p>
-            <p class="certificate-date">Issued: September 2024 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="5">View Certificate</button>
-           
-          </div>
-        </div>
-
-        <!-- Certificate 6 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C5.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="6">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Python Programming </h3>
-            <p class="certificate-organization">Reliance Industries </p>
-            <p class="certificate-date">Issued: February 2025 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="6">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C6.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="7">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">DBMS</h3>
-            <p class="certificate-organization">Meta By COUSERA</p>
-            <p class="certificate-date">Issued: Feb 2025</p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="7">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <!-- Certificate 2 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C1.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="8">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Career Essentials in Generative AI
-               </h3>
-            <p class="certificate-organization">Microsoft and LinkedIn</p>
-            <p class="certificate-date">Issued: August 15, 2024 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="8">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <!-- Certificate 3 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C8.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="9">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Introduction to Cybersecurity Essentials
-            </h3>
-            <p class="certificate-organization">IBM</p>
-            <p class="certificate-date">Issued: February 2025 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="9">View Certificate</button>
-           
-          </div>
-        </div>
-
-        <!-- Certificate 4 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C9.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="10">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">CyberSecurity Architecture </h3>
-            <p class="certificate-organization">IBM</p>
-            <p class="certificate-date">Issued: February 2024 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="10">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <!-- Certificate 5 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C10.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="11">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Introduction to Cybersecurity Careers </h3>
-            <p class="certificate-organization">IBM</p>
-            <p class="certificate-date">Issued: February 2025 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="11">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <!-- Certificate 6 -->
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C12.png" alt="CERTIFICATE" class="certificate-thumbnail">
-            <button class="btn btn-view-certificate" data-certificate-id="12">View Certificate</button>
-          </div>
-          <div class="certificate-content">
-            <h3 class="certificate-title">Operating System Basics </h3>
-            <p class="certificate-organization">CISCO</p>
-            <p class="certificate-date">Issued: April 2025 </p>
-          </div>
-          <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="12">View Certificate</button>
-            
-          </div>
-        </div>
-
-        <div class="card certificate-card">
-          <div class="certificate-image">
-            <img src="images/C13.png" alt="CERTIFICATE" class="certificate-thumbnail">
+            <img src="images/C13.png" alt="Networking Basics — Cisco Networking Academy" class="certificate-thumbnail" loading="lazy">
             <button class="btn btn-view-certificate" data-certificate-id="13">View Certificate</button>
           </div>
           <div class="certificate-content">
-            <h3 class="certificate-title">Networking Basics </h3>
-            <p class="certificate-organization">CISCO</p>
-            <p class="certificate-date">Issued: April 2025 </p>
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cloud &amp; Networking</span>
+              
+            </div>
+            <h3 class="certificate-title">Networking Basics</h3>
+            <p class="certificate-organization">Cisco Networking Academy</p>
+            <p class="certificate-date">Issued: Apr 2025</p>
           </div>
           <div class="certificate-footer">
-            <button class="btn btn-primary btn-view" data-certificate-id="13">View Certificate</button>
-            
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="13">View Certificate</button>
           </div>
         </div>
-
-
-
-
+        <div class="card certificate-card" data-category="Cloud" data-rank="12" data-date="2025-04" data-org="cisco networking academy" data-title="operating system basics">
+          <div class="certificate-image">
+            <img src="images/C12.png" alt="Operating System Basics — Cisco Networking Academy" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="12">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cloud &amp; Networking</span>
+              
+            </div>
+            <h3 class="certificate-title">Operating System Basics</h3>
+            <p class="certificate-organization">Cisco Networking Academy</p>
+            <p class="certificate-date">Issued: Apr 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="12">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="13" data-date="2025-02" data-org="ibm" data-title="cybersecurity fundamentals">
+          <div class="certificate-image">
+            <img src="images/C11.png" alt="CyberSecurity Fundamentals — IBM" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="2">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">CyberSecurity Fundamentals</h3>
+            <p class="certificate-organization">IBM</p>
+            <p class="certificate-date">Issued: Feb 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="2">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="14" data-date="2025-02" data-org="ibm" data-title="introduction to cybersecurity essentials">
+          <div class="certificate-image">
+            <img src="images/C8.png" alt="Introduction to Cybersecurity Essentials — IBM" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="9">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">Introduction to Cybersecurity Essentials</h3>
+            <p class="certificate-organization">IBM</p>
+            <p class="certificate-date">Issued: Feb 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="9">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="15" data-date="2025-02" data-org="ibm" data-title="introduction to cybersecurity careers">
+          <div class="certificate-image">
+            <img src="images/C10.png" alt="Introduction to Cybersecurity Careers — IBM" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="11">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">Introduction to Cybersecurity Careers</h3>
+            <p class="certificate-organization">IBM</p>
+            <p class="certificate-date">Issued: Feb 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="11">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Cybersecurity" data-rank="16" data-date="2024-02" data-org="ibm" data-title="cybersecurity architecture">
+          <div class="certificate-image">
+            <img src="images/C9.png" alt="CyberSecurity Architecture — IBM" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="10">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Cybersecurity</span>
+              
+            </div>
+            <h3 class="certificate-title">CyberSecurity Architecture</h3>
+            <p class="certificate-organization">IBM</p>
+            <p class="certificate-date">Issued: Feb 2024</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="10">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Development" data-rank="17" data-date="2025-02" data-org="reliance foundation" data-title="python programming">
+          <div class="certificate-image">
+            <img src="images/C5.png" alt="Python Programming — Reliance Foundation" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="6">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Development</span>
+              
+            </div>
+            <h3 class="certificate-title">Python Programming</h3>
+            <p class="certificate-organization">Reliance Foundation</p>
+            <p class="certificate-date">Issued: Feb 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="6">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Development" data-rank="18" data-date="2025-02" data-org="meta via coursera" data-title="database management systems (dbms)">
+          <div class="certificate-image">
+            <img src="images/C6.png" alt="Database Management Systems (DBMS) — Meta via Coursera" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="7">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Development</span>
+              
+            </div>
+            <h3 class="certificate-title">Database Management Systems (DBMS)</h3>
+            <p class="certificate-organization">Meta via Coursera</p>
+            <p class="certificate-date">Issued: Feb 2025</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="7">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Development" data-rank="19" data-date="2024-09" data-org="linkedin learning" data-title="learning the javascript language">
+          <div class="certificate-image">
+            <img src="images/C4.png" alt="Learning the JavaScript Language — LinkedIn Learning" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="5">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Development</span>
+              
+            </div>
+            <h3 class="certificate-title">Learning the JavaScript Language</h3>
+            <p class="certificate-organization">LinkedIn Learning</p>
+            <p class="certificate-date">Issued: Sep 2024</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="5">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Development" data-rank="20" data-date="2024-08" data-org="linkedin learning" data-title="swift 5 essential training">
+          <div class="certificate-image">
+            <img src="images/C3.png" alt="Swift 5 Essential Training — LinkedIn Learning" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="4">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Development</span>
+              
+            </div>
+            <h3 class="certificate-title">Swift 5 Essential Training</h3>
+            <p class="certificate-organization">LinkedIn Learning</p>
+            <p class="certificate-date">Issued: Aug 2024</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="4">View Certificate</button>
+          </div>
+        </div>
+        <div class="card certificate-card" data-category="Development" data-rank="21" data-date="2024-08" data-org="linkedin learning" data-title="program management for it professionals">
+          <div class="certificate-image">
+            <img src="images/C2.png" alt="Program Management for IT Professionals — LinkedIn Learning" class="certificate-thumbnail" loading="lazy">
+            <button class="btn btn-view-certificate" data-certificate-id="3">View Certificate</button>
+          </div>
+          <div class="certificate-content">
+            <div class="cert-meta-pills">
+              
+              <span class="cert-pill">Development</span>
+              
+            </div>
+            <h3 class="certificate-title">Program Management for IT Professionals</h3>
+            <p class="certificate-organization">LinkedIn Learning</p>
+            <p class="certificate-date">Issued: Aug 2024</p>
+          </div>
+          <div class="certificate-footer">
+            <button class="btn btn-primary btn-view btn-sm" data-certificate-id="3">View Certificate</button>
+          </div>
+        </div>
       </div>
+
+      <p id="cert-empty-state" class="cert-empty-state hidden">No certificates match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</p>
     </section>
   </main>
 
@@ -438,7 +527,7 @@
         </button>
       </div>
       <div class="modal-body">
-        <img id="modal-image" src="/placeholder.svg" alt="Certificate" class="modal-certificate-image">
+        <img id="modal-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Certificate" class="modal-certificate-image">
         <div class="modal-details">
           <p id="modal-organization" class="modal-organization"></p>
           <p id="modal-date" class="modal-date"></p>
@@ -459,6 +548,9 @@
             <a href="index.html" class="footer-nav-link">Home</a>
             <a href="projects.html" class="footer-nav-link">Projects</a>
             <a href="certificates.html" class="footer-nav-link">Certificates</a>
+            <a href="experience.html" class="footer-nav-link">Experience</a>
+            <a href="genai-lab/articles/index.html" class="footer-nav-link">Articles</a>
+            <a href="genai-lab/index.html" class="footer-nav-link">AI Lab</a>
             <a href="about.html" class="footer-nav-link">About</a>
           </nav>
 
@@ -486,5 +578,8 @@
     // Set current year in footer
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/cms-sync.js"></script>
 </body>
 </html>
