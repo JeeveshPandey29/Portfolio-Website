@@ -8,11 +8,23 @@
 (async function () {
   const cfg = window.PORTFOLIO_SUPABASE_CONFIG || {};
   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY || typeof window.supabase === "undefined") {
+    console.warn("[cms-sync] Supabase not configured or CDN script unavailable; showing static HTML fallback.");
     return;
   }
 
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  const path = window.location.pathname.replace(/\\/g, "/");
+  const rawPath = window.location.pathname.replace(/\\/g, "/");
+  const cleanPath = rawPath.replace(/\/+$/, "").replace(/\.html$/i, "") || "/";
+
+  const isAbout = cleanPath.endsWith("/about");
+  const isProjects = cleanPath.endsWith("/projects");
+  const isExperience = cleanPath.endsWith("/experience");
+  const isCertificates = cleanPath.endsWith("/certificates");
+  const isArticles = cleanPath.endsWith("/genai-lab/articles") || cleanPath.endsWith("/genai-lab/articles/index");
+  const isAiLab = !isArticles && (cleanPath.endsWith("/genai-lab") || cleanPath.endsWith("/genai-lab/index"));
+  const isHome = !isAbout && !isProjects && !isExperience && !isCertificates && !isArticles && !isAiLab &&
+    !cleanPath.includes("/genai-lab") &&
+    (cleanPath === "/" || cleanPath.endsWith("/index") || rawPath.endsWith("/"));
 
   function safeUrl(url) {
     if (!url) return "";
@@ -85,12 +97,12 @@
 
   try {
     // ---- HOMEPAGE ----
-    if ((path.endsWith("/") || path.endsWith("/index.html")) && !path.includes("/genai-lab/")) {
+    if (isHome) {
       const [{ data: homeRow }, { data: expRows }, { data: artRows }, { data: projRows }] = await Promise.all([
         sb.from("site_settings").select("value").eq("key", "home").maybeSingle(),
         sb.from("experience").select("*").eq("published", true).order("sort_order", { ascending: true }),
         sb.from("articles").select("*").eq("published", true).eq("featured_home", true).order("created_at", { ascending: false }).limit(2),
-        sb.from("projects").select("id,title,description,image_url,demo_url,code_url,tags,tech,sort_order,published").eq("published", true).order("sort_order", { ascending: true }),
+        sb.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true }),
       ]);
 
       if (homeRow && homeRow.value) {
@@ -276,7 +288,7 @@
     }
 
     // ---- ABOUT ----
-    else if (path.endsWith("/about.html")) {
+    else if (isAbout) {
       const { data: row } = await sb.from("site_settings").select("value").eq("key", "about").maybeSingle();
       if (row && row.value) {
         const a = row.value;
@@ -306,7 +318,7 @@
     }
 
     // ---- PROJECTS ----
-    else if (path.endsWith("/projects.html")) {
+    else if (isProjects) {
       const { data } = await sb.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true });
       const grid = document.querySelector(".projects-grid");
       if (grid && Array.isArray(data) && data.length) {
@@ -358,7 +370,7 @@
     }
 
     // ---- EXPERIENCE EVENTS ----
-    else if (path.endsWith("/experience.html")) {
+    else if (isExperience) {
       const { data } = await sb.from("experience").select("*").eq("published", true).eq("kind", "event").order("sort_order", { ascending: true });
       const grid = document.querySelector(".experience-grid");
       if (grid && Array.isArray(data) && data.length) {
@@ -408,7 +420,7 @@
     }
 
     // ---- AI LAB ----
-    else if (path.endsWith("/genai-lab/index.html") || path.endsWith("/genai-lab/")) {
+    else if (isAiLab) {
       const { data } = await sb.from("labs").select("*").eq("published", true).order("sort_order", { ascending: true });
       const grid = document.querySelector(".lab-nav-grid");
       if (grid && Array.isArray(data) && data.length) {
@@ -435,7 +447,7 @@
     }
 
     // ---- ARTICLES ----
-    else if (path.endsWith("/genai-lab/articles/index.html") || path.endsWith("/genai-lab/articles/")) {
+    else if (isArticles) {
       const { data } = await sb.from("articles").select("*").eq("published", true).order("created_at", { ascending: false });
       const grid = document.getElementById("articles-grid");
       if (grid && Array.isArray(data) && data.length) {
@@ -471,7 +483,7 @@
     }
 
     // ---- CERTIFICATES ----
-    else if (path.endsWith("/certificates.html")) {
+    else if (isCertificates) {
       const { data } = await sb.from("certificates").select("*").eq("published", true).order("rank", { ascending: true });
       const grid = document.getElementById("certificates-grid");
       if (grid && Array.isArray(data) && data.length) {
@@ -529,7 +541,8 @@
         if (typeof setupCertificateFilters === "function") setupCertificateFilters();
       }
     }
-  } catch (_err) {
+  } catch (err) {
     // Silent fallback: keep static HTML intact if network or DB is unavailable
+    console.warn("[cms-sync] Failed to sync from Supabase; using static fallback.", err);
   }
 })();

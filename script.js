@@ -453,7 +453,7 @@ function setupCommandPalette() {
   const actions = [
     { group: "Navigate", label: "Home", meta: "Overview", url: "index.html" },
     { group: "Navigate", label: "Projects", meta: "All work", url: "projects.html" },
-    { group: "Navigate", label: "Certificates", meta: "21 credentials", url: "certificates.html" },
+    { group: "Navigate", label: "Certificates", meta: "All credentials", url: "certificates.html" },
     { group: "Navigate", label: "Experience", meta: "Internships & summits", url: "experience.html" },
     { group: "Navigate", label: "Articles", meta: "Security & AI write-ups", url: "genai-lab/articles/index.html" },
     { group: "Navigate", label: "AI & Security Lab", meta: "Interactive tools", url: "genai-lab/index.html" },
