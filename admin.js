@@ -82,9 +82,9 @@
         { name: "title", label: "Title", type: "text", required: true },
         { name: "description", label: "Description", type: "textarea", rows: 3, required: true },
         { name: "image_url", label: "Image URL or Upload", type: "image" },
-        { name: "demo_url", label: "Demo URL", type: "text" },
+        { name: "demo_url", label: "Demo URL / Report File (PDF, DOC, MD)", type: "file" },
         { name: "code_url", label: "Code / Secondary URL", type: "text" },
-        { name: "tags", label: "Filter Tags (comma-separated: Cybersecurity, AI / GenAI, Frontend, API Integration)", type: "csv" },
+        { name: "tags", label: "Filter Tags (comma-separated: Cybersecurity, AI / GenAI, Frontend, API Integration, Technical Report)", type: "csv" },
         { name: "tech", label: "Tech Badges (comma-separated)", type: "csv" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
         // featured_home requires: ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
@@ -588,6 +588,34 @@
           hint.className = "admin-hint";
           hint.textContent = "Uploads directly to your Supabase Storage bucket (" + bucket + ").";
           group.appendChild(hint);
+        } else if (f.type === "file") {
+          const input = document.createElement("input");
+          input.id = "field-" + f.name;
+          input.name = f.name;
+          input.type = "text";
+          input.className = "admin-input";
+          input.value = val || "";
+          input.placeholder = "https://... or reports/file.pdf or upload below";
+          group.appendChild(input);
+
+          const file = document.createElement("input");
+          file.type = "file";
+          file.accept = ".pdf,.doc,.docx,.md,.txt,image/*";
+          file.style.marginTop = "0.45rem";
+          file.addEventListener("change", async () => {
+            if (!file.files || !file.files[0]) return;
+            const uploadedUrl = await uploadFile("reports", file.files[0], 15);
+            if (uploadedUrl) {
+              input.value = uploadedUrl;
+              toast("Report file uploaded.");
+            }
+          });
+          group.appendChild(file);
+
+          const hint = document.createElement("span");
+          hint.className = "admin-hint";
+          hint.textContent = "Optional: upload a PDF/DOC/DOCX/MD report (max 15 MB) to Supabase Storage, or paste any live demo/report URL. Tag as \"Technical Report\" to show in Technical Report Writing.";
+          group.appendChild(hint);
         } else {
           const input = document.createElement("input");
           input.id = "field-" + f.name;
@@ -606,8 +634,12 @@
   }
 
   async function uploadImage(folder, file) {
-    if (file.size > 5 * 1024 * 1024) {
-      toast("File must be under 5 MB.", true);
+    return uploadFile(folder, file, 5);
+  }
+
+  async function uploadFile(folder, file, maxMb) {
+    if (file.size > maxMb * 1024 * 1024) {
+      toast(`File must be under ${maxMb} MB.`, true);
       return null;
     }
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");

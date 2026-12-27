@@ -317,54 +317,81 @@
       }
     }
 
-    // ---- PROJECTS ----
+    // ---- PROJECTS & TECHNICAL REPORTS ----
     else if (isProjects) {
       const { data } = await sb.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true });
       const grid = document.querySelector(".projects-grid");
-      if (grid && Array.isArray(data) && data.length) {
-        grid.textContent = "";
-        data.forEach((p) => {
-          const card = el("div", "card project-card");
-          card.dataset.tags = (p.tags || []).join(",");
-          if (p.image_url) {
-            const imgWrap = el("div", "project-image");
-            const img = el("img");
-            img.src = safeUrl(p.image_url);
-            img.alt = p.title;
-            img.loading = "lazy";
-            imgWrap.appendChild(img);
-            card.appendChild(imgWrap);
-          }
-          const content = el("div", "project-content");
-          content.appendChild(el("h3", "project-title", p.title));
-          content.appendChild(el("p", "project-description", p.description || ""));
-          const tags = el("div", "project-tags");
-          (p.tags || []).forEach((t) => tags.appendChild(el("span", "tag", t)));
-          content.appendChild(tags);
-          const tech = el("div", "project-tech");
-          (p.tech || []).forEach((t) => tech.appendChild(el("span", "tech-badge", t)));
-          content.appendChild(tech);
-          card.appendChild(content);
+      const reportsGrid = document.getElementById("technical-reports-grid");
+      const reportsEmpty = document.getElementById("reports-empty-state");
 
-          const footer = el("div", "project-footer");
-          const demoHref = safeUrl(p.demo_url);
-          if (demoHref) {
-            const a = el("a", "btn btn-primary btn-sm", "Demo");
-            a.href = demoHref;
-            if (isExternal(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-            footer.appendChild(a);
-          }
-          const codeHref = safeUrl(p.code_url);
-          if (codeHref) {
-            const a = el("a", "btn btn-outline btn-sm", "Code");
-            a.href = codeHref;
-            if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-            footer.appendChild(a);
-          }
-          card.appendChild(footer);
-          grid.appendChild(card);
+      const isReport = (p) =>
+        Array.isArray(p.tags) &&
+        p.tags.some((t) => {
+          const norm = String(t).trim().toLowerCase();
+          return norm === "technical report" || norm === "technical report writing" || norm === "report";
         });
-        if (typeof setupProjectFilters === "function") setupProjectFilters();
+
+      function buildProjectCard(p, reportMode) {
+        const card = el("div", "card project-card");
+        card.dataset.tags = (p.tags || []).join(",");
+        if (p.image_url) {
+          const imgWrap = el("div", "project-image");
+          const img = el("img");
+          img.src = safeUrl(p.image_url);
+          img.alt = p.title;
+          img.loading = "lazy";
+          imgWrap.appendChild(img);
+          card.appendChild(imgWrap);
+        }
+        const content = el("div", "project-content");
+        content.appendChild(el("h3", "project-title", p.title));
+        content.appendChild(el("p", "project-description", p.description || ""));
+        const tags = el("div", "project-tags");
+        (p.tags || []).forEach((t) => tags.appendChild(el("span", "tag", t)));
+        content.appendChild(tags);
+        const tech = el("div", "project-tech");
+        (p.tech || []).forEach((t) => tech.appendChild(el("span", "tech-badge", t)));
+        content.appendChild(tech);
+        card.appendChild(content);
+
+        const footer = el("div", "project-footer");
+        const demoHref = safeUrl(p.demo_url);
+        if (demoHref) {
+          const a = el("a", "btn btn-primary btn-sm", reportMode ? "Read Report" : "Demo");
+          a.href = demoHref;
+          if (isExternal(demoHref) || /\.pdf$/i.test(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          footer.appendChild(a);
+        }
+        const codeHref = safeUrl(p.code_url);
+        if (codeHref) {
+          const a = el("a", "btn btn-outline btn-sm", reportMode ? "Source / Notes" : "Code");
+          a.href = codeHref;
+          if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          footer.appendChild(a);
+        }
+        card.appendChild(footer);
+        return card;
+      }
+
+      if (Array.isArray(data) && data.length) {
+        const regularProjects = data.filter((p) => !isReport(p));
+        const reports = data.filter(isReport);
+
+        if (grid && regularProjects.length) {
+          grid.textContent = "";
+          regularProjects.forEach((p) => grid.appendChild(buildProjectCard(p, false)));
+          if (typeof setupProjectFilters === "function") setupProjectFilters();
+        }
+
+        if (reportsGrid) {
+          reportsGrid.textContent = "";
+          if (reports.length) {
+            reports.forEach((r) => reportsGrid.appendChild(buildProjectCard(r, true)));
+            if (reportsEmpty) reportsEmpty.classList.add("hidden");
+          } else if (reportsEmpty) {
+            reportsEmpty.classList.remove("hidden");
+          }
+        }
         refreshIcons();
       }
     }

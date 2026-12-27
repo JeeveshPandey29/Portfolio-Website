@@ -41,7 +41,7 @@ function setupProjectFilters() {
   const { signal } = projectFilterController
 
   const filterButtons = document.querySelectorAll(".btn-filter")
-  const projectCards = document.querySelectorAll(".project-card")
+  const projectCards = document.querySelectorAll(".projects-grid:not(#technical-reports-grid) .project-card")
 
   if (filterButtons.length > 0 && projectCards.length > 0) {
     function applyFilter(filter) {
@@ -460,6 +460,7 @@ function setupCommandPalette() {
     { group: "Navigate", label: "AI & Security Lab", meta: "Interactive tools", url: "genai-lab/index.html" },
     { group: "Navigate", label: "About", meta: "Bio & education", url: "about.html" },
     { group: "Projects & Labs", label: "Prompt Injection & Guardrail Lab", meta: "Interactive sim", url: "genai-lab/prompt-injection-lab.html" },
+    { group: "Projects & Labs", label: "Technical Report Writing", meta: "Reports & PDFs", url: "projects.html#technical-reports" },
     { group: "Projects & Labs", label: "Vaultifyr (Live Demo)", meta: "Password analyzer", url: "https://vaultifyr.vercel.app/", external: true },
     { group: "Projects & Labs", label: "Projectraa (Live Demo)", meta: "Project platform", url: "https://projectraa.vercel.app/", external: true },
     { group: "Actions", label: "View Resume (PDF)", meta: "New tab", url: "Jeevesh_Pandey_resume.pdf", external: true },
