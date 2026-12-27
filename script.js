@@ -347,7 +347,8 @@ function setupCertificateFilters() {
       if (sortBy === "org") {
         return (a.dataset.org || "").localeCompare(b.dataset.org || "") || (a.dataset.title || "").localeCompare(b.dataset.title || "")
       }
-      return Number(a.dataset.rank) - Number(b.dataset.rank)
+      const createdCmp = (b.dataset.created || "").localeCompare(a.dataset.created || "")
+      return createdCmp || Number(a.dataset.rank) - Number(b.dataset.rank)
     })
 
     let visible = 0

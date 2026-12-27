@@ -94,7 +94,8 @@
     },
     certificates: {
       label: "Certificate",
-      orderBy: { col: "rank", asc: true },
+      orderBy: { col: "created_at", asc: false },
+      secondaryOrderBy: { col: "rank", asc: true },
       fields: [
         { name: "title", label: "Certificate Title", type: "text", required: true },
         { name: "organization", label: "Organization / Issuer", type: "text", required: true },
@@ -103,7 +104,7 @@
         { name: "image_url", label: "Certificate Image URL or Upload", type: "image" },
         { name: "categories", label: "Categories (comma-separated: Cybersecurity, AI, Cloud, Development)", type: "csv" },
         { name: "badge", label: "Primary Pill Label", type: "text", default: "Cybersecurity" },
-        { name: "rank", label: "Priority Rank (lower shows first)", type: "number", default: 25 },
+        { name: "rank", label: "Priority Rank (tie-breaker; lower shows first)", type: "number", default: 0 },
         { name: "featured", label: "Featured badge", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
@@ -399,10 +400,14 @@
     const container = document.getElementById("list-" + table);
     container.textContent = "Loading...";
 
-    const { data, error } = await sb
+    let query = sb
       .from(table)
       .select("*")
       .order(schema.orderBy.col, { ascending: schema.orderBy.asc });
+    if (schema.secondaryOrderBy) {
+      query = query.order(schema.secondaryOrderBy.col, { ascending: schema.secondaryOrderBy.asc });
+    }
+    const { data, error } = await query;
 
     container.textContent = "";
     if (error) {

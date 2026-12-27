@@ -484,7 +484,12 @@
 
     // ---- CERTIFICATES ----
     else if (isCertificates) {
-      const { data } = await sb.from("certificates").select("*").eq("published", true).order("rank", { ascending: true });
+      const { data } = await sb
+        .from("certificates")
+        .select("*")
+        .eq("published", true)
+        .order("created_at", { ascending: false })
+        .order("rank", { ascending: true });
       const grid = document.getElementById("certificates-grid");
       if (grid && Array.isArray(data) && data.length) {
         const modal = document.getElementById("certificate-modal");
@@ -492,7 +497,8 @@
         data.forEach((c) => {
           const card = el("div", "card certificate-card");
           card.dataset.category = (c.categories || []).join(",");
-          card.dataset.rank = String(c.rank || 100);
+          card.dataset.rank = String(c.rank ?? 100);
+          card.dataset.created = c.created_at || "";
           card.dataset.date = c.issue_ym || "";
           card.dataset.org = (c.organization || "").toLowerCase();
           card.dataset.title = (c.title || "").toLowerCase();
