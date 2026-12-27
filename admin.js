@@ -87,6 +87,7 @@
         { name: "tags", label: "Filter Tags (comma-separated: Cybersecurity, AI / GenAI, Frontend, API Integration)", type: "csv" },
         { name: "tech", label: "Tech Badges (comma-separated)", type: "csv" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
+        { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
     },
@@ -130,6 +131,7 @@
         { name: "link_url", label: "External Link (e.g. LinkedIn post)", type: "text" },
         { name: "link_label", label: "Link Label", type: "text", default: "LinkedIn Post" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
+        { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
     },
@@ -159,6 +161,7 @@
         { name: "icon", label: "Feather Icon Name (e.g. shield, cpu, terminal, database)", type: "text", default: "cpu" },
         { name: "cta_label", label: "Link Text (e.g. Launch simulator)", type: "text", default: "Explore" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
+        { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
     },
@@ -300,6 +303,14 @@
     document.getElementById("home-linkedin").value = home.linkedin_url || "";
     document.getElementById("home-stats").value = JSON.stringify(home.stats || [], null, 2);
 
+    const sp = home.security_practice || {};
+    document.getElementById("home-thm-rank").value = sp.thm_rank || "Top 15%";
+    document.getElementById("home-thm-meta").value = sp.thm_meta || "1,022 events last year · 20+ rooms completed";
+    document.getElementById("home-thm-url").value = sp.thm_url || "https://tryhackme.com/p/misterjpandey";
+    document.getElementById("home-ps-status").value = sp.ps_status || "Starting";
+    document.getElementById("home-ps-meta").value = sp.ps_meta || "Web Security Academy — hands-on AppSec labs in progress";
+    document.getElementById("home-ps-url").value = sp.ps_url || "https://portswigger.net/web-security";
+
     document.getElementById("about-paragraphs").value = (about.paragraphs || []).join("\n\n");
     document.getElementById("about-education").value = JSON.stringify(about.education || [], null, 2);
   }
@@ -323,6 +334,14 @@
       github_url: document.getElementById("home-github").value.trim(),
       linkedin_url: document.getElementById("home-linkedin").value.trim(),
       stats,
+      security_practice: {
+        thm_rank: document.getElementById("home-thm-rank").value.trim(),
+        thm_meta: document.getElementById("home-thm-meta").value.trim(),
+        thm_url: document.getElementById("home-thm-url").value.trim(),
+        ps_status: document.getElementById("home-ps-status").value.trim(),
+        ps_meta: document.getElementById("home-ps-meta").value.trim(),
+        ps_url: document.getElementById("home-ps-url").value.trim(),
+      },
     };
     const { error } = await sb.from("site_settings").upsert({ key: "home", value, updated_at: new Date().toISOString() });
     if (error) return toast(error.message, true);

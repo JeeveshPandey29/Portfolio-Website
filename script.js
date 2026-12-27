@@ -368,11 +368,263 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu()
   setupReadingProgress()
   setupHeroNetwork()
+  setupCopyEmail()
+  setupCommandPalette()
   setupProjectFilters()
   setupCertificateFilters()
   setupCertificateModal()
   setupReveal()
 })
+
+// One-click Copy Email button
+function setupCopyEmail() {
+  const btn = document.getElementById("copy-email-btn")
+  if (!btn) return
+
+  btn.addEventListener("click", async () => {
+    const email = btn.getAttribute("data-email") || "jeeveshpandeyofficial@gmail.com"
+    try {
+      await navigator.clipboard.writeText(email)
+    } catch {
+      const ta = document.createElement("textarea")
+      ta.value = email
+      ta.style.position = "fixed"
+      ta.style.opacity = "0"
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand("copy")
+      document.body.removeChild(ta)
+    }
+    const label = btn.querySelector("span")
+    btn.classList.add("copied")
+    if (label) label.textContent = "Copied!"
+    setTimeout(() => {
+      btn.classList.remove("copied")
+      if (label) label.textContent = "Copy"
+    }, 2000)
+  })
+}
+
+// Fast Ctrl+K / Cmd+K Command Palette
+function setupCommandPalette() {
+  const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || "")
+  const trigger = document.getElementById("cmd-palette-trigger")
+  if (trigger) {
+    const kbd = trigger.querySelector("kbd")
+    if (kbd) kbd.textContent = isMac ? "⌘K" : "Ctrl K"
+  }
+
+  const actions = [
+    { group: "Navigate", label: "Home", meta: "Overview", url: "index.html" },
+    { group: "Navigate", label: "Projects", meta: "All work", url: "projects.html" },
+    { group: "Navigate", label: "Certificates", meta: "21 credentials", url: "certificates.html" },
+    { group: "Navigate", label: "Experience", meta: "Internships & summits", url: "experience.html" },
+    { group: "Navigate", label: "Articles", meta: "Security & AI write-ups", url: "genai-lab/articles/index.html" },
+    { group: "Navigate", label: "AI & Security Lab", meta: "Interactive tools", url: "genai-lab/index.html" },
+    { group: "Navigate", label: "About", meta: "Bio & education", url: "about.html" },
+    { group: "Projects & Labs", label: "Prompt Injection & Guardrail Lab", meta: "Interactive sim", url: "genai-lab/prompt-injection-lab.html" },
+    { group: "Projects & Labs", label: "Vaultifyr (Live Demo)", meta: "Password analyzer", url: "https://vaultifyr.vercel.app/", external: true },
+    { group: "Projects & Labs", label: "Projectraa (Live Demo)", meta: "Project platform", url: "https://projectraa.vercel.app/", external: true },
+    { group: "Actions", label: "View Resume (PDF)", meta: "New tab", url: "Jeevesh_Pandey_resume.pdf", external: true },
+    { group: "Actions", label: "Copy Email Address", meta: "Clipboard", run: copyEmailFromPalette },
+    { group: "Actions", label: "Jump to Contact Form", meta: "Get in touch", url: "index.html#contact" },
+    { group: "Actions", label: "Toggle Dark / Light Mode", meta: "Theme", run: toggleThemeFromPalette },
+    { group: "Profiles", label: "GitHub", meta: "JeeveshPandey29", url: "https://github.com/JeeveshPandey29", external: true },
+    { group: "Profiles", label: "LinkedIn", meta: "jeeveshpandey", url: "https://linkedin.com/in/jeeveshpandey", external: true },
+    { group: "Profiles", label: "TryHackMe", meta: "misterjpandey · Top 15%", url: "https://tryhackme.com/p/misterjpandey", external: true },
+  ]
+
+  function toggleThemeFromPalette() {
+    document.body.classList.toggle("dark-theme")
+    localStorage.setItem("theme", document.body.classList.contains("dark-theme") ? "dark" : "light")
+  }
+
+  async function copyEmailFromPalette() {
+    const emailBtn = document.getElementById("copy-email-btn")
+    const email = (emailBtn && emailBtn.getAttribute("data-email")) || "jeeveshpandeyofficial@gmail.com"
+    try { await navigator.clipboard.writeText(email) } catch {}
+    const popup = document.getElementById("success-popup")
+    if (popup && popup.firstChild) {
+      popup.firstChild.textContent = "Email copied: " + email + " "
+      popup.style.backgroundColor = "#16a34a"
+      popup.style.left = "20px"
+      setTimeout(() => { popup.style.left = "-360px" }, 2200)
+    }
+  }
+
+  let overlay = null
+  let inputEl = null
+  let listEl = null
+  let filtered = actions
+  let selectedIdx = 0
+
+  function buildPalette() {
+    overlay = document.createElement("div")
+    overlay.className = "cmd-overlay hidden"
+    overlay.setAttribute("role", "dialog")
+    overlay.setAttribute("aria-modal", "true")
+    overlay.setAttribute("aria-label", "Quick navigation")
+
+    const dialog = document.createElement("div")
+    dialog.className = "cmd-dialog"
+
+    const inputRow = document.createElement("div")
+    inputRow.className = "cmd-input-row"
+    inputEl = document.createElement("input")
+    inputEl.type = "text"
+    inputEl.className = "cmd-input"
+    inputEl.placeholder = "Jump to a page, project, lab, or action..."
+    inputEl.autocomplete = "off"
+
+    const escBtn = document.createElement("button")
+    escBtn.type = "button"
+    escBtn.className = "cmd-esc"
+    escBtn.textContent = "ESC"
+    escBtn.addEventListener("click", closePalette)
+
+    inputRow.appendChild(inputEl)
+    inputRow.appendChild(escBtn)
+
+    listEl = document.createElement("div")
+    listEl.className = "cmd-list"
+
+    const footer = document.createElement("div")
+    footer.className = "cmd-footer"
+    const f1 = document.createElement("span")
+    f1.textContent = "↑↓ Navigate  ·  ↵ Select"
+    const f2 = document.createElement("span")
+    f2.textContent = isMac ? "⌘K to toggle" : "Ctrl+K to toggle"
+    footer.appendChild(f1)
+    footer.appendChild(f2)
+
+    dialog.appendChild(inputRow)
+    dialog.appendChild(listEl)
+    dialog.appendChild(footer)
+    overlay.appendChild(dialog)
+    document.body.appendChild(overlay)
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePalette()
+    })
+
+    inputEl.addEventListener("input", () => {
+      selectedIdx = 0
+      renderList()
+    })
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault()
+        if (filtered.length) selectedIdx = (selectedIdx + 1) % filtered.length
+        renderSelection()
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault()
+        if (filtered.length) selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length
+        renderSelection()
+      } else if (e.key === "Enter") {
+        e.preventDefault()
+        if (filtered[selectedIdx]) executeAction(filtered[selectedIdx])
+      } else if (e.key === "Escape") {
+        closePalette()
+      }
+    })
+  }
+
+  function renderList() {
+    const q = (inputEl.value || "").trim().toLowerCase()
+    filtered = actions.filter((a) => !q || `${a.label} ${a.meta} ${a.group}`.toLowerCase().includes(q))
+    listEl.textContent = ""
+
+    if (!filtered.length) {
+      const empty = document.createElement("div")
+      empty.className = "cmd-empty"
+      empty.textContent = "No matching pages or actions."
+      listEl.appendChild(empty)
+      return
+    }
+
+    let lastGroup = ""
+    filtered.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group
+        const g = document.createElement("div")
+        g.className = "cmd-group-label"
+        g.textContent = item.group
+        listEl.appendChild(g)
+      }
+
+      const btn = document.createElement("button")
+      btn.type = "button"
+      btn.className = "cmd-item" + (idx === selectedIdx ? " selected" : "")
+      btn.dataset.idx = String(idx)
+
+      const left = document.createElement("span")
+      left.className = "cmd-item-left"
+      left.textContent = item.label
+
+      const meta = document.createElement("span")
+      meta.className = "cmd-item-meta"
+      meta.textContent = item.meta
+
+      btn.appendChild(left)
+      btn.appendChild(meta)
+      btn.addEventListener("mouseenter", () => {
+        selectedIdx = idx
+        renderSelection()
+      })
+      btn.addEventListener("click", () => executeAction(item))
+      listEl.appendChild(btn)
+    })
+  }
+
+  function renderSelection() {
+    const buttons = listEl.querySelectorAll(".cmd-item")
+    buttons.forEach((b) => {
+      const isSel = Number(b.dataset.idx) === selectedIdx
+      b.classList.toggle("selected", isSel)
+      if (isSel) b.scrollIntoView({ block: "nearest" })
+    })
+  }
+
+  function executeAction(item) {
+    closePalette()
+    if (item.run) {
+      item.run()
+    } else if (item.external) {
+      window.open(item.url, "_blank", "noopener,noreferrer")
+    } else {
+      window.location.href = item.url
+    }
+  }
+
+  function openPalette() {
+    if (!overlay) buildPalette()
+    overlay.classList.remove("hidden")
+    document.body.style.overflow = "hidden"
+    inputEl.value = ""
+    selectedIdx = 0
+    renderList()
+    setTimeout(() => inputEl.focus(), 10)
+  }
+
+  function closePalette() {
+    if (!overlay) return
+    overlay.classList.add("hidden")
+    document.body.style.overflow = "auto"
+  }
+
+  if (trigger) trigger.addEventListener("click", openPalette)
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault()
+      if (overlay && !overlay.classList.contains("hidden")) closePalette()
+      else openPalette()
+    } else if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden")) {
+      closePalette()
+    }
+  })
+}
 
 // Subtle Interactive World-Map Cyber Network + Cursor Effect on Hero
 function setupHeroNetwork() {

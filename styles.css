@@ -2458,3 +2458,367 @@ a.contact-item:hover {
 .dark-theme .form-group textarea:focus {
   border-color: var(--primary);
 }
+
+/* ---- Hands-On Security Practice Strip (TryHackMe & PortSwigger) ---- */
+.security-practice-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .security-practice-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.practice-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.practice-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.practice-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.practice-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.practice-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.practice-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--foreground);
+}
+
+.practice-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.practice-badge-muted {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-color: var(--border);
+}
+
+.practice-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.practice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.practice-link:hover {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border-color: var(--primary);
+}
+
+.dark-theme .practice-card {
+  background: #141418;
+  border-color: #26262d;
+}
+
+.dark-theme .practice-card:hover {
+  border-color: #3f3f4a;
+}
+
+.dark-theme .practice-icon {
+  background: #1c1c23;
+  border: 1px solid #2c2c36;
+  color: var(--primary);
+}
+
+/* ---- Contact Email Copy Button ---- */
+.contact-item-email {
+  justify-content: space-between;
+  padding-right: 0.85rem;
+}
+
+.contact-item-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.38rem 0.65rem;
+}
+
+.copy-email-btn.copied {
+  border-color: #22c55e;
+  color: #16a34a;
+}
+
+.dark-theme .copy-email-btn.copied {
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+/* ---- Header Ctrl+K Trigger & Command Palette ---- */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.2rem;
+  padding: 0.34rem 0.55rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 75%, transparent);
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.cmd-trigger:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+
+.cmd-trigger kbd {
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.08rem 0.32rem;
+  border-radius: 0.28rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 960px) {
+  .cmd-trigger kbd {
+    display: none;
+  }
+}
+
+.dark-theme .cmd-trigger {
+  background: #141418;
+  border-color: #2a2a33;
+  color: #a1a1aa;
+}
+
+.dark-theme .cmd-trigger:hover {
+  border-color: #464652;
+  color: #f4f4f5;
+}
+
+.dark-theme .cmd-trigger kbd {
+  background: #1c1c23;
+  border-color: #32323c;
+  color: #d4d4d8;
+}
+
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 1rem;
+  background: rgba(5, 5, 8, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cmd-dialog {
+  width: 100%;
+  max-width: 34rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  animation: cmd-in 0.14s ease-out;
+}
+
+.dark-theme .cmd-dialog {
+  background: #121216;
+  border-color: #2c2c36;
+  box-shadow: 0 28px 72px -12px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes cmd-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-input-row svg,
+.cmd-input-row i {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cmd-esc {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.42rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  background: var(--muted);
+  cursor: pointer;
+}
+
+.cmd-list {
+  max-height: 21rem;
+  overflow-y: auto;
+  padding: 0.45rem;
+}
+
+.cmd-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  padding: 0.55rem 0.65rem 0.25rem;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.7rem;
+  border: none;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cmd-item-meta {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--foreground);
+}
+
+.dark-theme .cmd-item:hover,
+.dark-theme .cmd-item.selected {
+  background: #1d1d26;
+}
+
+.cmd-empty {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.cmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--muted-foreground);
+}
+
+/* Homepage Selected Work spacing */
+.home-projects-grid .project-card .project-image {
+  height: 11.5rem;
+}
+
+.home-projects-grid .project-footer {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}

@@ -9,6 +9,14 @@
   <meta property="og:title" content="Jeevesh Pandey | Cybersecurity &amp; AI Student">
   <meta property="og:description" content="Final-year CSE Cyber Security student building in Cybersecurity and AI. Application security projects, Palo Alto, Fortinet and Cisco virtual internships, a public AI &amp; Security Lab, and technical articles.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeevesh Pandey — Cybersecurity, Application Security &amp; AI Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jeevesh Pandey | Cybersecurity &amp; AI Student">
+  <meta name="twitter:description" content="Final-year CSE Cyber Security student. TryHackMe Top 15%, Vaultifyr, Palo Alto / Fortinet / Cisco virtual internships, and AI &amp; Security Lab.">
+  <meta name="twitter:image" content="images/og-preview.png">
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/feather-icons"></script>
@@ -117,23 +125,156 @@
               <span class="proof-label">CGPA</span>
             </div>
             <div class="proof-item">
-              <span class="proof-value">2027</span>
-              <span class="proof-label">Graduating</span>
+              <span class="proof-value">Top 15%</span>
+              <span class="proof-label">TryHackMe Rank</span>
             </div>
             <div class="proof-item">
               <span class="proof-value">3</span>
               <span class="proof-label">Security internships</span>
             </div>
             <div class="proof-item">
-              <span class="proof-value">NPTEL</span>
-              <span class="proof-label">Cyber Security &amp; Privacy</span>
+              <span class="proof-value">2027</span>
+              <span class="proof-label">Graduating</span>
+            </div>
+          </div>
+
+          <div class="security-practice-strip" id="security-practice-strip">
+            <div class="practice-card">
+              <div class="practice-icon"><i data-feather="terminal" class="icon-sm"></i></div>
+              <div class="practice-body">
+                <div class="practice-head">
+                  <span class="practice-name">TryHackMe</span>
+                  <span class="practice-badge" id="thm-rank-badge">Top 15%</span>
+                </div>
+                <p class="practice-meta" id="thm-meta">1,022 events last year · 20+ rooms completed</p>
+              </div>
+              <a href="https://tryhackme.com/p/misterjpandey" target="_blank" rel="noopener noreferrer" class="practice-link" id="thm-link" aria-label="TryHackMe Profile">
+                Profile <i data-feather="external-link" class="icon-sm"></i>
+              </a>
+            </div>
+
+            <div class="practice-card">
+              <div class="practice-icon"><i data-feather="shield" class="icon-sm"></i></div>
+              <div class="practice-body">
+                <div class="practice-head">
+                  <span class="practice-name">PortSwigger Academy</span>
+                  <span class="practice-badge practice-badge-muted" id="ps-status-badge">Starting</span>
+                </div>
+                <p class="practice-meta" id="ps-meta">Web Security Academy — hands-on AppSec labs in progress</p>
+              </div>
+              <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer" class="practice-link" id="ps-link" aria-label="PortSwigger Web Security Academy">
+                Labs <i data-feather="external-link" class="icon-sm"></i>
+              </a>
             </div>
           </div>
         </section>
       </div>
     </div>
 
-    <div class="home-band theme-sky">
+    <!-- Selected Work (Homepage 3-Card Showcase) -->
+    <div class="home-band theme-blue">
+      <div class="container">
+        <section class="section" id="selected-work">
+          <h2 class="section-title">Selected Work</h2>
+          <p class="section-lead">Hands-on projects across application security, full-stack product engineering, and AI security.</p>
+          <div class="projects-grid home-projects-grid" id="home-projects-grid">
+            <div class="card project-card">
+              <div class="project-image">
+                <img src="images/vaultifyr.png" alt="Vaultifyr password strength checker" loading="lazy">
+              </div>
+              <div class="project-content">
+                <h3 class="project-title">Vaultifyr — Password Strength Checker</h3>
+                <p class="project-description">
+                  Privacy-first, context-aware password analyzer detecting weak patterns, keyboard walks, common words, and personal-info leaks in real time.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Cybersecurity</span>
+                  <span class="tag">Frontend</span>
+                </div>
+                <div class="project-tech">
+                  <span class="tech-badge">TypeScript</span>
+                  <span class="tech-badge">Tailwind CSS</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="https://vaultifyr.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <i data-feather="external-link" class="icon-sm"></i> Live Demo
+                </a>
+                <a href="https://github.com/JeeveshPandey29/Vaultifyr" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <i data-feather="github" class="icon-sm"></i> Code
+                </a>
+              </div>
+            </div>
+
+            <div class="card project-card">
+              <div class="project-image">
+                <img src="images/projectraa.png" alt="Projectraa project management website" loading="lazy">
+              </div>
+              <div class="project-content">
+                <h3 class="project-title">Projectraa — Project Management</h3>
+                <p class="project-description">
+                  End-to-end project and innovation workspace built for academic hackathons, PBL collaboration, and real-world product delivery.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Frontend</span>
+                  <span class="tag">API Integration</span>
+                </div>
+                <div class="project-tech">
+                  <span class="tech-badge">TypeScript</span>
+                  <span class="tech-badge">JavaScript</span>
+                  <span class="tech-badge">CSS</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="https://projectraa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <i data-feather="external-link" class="icon-sm"></i> Live Demo
+                </a>
+                <a href="https://github.com/JeeveshPandey29/Projectraa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <i data-feather="github" class="icon-sm"></i> Code
+                </a>
+              </div>
+            </div>
+
+            <div class="card project-card">
+              <div class="project-image">
+                <img src="images/portfolio.png" alt="AI and Security Lab interactive hub" loading="lazy">
+              </div>
+              <div class="project-content">
+                <h3 class="project-title">AI &amp; Security Lab</h3>
+                <p class="project-description">
+                  Public lab featuring an interactive Prompt Injection &amp; Guardrail simulator, Markdown quality linter, 8 prompt experiments, and RAG deep dives.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">AI / GenAI</span>
+                  <span class="tag">Cybersecurity</span>
+                </div>
+                <div class="project-tech">
+                  <span class="tech-badge">HTML</span>
+                  <span class="tech-badge">CSS</span>
+                  <span class="tech-badge">JavaScript</span>
+                  <span class="tech-badge">RAG</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="genai-lab/index.html" class="btn btn-primary btn-sm">
+                  <i data-feather="external-link" class="icon-sm"></i> Open Lab
+                </a>
+                <a href="genai-lab/prompt-injection-lab.html" class="btn btn-outline btn-sm">
+                  <i data-feather="shield" class="icon-sm"></i> Security Sim
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="home-articles-more">
+            <a href="projects.html" class="btn btn-outline">
+              View all projects <i data-feather="arrow-right" class="icon-sm"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="home-band home-band-slate theme-sky">
       <div class="container">
         <section class="section">
           <h2 class="section-title">Where I focus</h2>
@@ -165,7 +306,7 @@
     </div>
 
     <!-- Skills Section -->
-    <div class="home-band home-band-indigo theme-indigo">
+    <div class="home-band theme-indigo">
       <div class="container">
         <section class="section">
           <h2 class="section-title">Skills &amp; Technologies</h2>
@@ -212,7 +353,7 @@
     </div>
 
     <!-- Experience Section -->
-    <div class="home-band theme-blue">
+    <div class="home-band home-band-indigo theme-blue">
       <div class="container">
         <section class="section">
           <h2 class="section-title">Experience</h2>
@@ -305,7 +446,7 @@
     </div>
 
     <!-- Articles Section -->
-    <div class="home-band home-band-slate theme-indigo">
+    <div class="home-band theme-indigo">
       <div class="container">
         <section class="section">
           <h2 class="section-title">Featured Articles</h2>
@@ -346,7 +487,7 @@
     </div>
 
     <!-- Testimonials Section -->
-    <div class="home-band theme-indigo">
+    <div class="home-band home-band-slate theme-indigo">
       <div class="container">
         <section class="section">
           <h2 class="section-title">Testimonials</h2>
@@ -421,13 +562,18 @@
               </p>
 
               <div class="contact-cards">
-                <a href="mailto:jeeveshpandeyofficial@gmail.com" class="contact-item">
-                  <span class="contact-item-icon"><i data-feather="mail" class="icon-sm"></i></span>
-                  <span>
-                    <span class="contact-item-label">Email</span>
-                    <span class="contact-item-value">jeeveshpandeyofficial@gmail.com</span>
-                  </span>
-                </a>
+                <div class="contact-item contact-item-email">
+                  <a href="mailto:jeeveshpandeyofficial@gmail.com" class="contact-item-main" id="contact-email-link">
+                    <span class="contact-item-icon"><i data-feather="mail" class="icon-sm"></i></span>
+                    <span>
+                      <span class="contact-item-label">Email</span>
+                      <span class="contact-item-value" id="contact-email-value">jeeveshpandeyofficial@gmail.com</span>
+                    </span>
+                  </a>
+                  <button type="button" id="copy-email-btn" class="btn btn-outline btn-sm copy-email-btn" data-email="jeeveshpandeyofficial@gmail.com" aria-label="Copy email address">
+                    <i data-feather="copy" class="icon-sm"></i> <span>Copy</span>
+                  </button>
+                </div>
 
                 <a href="https://wa.me/919170102069" target="_blank" rel="noopener noreferrer" class="contact-item">
                   <span class="contact-item-icon"><i data-feather="phone" class="icon-sm"></i></span>
@@ -455,6 +601,9 @@
                 </a>
                 <a href="https://wa.me/919170102069" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-social-btn">
                   <i data-feather="message-circle" class="icon-sm"></i> WhatsApp
+                </a>
+                <a href="https://tryhackme.com/p/misterjpandey" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-social-btn" id="contact-thm-btn">
+                  <i data-feather="terminal" class="icon-sm"></i> TryHackMe
                 </a>
               </div>
             </div>
@@ -488,7 +637,6 @@
                     <i data-feather="message-circle" class="icon-sm"></i> WhatsApp
                   </button>
                 </div>
-                <p class="contact-form-note">Delivered directly to jeeveshpandeyofficial@gmail.com</p>
               </form>
             </div>
           </div>

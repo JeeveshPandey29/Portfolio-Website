@@ -128,6 +128,35 @@
           <label for="home-stats">Proof Stats (JSON array of {"value","label"})</label>
           <textarea id="home-stats" rows="4" class="admin-textarea"></textarea>
         </div>
+        <h4 style="margin:1.25rem 0 0.75rem;color:var(--foreground)">Hands-On Security Practice (Homepage Strip)</h4>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="home-thm-rank">TryHackMe Rank Badge</label>
+            <input id="home-thm-rank" type="text" class="admin-input" placeholder="Top 15%">
+          </div>
+          <div class="admin-form-group">
+            <label for="home-thm-url">TryHackMe Profile URL</label>
+            <input id="home-thm-url" type="url" class="admin-input" placeholder="https://tryhackme.com/p/username">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label for="home-thm-meta">TryHackMe Activity Line</label>
+          <input id="home-thm-meta" type="text" class="admin-input" placeholder="1,022 events last year · 20+ rooms completed">
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="home-ps-status">PortSwigger Status Badge</label>
+            <input id="home-ps-status" type="text" class="admin-input" placeholder="Starting">
+          </div>
+          <div class="admin-form-group">
+            <label for="home-ps-url">PortSwigger URL</label>
+            <input id="home-ps-url" type="url" class="admin-input" placeholder="https://portswigger.net/web-security">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label for="home-ps-meta">PortSwigger Activity Line</label>
+          <input id="home-ps-meta" type="text" class="admin-input" placeholder="Web Security Academy — hands-on AppSec labs in progress">
+        </div>
         <button type="submit" class="btn btn-primary btn-sm">Save Home Settings</button>
       </form>
 

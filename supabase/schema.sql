@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS public.projects (
   tags text[] NOT NULL DEFAULT '{}',
   tech text[] NOT NULL DEFAULT '{}',
   sort_order int NOT NULL DEFAULT 100,
+  featured_home boolean NOT NULL DEFAULT false,
   published boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now()
 );
@@ -77,6 +78,7 @@ CREATE TABLE IF NOT EXISTS public.experience (
   link_url text NOT NULL DEFAULT '',
   link_label text NOT NULL DEFAULT 'LinkedIn Post',
   sort_order int NOT NULL DEFAULT 100,
+  featured_home boolean NOT NULL DEFAULT false,
   published boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now()
 );
@@ -104,6 +106,7 @@ CREATE TABLE IF NOT EXISTS public.labs (
   icon text NOT NULL DEFAULT 'cpu',
   cta_label text NOT NULL DEFAULT 'Explore',
   sort_order int NOT NULL DEFAULT 100,
+  featured_home boolean NOT NULL DEFAULT false,
   published boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now()
 );
@@ -168,10 +171,18 @@ INSERT INTO public.site_settings (key, value) VALUES
   "typed_phrases": ["Cybersecurity & AI Student", "Application Security", "GenAI & Technical Writing", "Front-End Developer"],
   "stats": [
     {"value": "8.81", "label": "CGPA"},
-    {"value": "2027", "label": "Graduating"},
+    {"value": "Top 15%", "label": "TryHackMe Rank"},
     {"value": "3", "label": "Security internships"},
-    {"value": "NPTEL", "label": "Cyber Security & Privacy"}
+    {"value": "2027", "label": "Graduating"}
   ],
+  "security_practice": {
+    "thm_rank": "Top 15%",
+    "thm_meta": "1,022 events last year · 20+ rooms completed",
+    "thm_url": "https://tryhackme.com/p/misterjpandey",
+    "ps_status": "Starting",
+    "ps_meta": "Web Security Academy — hands-on AppSec labs in progress",
+    "ps_url": "https://portswigger.net/web-security"
+  },
   "contact_email": "jeeveshpandeyofficial@gmail.com",
   "contact_phone": "+91 9170102069",
   "github_url": "https://github.com/JeeveshPandey29",
@@ -191,12 +202,12 @@ INSERT INTO public.site_settings (key, value) VALUES
 }'::jsonb)
 ON CONFLICT (key) DO NOTHING;
 
-INSERT INTO public.projects (title, description, image_url, demo_url, code_url, tags, tech, sort_order) VALUES
-('Vaultifyr - Password Strength Checker', 'VAULTIFYR is a privacy-first, context-aware password strength analyzer that helps users create stronger passwords by detecting weak patterns and personal information leaks in real time.', 'images/vaultifyr.png', 'https://vaultifyr.vercel.app/', 'https://github.com/JeeveshPandey29/Vaultifyr', ARRAY['Cybersecurity','Frontend'], ARRAY['TypeScript','Tailwind CSS'], 1),
-('Projectraa - Project Management Website', 'End-to-end project and innovation management platform built for academic hackathons, project-based learning (PBL), and real-world product development.', 'images/projectraa.png', 'https://projectraa.vercel.app/', 'https://github.com/JeeveshPandey29/Projectraa', ARRAY['Frontend','API Integration'], ARRAY['TypeScript','JavaScript','CSS'], 2),
-('AI & Security Lab', 'A public lab featuring a Prompt Injection & Guardrail simulator, an interactive Markdown quality linter, 8 prompt engineering experiments, and a RAG & semantic search deep dive.', 'images/portfolio.png', 'genai-lab/index.html', 'genai-lab/prompt-injection-lab.html', ARRAY['AI / GenAI','Cybersecurity'], ARRAY['HTML','CSS','JavaScript','RAG'], 3),
-('Food Lens - Website', 'A website for medical information gathering, analysis, and food prediction.', 'images/foodlens.png', 'https://food-lens.netlify.app/', '', ARRAY['Frontend'], ARRAY['HTML','CSS','JavaScript'], 4),
-('Sunny Enterprises - Portfolio', 'A portfolio website for Sunny Enterprises, a construction company in Mumbai.', 'images/sunny.png', 'https://sunnyenterprises.info/', '', ARRAY['Frontend'], ARRAY['HTML','CSS','JavaScript'], 5);
+INSERT INTO public.projects (title, description, image_url, demo_url, code_url, tags, tech, sort_order, featured_home) VALUES
+('Vaultifyr - Password Strength Checker', 'VAULTIFYR is a privacy-first, context-aware password strength analyzer that helps users create stronger passwords by detecting weak patterns and personal information leaks in real time.', 'images/vaultifyr.png', 'https://vaultifyr.vercel.app/', 'https://github.com/JeeveshPandey29/Vaultifyr', ARRAY['Cybersecurity','Frontend'], ARRAY['TypeScript','Tailwind CSS'], 1, true),
+('Projectraa - Project Management Website', 'End-to-end project and innovation management platform built for academic hackathons, project-based learning (PBL), and real-world product development.', 'images/projectraa.png', 'https://projectraa.vercel.app/', 'https://github.com/JeeveshPandey29/Projectraa', ARRAY['Frontend','API Integration'], ARRAY['TypeScript','JavaScript','CSS'], 2, true),
+('AI & Security Lab', 'A public lab featuring a Prompt Injection & Guardrail simulator, an interactive Markdown quality linter, 8 prompt engineering experiments, and a RAG & semantic search deep dive.', 'images/portfolio.png', 'genai-lab/index.html', 'genai-lab/prompt-injection-lab.html', ARRAY['AI / GenAI','Cybersecurity'], ARRAY['HTML','CSS','JavaScript','RAG'], 3, true),
+('Food Lens - Website', 'A website for medical information gathering, analysis, and food prediction.', 'images/foodlens.png', 'https://food-lens.netlify.app/', '', ARRAY['Frontend'], ARRAY['HTML','CSS','JavaScript'], 4, false),
+('Sunny Enterprises - Portfolio', 'A portfolio website for Sunny Enterprises, a construction company in Mumbai.', 'images/sunny.png', 'https://sunnyenterprises.info/', '', ARRAY['Frontend'], ARRAY['HTML','CSS','JavaScript'], 5, false);
 
 INSERT INTO public.certificates (title, organization, issue_date, issue_ym, image_url, categories, badge, featured, rank) VALUES
 ('Cyber Security and Privacy', 'NPTEL', 'Dec 2025', '2025-12', 'images/nptel1.png', ARRAY['Cybersecurity'], 'Cybersecurity', true, 1),
@@ -251,3 +262,9 @@ INSERT INTO public.labs (title, description, url, icon, cta_label, sort_order) V
 ('RAG & Semantic Search Lab', 'A technical deep-dive into Retrieval-Augmented Generation — embeddings, vector databases, chunking, context injection, and how good docs improve retrieval quality.', 'rag-lab.html', 'database', 'Learn RAG', 6),
 ('Technical Writing Workflow', 'A full documentation lifecycle from requirement gathering to post-publication maintenance, including collaboration patterns with dev, PM, and QA teams.', 'workflow.html', 'git-branch', 'See workflow', 7),
 ('Documentation Style Guide', 'A concise style guide covering voice, tense, terminology, heading conventions, code formatting, warning patterns, and numbered procedures — with examples.', 'style-guide.html', 'edit-3', 'Read guide', 8);
+
+-- ---------------------------------------------------------------------
+-- 6. Safe Migration for Existing Databases (Run once if already set up)
+-- ---------------------------------------------------------------------
+-- ALTER TABLE public.projects
+--   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;

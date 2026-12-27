@@ -86,10 +86,11 @@
   try {
     // ---- HOMEPAGE ----
     if ((path.endsWith("/") || path.endsWith("/index.html")) && !path.includes("/genai-lab/")) {
-      const [{ data: homeRow }, { data: expRows }, { data: artRows }] = await Promise.all([
+      const [{ data: homeRow }, { data: expRows }, { data: artRows }, { data: projRows }] = await Promise.all([
         sb.from("site_settings").select("value").eq("key", "home").maybeSingle(),
         sb.from("experience").select("*").eq("published", true).order("sort_order", { ascending: true }),
         sb.from("articles").select("*").eq("published", true).eq("featured_home", true).order("created_at", { ascending: false }).limit(2),
+        sb.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true }),
       ]);
 
       if (homeRow && homeRow.value) {
@@ -109,6 +110,99 @@
               pg.appendChild(item);
             });
           }
+        }
+
+        // Hands-on security practice (TryHackMe & PortSwigger)
+        if (h.security_practice) {
+          const sp = h.security_practice;
+          const thmRank = document.getElementById("thm-rank-badge");
+          const thmMeta = document.getElementById("thm-meta");
+          const thmLink = document.getElementById("thm-link");
+          const contactThm = document.getElementById("contact-thm-btn");
+          if (thmRank && sp.thm_rank) thmRank.textContent = sp.thm_rank;
+          if (thmMeta && sp.thm_meta) thmMeta.textContent = sp.thm_meta;
+          if (sp.thm_url && safeUrl(sp.thm_url)) {
+            if (thmLink) thmLink.href = safeUrl(sp.thm_url);
+            if (contactThm) contactThm.href = safeUrl(sp.thm_url);
+          }
+          const psStatus = document.getElementById("ps-status-badge");
+          const psMeta = document.getElementById("ps-meta");
+          const psLink = document.getElementById("ps-link");
+          if (psStatus && sp.ps_status) psStatus.textContent = sp.ps_status;
+          if (psMeta && sp.ps_meta) psMeta.textContent = sp.ps_meta;
+          if (psLink && sp.ps_url && safeUrl(sp.ps_url)) psLink.href = safeUrl(sp.ps_url);
+        }
+
+        // Contact details synced from Admin Panel
+        if (h.contact_email) {
+          const mailVal = document.getElementById("contact-email-value");
+          const mailLink = document.getElementById("contact-email-link");
+          const copyBtn = document.getElementById("copy-email-btn");
+          if (mailVal) mailVal.textContent = h.contact_email;
+          if (mailLink) mailLink.href = "mailto:" + h.contact_email;
+          if (copyBtn) copyBtn.setAttribute("data-email", h.contact_email);
+        }
+        if (h.contact_phone) {
+          const phoneVal = document.querySelector('#contact a[href*="wa.me"] .contact-item-value');
+          if (phoneVal) phoneVal.textContent = h.contact_phone;
+        }
+        if (h.github_url && safeUrl(h.github_url)) {
+          const gh = document.querySelector('#contact a[href*="github.com"]');
+          if (gh) gh.href = safeUrl(h.github_url);
+        }
+        if (h.linkedin_url && safeUrl(h.linkedin_url)) {
+          const li = document.querySelector('#contact a[href*="linkedin.com"]');
+          if (li) li.href = safeUrl(h.linkedin_url);
+        }
+      }
+
+      // Homepage Selected Work (top 3 featured, or first 3 published if column not added yet)
+      if (Array.isArray(projRows) && projRows.length) {
+        const homeProjGrid = document.getElementById("home-projects-grid");
+        if (homeProjGrid) {
+          const featured = projRows.filter((p) => p.featured_home === true);
+          const pick = (featured.length ? featured : projRows).slice(0, 3);
+          homeProjGrid.textContent = "";
+          pick.forEach((p) => {
+            const card = el("div", "card project-card");
+            if (p.image_url) {
+              const imgWrap = el("div", "project-image");
+              const img = el("img");
+              img.src = safeUrl(p.image_url);
+              img.alt = p.title;
+              img.loading = "lazy";
+              imgWrap.appendChild(img);
+              card.appendChild(imgWrap);
+            }
+            const content = el("div", "project-content");
+            content.appendChild(el("h3", "project-title", p.title));
+            content.appendChild(el("p", "project-description", p.description || ""));
+            const tags = el("div", "project-tags");
+            (p.tags || []).forEach((t) => tags.appendChild(el("span", "tag", t)));
+            content.appendChild(tags);
+            const tech = el("div", "project-tech");
+            (p.tech || []).forEach((t) => tech.appendChild(el("span", "tech-badge", t)));
+            content.appendChild(tech);
+            card.appendChild(content);
+
+            const footer = el("div", "project-footer");
+            const demoHref = safeUrl(p.demo_url);
+            if (demoHref) {
+              const a = el("a", "btn btn-primary btn-sm", isExternal(demoHref) ? "Live Demo" : "Open");
+              a.href = demoHref;
+              if (isExternal(demoHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+              footer.appendChild(a);
+            }
+            const codeHref = safeUrl(p.code_url);
+            if (codeHref) {
+              const a = el("a", "btn btn-outline btn-sm", isExternal(codeHref) ? "Code" : "Explore");
+              a.href = codeHref;
+              if (isExternal(codeHref)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+              footer.appendChild(a);
+            }
+            card.appendChild(footer);
+            homeProjGrid.appendChild(card);
+          });
         }
       }
 

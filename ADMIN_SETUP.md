@@ -48,3 +48,10 @@ Now even a leaked password cannot modify your database or upload files without y
 
 ## Fallback Behavior
 If `js/supabase-config.js` is left blank (or Supabase is paused/unreachable), your public portfolio automatically displays the static HTML as before — nothing ever breaks.
+
+## Upgrading an Existing Database (Homepage Featured Projects)
+If you already ran `supabase/schema.sql` earlier, run this one-liner in **Supabase SQL Editor** before using the **"Feature in Homepage Selected Work"** checkbox in `/admin.html`:
+```sql
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+```
