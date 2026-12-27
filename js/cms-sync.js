@@ -90,7 +90,7 @@
         sb.from("site_settings").select("value").eq("key", "home").maybeSingle(),
         sb.from("experience").select("*").eq("published", true).order("sort_order", { ascending: true }),
         sb.from("articles").select("*").eq("published", true).eq("featured_home", true).order("created_at", { ascending: false }).limit(2),
-        sb.from("projects").select("*").eq("published", true).order("sort_order", { ascending: true }),
+        sb.from("projects").select("id,title,description,image_url,demo_url,code_url,tags,tech,sort_order,published").eq("published", true).order("sort_order", { ascending: true }),
       ]);
 
       if (homeRow && homeRow.value) {
@@ -160,6 +160,7 @@
       if (Array.isArray(projRows) && projRows.length) {
         const homeProjGrid = document.getElementById("home-projects-grid");
         if (homeProjGrid) {
+          // Use featured_home if the column exists on returned rows, otherwise show first 3
           const featured = projRows.filter((p) => p.featured_home === true);
           const pick = (featured.length ? featured : projRows).slice(0, 3);
           homeProjGrid.textContent = "";

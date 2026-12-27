@@ -293,6 +293,42 @@ function setupCertificateFilters() {
   const cards = Array.from(grid.querySelectorAll(".certificate-card[data-category]"))
   if (cards.length === 0) return
 
+  // ---- Dynamically update pill labels and stats bar ----
+  const total = cards.length
+  const countByCategory = {}
+  cards.forEach((card) => {
+    const cats = (card.dataset.category || "").split(",").map((c) => c.trim()).filter(Boolean)
+    cats.forEach((cat) => {
+      countByCategory[cat] = (countByCategory[cat] || 0) + 1
+    })
+  })
+
+  // Update filter pill button labels with live counts
+  const PILL_MAP = {
+    all:           `All (${total})`,
+    Cybersecurity: `Cybersecurity (${countByCategory["Cybersecurity"] || 0})`,
+    AI:            `AI / GenAI (${countByCategory["AI"] || 0})`,
+    Cloud:         `Cloud & Networking (${countByCategory["Cloud"] || 0})`,
+    Development:   `Development (${countByCategory["Development"] || 0})`,
+  }
+  filterButtons.forEach((btn) => {
+    const key = btn.getAttribute("data-filter")
+    if (key && PILL_MAP[key]) btn.textContent = PILL_MAP[key]
+  })
+
+  // Update stats bar numbers
+  const statsMap = {
+    "cert-stat-total":  total,
+    "cert-stat-cyber":  countByCategory["Cybersecurity"] || 0,
+    "cert-stat-cloud":  countByCategory["Cloud"] || 0,
+    "cert-stat-ai":     countByCategory["AI"] || 0,
+    "cert-stat-dev":    countByCategory["Development"] || 0,
+  }
+  Object.entries(statsMap).forEach(([id, val]) => {
+    const el = document.getElementById(id)
+    if (el) el.textContent = val
+  })
+
   const currentActiveBtn = document.querySelector(".btn-cert-filter.active")
   let activeFilter = currentActiveBtn ? (currentActiveBtn.getAttribute("data-filter") || "all") : "all"
 

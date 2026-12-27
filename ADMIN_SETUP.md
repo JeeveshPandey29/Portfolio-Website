@@ -50,8 +50,20 @@ Now even a leaked password cannot modify your database or upload files without y
 If `js/supabase-config.js` is left blank (or Supabase is paused/unreachable), your public portfolio automatically displays the static HTML as before — nothing ever breaks.
 
 ## Upgrading an Existing Database (Homepage Featured Projects)
-If you already ran `supabase/schema.sql` earlier, run this one-liner in **Supabase SQL Editor** before using the **"Feature in Homepage Selected Work"** checkbox in `/admin.html`:
+
+The `featured_home` column does not exist in databases created before December 2026. The admin panel detects this automatically and shows a migration banner in the **Projects** tab with the exact SQL to run.
+
+To unlock **Feature in Homepage Selected Work** checkboxes for Projects, Experience, and Labs, run this once in **Supabase SQL Editor**:
+
 ```sql
 ALTER TABLE public.projects
   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+
+ALTER TABLE public.experience
+  ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+
+ALTER TABLE public.labs
+  ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
 ```
+
+After running it, reload `/admin.html` and the checkboxes will appear automatically.

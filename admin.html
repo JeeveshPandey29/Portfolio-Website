@@ -180,6 +180,14 @@
         <h2>Projects</h2>
         <button class="btn btn-primary btn-sm" data-add="projects"><i data-feather="plus" class="icon-sm"></i> Add Project</button>
       </div>
+      <div id="missing-cols-banner" class="admin-setup-banner hidden" style="margin-bottom:1rem">
+        <strong>One-time DB migration needed</strong> to unlock <em>Featured on Homepage</em> for Projects, Experience, and Labs. Run this in
+        <strong>Supabase → SQL Editor</strong>:
+        <pre style="margin-top:0.5rem;font-size:0.78rem;overflow-x:auto;white-space:pre-wrap;background:rgba(0,0,0,0.06);padding:0.5rem;border-radius:4px">ALTER TABLE public.projects   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+ALTER TABLE public.experience ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+ALTER TABLE public.labs       ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;</pre>
+        After running it, reload this page and the checkboxes will appear automatically.
+      </div>
       <div id="list-projects" class="admin-list"></div>
     </section>
 

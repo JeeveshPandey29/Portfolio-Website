@@ -264,7 +264,16 @@ INSERT INTO public.labs (title, description, url, icon, cta_label, sort_order) V
 ('Documentation Style Guide', 'A concise style guide covering voice, tense, terminology, heading conventions, code formatting, warning patterns, and numbered procedures — with examples.', 'style-guide.html', 'edit-3', 'Read guide', 8);
 
 -- ---------------------------------------------------------------------
--- 6. Safe Migration for Existing Databases (Run once if already set up)
+-- 6. Safe Migration for Existing Databases
 -- ---------------------------------------------------------------------
--- ALTER TABLE public.projects
---   ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+-- If you ran this schema before the featured_home columns were added,
+-- run the three lines below in Supabase SQL Editor (safe to run multiple times):
+
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+
+ALTER TABLE public.experience
+  ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+
+ALTER TABLE public.labs
+  ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;

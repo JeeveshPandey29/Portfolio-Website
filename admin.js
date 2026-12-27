@@ -87,7 +87,8 @@
         { name: "tags", label: "Filter Tags (comma-separated: Cybersecurity, AI / GenAI, Frontend, API Integration)", type: "csv" },
         { name: "tech", label: "Tech Badges (comma-separated)", type: "csv" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
-        { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
+        // featured_home requires: ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+        // { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
     },
@@ -131,7 +132,8 @@
         { name: "link_url", label: "External Link (e.g. LinkedIn post)", type: "text" },
         { name: "link_label", label: "Link Label", type: "text", default: "LinkedIn Post" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
-        { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
+        // featured_home requires: ALTER TABLE public.experience ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+        // { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
     },
@@ -161,7 +163,8 @@
         { name: "icon", label: "Feather Icon Name (e.g. shield, cpu, terminal, database)", type: "text", default: "cpu" },
         { name: "cta_label", label: "Link Text (e.g. Launch simulator)", type: "text", default: "Explore" },
         { name: "sort_order", label: "Sort Order", type: "number", default: 10 },
-        { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
+        // featured_home requires: ALTER TABLE public.labs ADD COLUMN IF NOT EXISTS featured_home boolean NOT NULL DEFAULT false;
+        // { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false },
         { name: "published", label: "Published", type: "checkbox", default: true },
       ],
     },
@@ -271,6 +274,25 @@
 
   // ---- Data Loaders ----
   async function loadAll() {
+    // Check if the featured_home migration has been applied for projects table
+    const { data: fhCheck, error: fhErr } = await sb.from("projects").select("featured_home").limit(1);
+    const hasFeaturedHome = !fhErr;
+    const banner = document.getElementById("missing-cols-banner");
+    if (banner) banner.classList.toggle("hidden", hasFeaturedHome);
+
+    // If migration applied, re-enable featured_home fields in SCHEMAS
+    if (hasFeaturedHome) {
+      if (!SCHEMAS.projects.fields.find((f) => f.name === "featured_home")) {
+        SCHEMAS.projects.fields.splice(-1, 0, { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false });
+      }
+      if (!SCHEMAS.experience.fields.find((f) => f.name === "featured_home")) {
+        SCHEMAS.experience.fields.splice(-1, 0, { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false });
+      }
+      if (!SCHEMAS.labs.fields.find((f) => f.name === "featured_home")) {
+        SCHEMAS.labs.fields.splice(-1, 0, { name: "featured_home", label: "Feature in Homepage Selected Work (shows top 3)", type: "checkbox", default: false });
+      }
+    }
+
     await Promise.all([
       loadSettings(),
       loadList("projects"),
@@ -439,7 +461,7 @@
 
       const detail = document.createElement("span");
       if (table === "certificates") detail.textContent = `${item.organization} · ${item.issue_date}`;
-      else if (table === "experience") detail.textContent = `${item.kind.toUpperCase()} · ${item.company} · ${item.duration}`;
+      else if (table === "experience") detail.textContent = `${(item.kind || "").toUpperCase()} · ${item.company} · ${item.duration}`;
       else if (table === "articles") detail.textContent = `${item.published_date || "No date"} · ${item.read_time}`;
       else if (table === "labs") detail.textContent = item.url;
       else detail.textContent = (item.tags || []).join(", ");
@@ -647,10 +669,19 @@
 
     const { data: aalData } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
     const { data: factorsData } = await sb.auth.mfa.listFactors();
-    const verified = (factorsData && factorsData.totp || []).filter((f) => f.status === "verified");
+    const verified = ((factorsData && factorsData.totp) || []).filter((f) => f.status === "verified");
 
     const currentLevel = aalData ? aalData.currentLevel : "aal1";
-    statusEl.textContent = `Signed in as ${currentUser ? currentUser.email : "admin"} · Current session level: ${currentLevel.toUpperCase()} (${verified.length > 0 ? "Google Authenticator enabled" : "Password only — 2FA optional"}).`;
+    statusEl.textContent = `Signed in as ${currentUser ? currentUser.email : "admin"} · Session level: ${currentLevel.toUpperCase()} (${verified.length > 0 ? "Google Authenticator enabled" : "Password only — 2FA optional"}).`;
+
+    // Show a one-time reminder to disable public signups if not already dismissed
+    if (!document.getElementById("signup-warning")) {
+      const warn = document.createElement("p");
+      warn.id = "signup-warning";
+      warn.style.cssText = "margin-top:0.75rem;padding:0.75rem 1rem;border-radius:var(--radius);background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.83rem;line-height:1.5;color:var(--foreground);";
+      warn.innerHTML = '<strong>Reminder:</strong> Go to <strong>Supabase → Authentication → Sign In / Providers</strong> and turn <strong>OFF</strong> "Allow new users to sign up" to lock down your project. This prevents anyone from creating accounts on your Supabase project.';
+      statusEl.parentNode.insertBefore(warn, statusEl.nextSibling);
+    }
 
     verified.forEach((f) => {
       const row = document.createElement("div");

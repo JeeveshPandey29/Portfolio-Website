@@ -407,3 +407,10 @@
 .admin-toast.error {
   background: #dc2626;
 }
+
+/* Security panel signup warning — dark mode text fix */
+.dark-theme #signup-warning {
+  color: #fbbf24 !important;
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
